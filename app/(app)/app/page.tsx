@@ -1,4 +1,5 @@
 
+import { buildCampaignTrendQuery } from "@/lib/campaign-dashboard-queries";
 import { formatSourceLocation } from "@/lib/source-item";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -655,42 +656,14 @@ async function getCampaignTrendAggregates({
   to: Date;
 }) {
   return prisma.$queryRaw<CampaignTrendAggregate[]>(
-    Prisma.sql`
-      WITH "classifiedLeads" AS (
-        SELECT
-          "lead"."campaignId" AS "campaignId",
-          "lead"."redditItemId" AS "sourceItemId",
-          MAX("lead"."score") AS "score"
-        FROM "Lead" "lead"
-        INNER JOIN "LeadAI" "ai"
-          ON "ai"."leadId" = "lead"."id"
-        WHERE "lead"."campaignId" = ${campaignId}
-        GROUP BY "lead"."campaignId", "lead"."redditItemId"
-      )
-      SELECT
-        TO_CHAR(
-          ("scan"."updatedAt" AT TIME ZONE 'UTC') AT TIME ZONE ${timeZone},
-          'YYYY-MM-DD'
-        ) AS "day",
-        COUNT(*)::int AS "scanned",
-        COUNT(*) FILTER (
-          WHERE "scan"."status" = 'MATCHED'
-            AND "lead"."score" >= ${MIN_VISIBLE_LEAD_SCORE}
-        )::int AS "totalLeads",
-        COUNT(*) FILTER (
-          WHERE "scan"."status" = 'MATCHED'
-            AND "lead"."score" >= ${STRONG_LEAD_SCORE}
-        )::int AS "strongLeads"
-      FROM "CampaignDailySemanticScan" "scan"
-      LEFT JOIN "classifiedLeads" "lead"
-        ON "lead"."campaignId" = "scan"."campaignId"
-       AND "lead"."redditItemId" = "scan"."redditItemId"
-      WHERE "scan"."campaignId" = ${campaignId}
-        AND "scan"."updatedAt" >= ${from}
-        AND "scan"."updatedAt" < ${to}
-      GROUP BY "day"
-      ORDER BY "day" ASC
-    `,
+    buildCampaignTrendQuery({
+      campaignId,
+      from,
+      to,
+      timeZone,
+      minVisibleLeadScore: MIN_VISIBLE_LEAD_SCORE,
+      strongLeadScore: STRONG_LEAD_SCORE,
+    }),
   );
 }
 

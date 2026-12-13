@@ -40,11 +40,11 @@ connection is:
 ssh -i "C:\Users\rs329\Downloads\mothership_key.pem" azureuser@172.173.155.9
 ```
 
-1. Prepare the matching web, main-worker, maintenance-worker, and all standalone
+1. Prepare the matching web, main-worker, maintenance-worker, Nuveka RSS refiller, and all standalone
    RSS-worker builds. Verify both Prisma clients were regenerated. Take a normal
    database backup before the migration.
 2. Put the web application into a maintenance window, stop the semantic trigger,
-   let active jobs finish, and stop the main, maintenance, and every standalone
+   let active jobs finish, and stop the main, maintenance, Nuveka refiller, and every standalone
    RSS worker listed in the operations reference. Retain pending Redis jobs.
 3. From `/home/azureuser/redbotleads.com` on Mothership, deploy the migration using
    the existing migration service:
@@ -55,7 +55,7 @@ ssh -i "C:\Users\rs329\Downloads\mothership_key.pem" azureuser@172.173.155.9
    ```
 
 4. Deploy the matching web build and restart the newly built main, maintenance,
-   and standalone RSS workers. Re-enable the trigger and end the maintenance window.
+   Nuveka refiller, and standalone RSS workers. Re-enable the trigger and end the maintenance window.
 5. Confirm existing Reddit leads load, RSS inserts use `(REDDIT, externalId)`,
    embeddings and semantic matches complete, and notifications/outreach still work.
 

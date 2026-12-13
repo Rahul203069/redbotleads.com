@@ -17,6 +17,7 @@ export async function getDailyRssSubredditPool(): Promise<DailyRssSubredditPool>
   const campaigns = await prisma.campaign.findMany({
     where: {
       rssPollingEnabled: true,
+      enabledPlatforms: { has: "REDDIT" },
       subreddits: {
         isEmpty: false,
       },

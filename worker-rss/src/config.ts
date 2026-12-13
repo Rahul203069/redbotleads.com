@@ -5,6 +5,7 @@ import { z } from "zod";
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   REDIS_URL: z.string().min(1, "REDIS_URL is required for worker processes."),
+  RSS_POLL_QUEUE_NAME: z.enum(["rss-polling", "rss-polling-nuveca-first"]).optional(),
   REDDIT_RSS_USER_AGENT: z.string().min(1).optional(),
   OPENAI_API_KEY: z.string().min(1).optional(),
   OPENAI_MODEL: z.string().min(1).optional(),
@@ -46,6 +47,8 @@ export const workerEnv = envSchema.parse(process.env);
 export const workerRedisConnection = {
   url: workerEnv.REDIS_URL,
   maxRetriesPerRequest: null,
+  connectTimeout: 10_000,
+  keepAlive: 30_000,
 };
 
 export const redisQueueTimeoutMs = workerEnv.REDIS_QUEUE_TIMEOUT_MS ?? 30000;
@@ -58,9 +61,9 @@ export const workerEmbeddingBatchSize = workerEnv.OPENAI_EMBEDDING_BATCH_SIZE ??
 export const workerEmbeddingBatchMaxChars = workerEnv.OPENAI_EMBEDDING_BATCH_MAX_CHARS ?? 200000;
 export const workerClassificationMinIntervalMs = workerEnv.OPENAI_CLASSIFICATION_MIN_INTERVAL_MS ?? 0;
 export const semanticMatchThreshold = workerEnv.SEMANTIC_MATCH_THRESHOLD ?? 0.5;
-export const redditRssRequestIntervalMs = workerEnv.REDDIT_RSS_REQUEST_INTERVAL_MS ?? 30000;
+export const redditRssRequestIntervalMs = workerEnv.REDDIT_RSS_REQUEST_INTERVAL_MS ?? 70000;
 export const redditRssRequestJitterMs = workerEnv.REDDIT_RSS_REQUEST_JITTER_MS ?? 30000;
-export const redditRssMaxRetries = workerEnv.REDDIT_RSS_MAX_RETRIES ?? 1;
+export const redditRssMaxRetries = workerEnv.REDDIT_RSS_MAX_RETRIES ?? 0;
 export const redditRssRetryBackoffMs = workerEnv.REDDIT_RSS_RETRY_BACKOFF_MS ?? 180000;
 export const subredditDailySchedulerBaseDelayMs = workerEnv.SUBREDDIT_DAILY_SCHEDULER_BASE_DELAY_MS ?? 70000;
 export const subredditDailySchedulerJitterMs = workerEnv.SUBREDDIT_DAILY_SCHEDULER_JITTER_MS ?? 30000;

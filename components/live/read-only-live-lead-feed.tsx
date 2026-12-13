@@ -1,3 +1,5 @@
+
+import { formatSourceLocation } from "@/lib/source-item";
 import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -52,7 +54,7 @@ export function ReadOnlyLiveLeadFeed({
   return (
     <div className="space-y-4">
       {leads.map((lead) => {
-        const redditContent = lead.redditItem.body?.trim() || lead.redditItem.description?.trim();
+        const redditContent = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim();
         const intentDetails = [
           lead.ai?.intentType ? { label: "Intent type", value: lead.ai.intentType } : null,
           lead.ai?.buyerStage ? { label: "Buyer stage", value: lead.ai.buyerStage } : null,
@@ -69,17 +71,17 @@ export function ReadOnlyLiveLeadFeed({
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={lead.status} />
                 <MetaPill label={lead.campaign.name} strong />
-                <MetaPill label={`r/${lead.redditItem.subreddit}`} />
-                <MetaPill label={lead.redditItem.type === "COMMENT" ? "Comment" : "Post"} uppercase />
+                <MetaPill label={`${formatSourceLocation(lead.sourceItem)}`} />
+                <MetaPill label={lead.sourceItem.type === "COMMENT" ? "Comment" : "Post"} uppercase />
               </div>
 
               <h3 className="mt-4 text-[18px] font-bold leading-7 text-white [overflow-wrap:anywhere] sm:text-[20px]">
-                {lead.redditItem.title || (lead.redditItem.type === "COMMENT" ? "Reddit comment" : "Untitled Reddit post")}
+                {lead.sourceItem.title || (lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Untitled post")}
               </h3>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px]">
-                <time className="font-bold text-[#55e982]" dateTime={lead.redditItem.createdUtc}>
-                  Posted {formatDateTimeInTimeZone(lead.redditItem.createdUtc, timeZone)}
+                <time className="font-bold text-[#55e982]" dateTime={lead.sourceItem.createdUtc}>
+                  Posted {formatDateTimeInTimeZone(lead.sourceItem.createdUtc, timeZone)}
                 </time>
                 <time className="text-[#9f9f9f]" dateTime={lead.createdAt}>
                   Detected {formatDateTimeInTimeZone(lead.createdAt, timeZone)}
@@ -92,7 +94,7 @@ export function ReadOnlyLiveLeadFeed({
 
               <div className="mt-5 grid gap-4 border-t border-white/[0.08] pt-5">
                 <DetailBlock
-                  label={lead.redditItem.type === "COMMENT" ? "Reddit comment" : "Reddit post"}
+                  label={lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Reddit post"}
                   preserveWhitespace
                   value={redditContent || "No Reddit content is available for this lead."}
                 />
@@ -117,11 +119,11 @@ export function ReadOnlyLiveLeadFeed({
                     : "No pain points identified."}
                 />
 
-                {lead.redditItem.url ? (
+                {lead.sourceItem.url ? (
                   <div>
                     <a
                       className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#1ed760] px-4 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0d160f] transition-colors hover:bg-[#3be477] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1ed760]/70"
-                      href={lead.redditItem.url}
+                      href={lead.sourceItem.url}
                       rel="noreferrer"
                       target="_blank"
                     >
@@ -140,7 +142,7 @@ export function ReadOnlyLiveLeadFeed({
 }
 
 function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZone: string }) {
-  const redditContent = lead.redditItem.body?.trim() || lead.redditItem.description?.trim();
+  const redditContent = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim();
   const intentDetails = [
     lead.ai?.intentType ? { label: "Intent type", value: formatEnumLabel(lead.ai.intentType) } : null,
     lead.ai?.buyerStage ? { label: "Buyer stage", value: formatEnumLabel(lead.ai.buyerStage) } : null,
@@ -156,7 +158,7 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <DailyBadge tone="neutral">{lead.redditItem.type}</DailyBadge>
+              <DailyBadge tone="neutral">{lead.sourceItem.type}</DailyBadge>
               <DailyBadge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>
                 {lead.label}
               </DailyBadge>
@@ -164,12 +166,12 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
               {lead.ai?.category ? <DailyBadge tone="neutral">{formatEnumLabel(lead.ai.category)}</DailyBadge> : null}
             </div>
             <h3 className="mt-3 text-[16px] font-semibold leading-6 text-[#fdfdfd] [overflow-wrap:anywhere]">
-              {lead.redditItem.title || (lead.redditItem.type === "COMMENT" ? "Reddit comment" : "Untitled Reddit post")}
+              {lead.sourceItem.title || (lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Untitled post")}
             </h3>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
-              <span>r/{lead.redditItem.subreddit}</span>
-              <time className="text-[#7cf5a3]" dateTime={lead.redditItem.createdUtc}>
-                Posted {formatDateTimeInTimeZone(lead.redditItem.createdUtc, timeZone)}
+              <span>{formatSourceLocation(lead.sourceItem)}</span>
+              <time className="text-[#7cf5a3]" dateTime={lead.sourceItem.createdUtc}>
+                Posted {formatDateTimeInTimeZone(lead.sourceItem.createdUtc, timeZone)}
               </time>
               <time dateTime={lead.createdAt}>Found {formatDateTimeInTimeZone(lead.createdAt, timeZone)}</time>
               {lead.ai?.intentType ? <span>{formatEnumLabel(lead.ai.intentType)}</span> : null}
@@ -196,7 +198,7 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
 
         <div className="border-t border-white/8 pt-4">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
-            {lead.redditItem.type === "COMMENT" ? "Reddit comment" : "Reddit post"}
+            {lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Reddit post"}
           </p>
           <p className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-6 text-[#bdbdbd]">
             {redditContent || "No Reddit content is available for this lead."}
@@ -216,16 +218,16 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
           value={lead.ai?.painPoints.length ? lead.ai.painPoints.join(" · ") : "No pain points identified."}
         />
 
-        {lead.redditItem.url ? (
+        {lead.sourceItem.url ? (
           <div className="flex sm:justify-end">
             <a
               className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1ed760] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#121212] transition-colors hover:bg-[#3be477] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
-              href={lead.redditItem.url}
+              href={lead.sourceItem.url}
               rel="noreferrer"
               target="_blank"
             >
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
-              View on Reddit
+              View source
             </a>
           </div>
         ) : null}

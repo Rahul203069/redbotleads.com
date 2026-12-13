@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Bot, CheckCircle2, Laptop, LoaderCircle, Pause, Play, RefreshCw, Settings2, Square } from "lucide-react";
 
@@ -27,7 +29,7 @@ type OutreachRun = {
     skippedMessages: number;
     failedMessages: number;
   };
-  posts: Array<{ id: string; status: string; redditItem: { title: string | null; subreddit: string; url: string | null } }>;
+  posts: Array<{ id: string; status: string; sourceItem: { platform: "REDDIT" | "X"; title: string | null; subreddit: string | null; url: string | null } }>;
   attempts: Array<{ id: string; username: string; stage: string; status: string; error: string | null }>;
   lastError: string | null;
 };
@@ -283,7 +285,7 @@ export function OutreachAssistantDialog({
             </div>
             {run.lastError ? <div className="flex gap-3 rounded-[18px] border border-red-500/25 bg-red-500/8 p-4 text-sm text-red-100"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />{run.lastError}</div> : null}
             <div className="grid gap-5 lg:grid-cols-2">
-              <RunList title="Posts" empty="No qualifying posts in this date range.">{run.posts.map((post) => <RunListRow key={post.id} label={post.redditItem.title || `r/${post.redditItem.subreddit}`} status={post.status} />)}</RunList>
+              <RunList title="Posts" empty="No qualifying posts in this date range.">{run.posts.map((post) => <RunListRow key={post.id} label={post.sourceItem.title || `${formatSourceLocation(post.sourceItem)}`} status={post.status} />)}</RunList>
               <RunList title="Recipients" empty="No message drafts yet.">{run.attempts.map((attempt) => <RunListRow key={attempt.id} label={`u/${attempt.username} · ${formatStatus(attempt.stage)}`} status={attempt.status} />)}</RunList>
             </div>
           </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -22,7 +24,9 @@ type DeleteCampaignLeadDialogProps = {
   lead: {
     id: string;
     score: number;
-    subreddit: string;
+    subreddit: string | null;
+    platform: "REDDIT" | "X";
+    author?: string | null;
     title: string | null;
   };
   onDeleted: (leadId: string) => void;
@@ -34,7 +38,7 @@ export function DeleteCampaignLeadDialog({ campaignId, lead, onDeleted }: Delete
   const [open, setOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const leadTitle = lead.title?.trim() || "Untitled Reddit lead";
+  const leadTitle = lead.title?.trim() || "Untitled lead";
 
   function handleOpenChange(nextOpen: boolean) {
     if (isPending) {
@@ -103,13 +107,13 @@ export function DeleteCampaignLeadDialog({ campaignId, lead, onDeleted }: Delete
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">Selected lead</p>
             <p className="mt-2 text-[15px] font-semibold leading-6 text-[#fdfdfd] [overflow-wrap:anywhere]">{leadTitle}</p>
             <div className="mt-3 flex flex-wrap gap-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#b3b3b3]">
-              <span>r/{lead.subreddit}</span>
+              <span>{formatSourceLocation(lead)}</span>
               <span>Score {lead.score}</span>
             </div>
           </div>
 
           <div className="mt-4 rounded-[18px] border border-[#7f1d1d] bg-[#241313] px-4 py-4 text-[13px] leading-6 text-[#fee2e2]">
-            The source Reddit item and leads in other campaigns will remain. A future semantic run may rediscover this item for this campaign.
+            The source item and leads in other campaigns will remain. A future semantic run may rediscover this item for this campaign.
           </div>
 
           {errorMessage ? (

@@ -15,9 +15,10 @@ const baseScan: AdminSemanticPassedScanRecord = {
   bestQueryId: "query-1",
   bestQueryText: "looking for a CRM",
   createdAt: new Date("2026-08-17T10:00:00.000Z"),
-  redditItem: {
+  sourceItem: {
+    platform: "REDDIT",
     id: "reddit-1",
-    fullname: "t3_example",
+    externalId: "t3_example",
     type: "POST",
     subreddit: "saas",
     title: "Looking for a CRM",
@@ -42,7 +43,7 @@ test("builds a MATCHED POST scan scope for the selected date range", () => {
   });
 
   assert.equal(where.status, "MATCHED");
-  assert.equal(where.redditItem.type, "POST");
+  assert.equal(where.sourceItem.type, "POST");
   assert.deepEqual("createdAt" in where ? where.createdAt : null, { gte: from, lt: to });
 });
 
@@ -74,8 +75,8 @@ test("keeps semantic scores while representing unclassified leads with null LLM 
     {
       ...baseScan,
       id: "scan-2",
-      redditItem: {
-        ...baseScan.redditItem,
+      sourceItem: {
+        ...baseScan.sourceItem,
         id: "reddit-2",
         leads: [{
           id: "lead-pending",
@@ -100,8 +101,8 @@ test("keeps semantic scores while representing unclassified leads with null LLM 
 test("includes completed LLM classification data and preserves the existing leads export", () => {
   const [semanticPost] = buildAdminSemanticPassedPosts([{
     ...baseScan,
-    redditItem: {
-      ...baseScan.redditItem,
+    sourceItem: {
+        ...baseScan.sourceItem,
       leads: [{
         id: "lead-scored",
         score: 82,

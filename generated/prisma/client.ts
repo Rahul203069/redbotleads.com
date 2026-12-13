@@ -162,15 +162,15 @@ export type CampaignDailySemanticScan = Prisma.CampaignDailySemanticScanModel
  */
 export type CampaignSync = Prisma.CampaignSyncModel
 /**
- * Model RedditItem
+ * Model SourceItem
  * 
  */
-export type RedditItem = Prisma.RedditItemModel
+export type SourceItem = Prisma.SourceItemModel
 /**
- * Model RedditItemEmbedding
+ * Model SourceItemEmbedding
  * 
  */
-export type RedditItemEmbedding = Prisma.RedditItemEmbeddingModel
+export type SourceItemEmbedding = Prisma.SourceItemEmbeddingModel
 /**
  * Model Lead
  * 

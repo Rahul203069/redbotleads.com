@@ -110,7 +110,7 @@ export async function refreshDailySemanticCampaignRunStats(campaignRunId: string
     prisma.lead.findMany({
       where: {
         campaignId: run.campaignId,
-        redditItem: {
+        sourceItem: {
           dailySemanticScans: {
             some: {
               campaignRunId,

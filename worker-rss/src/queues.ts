@@ -23,15 +23,15 @@ export type MatchCampaignRssPollRunJobData = {
   attempt?: number;
 };
 
-export type RedditItemEmbeddingSource = "subreddit_daily_ingest" | "rss_poll";
+export type SourceItemEmbeddingSource = "subreddit_daily_ingest" | "rss_poll";
 
 export type EmbeddingJobData = {
-  redditItemId: string;
-  source?: RedditItemEmbeddingSource;
+  sourceItemId: string;
+  source?: SourceItemEmbeddingSource;
 };
 
 export type SemanticJobData = {
-  redditItemId: string;
+  sourceItemId: string;
   campaignId?: string;
   campaignRunId?: string;
   trigger?: "rss_poll";
@@ -131,20 +131,20 @@ export async function enqueueCampaignRssPollRunMatch(
   );
 }
 
-export async function enqueueRedditItemEmbedding(data: EmbeddingJobData) {
-  return embeddingQueue.add("EMBED_REDDIT_ITEM", data, {
-    jobId: buildJobId("embed-item", data.redditItemId),
+export async function enqueueSourceItemEmbedding(data: EmbeddingJobData) {
+  return embeddingQueue.add("EMBED_SOURCE_ITEM", data, {
+    jobId: buildJobId("embed-item", data.sourceItemId),
     removeOnComplete: 500,
     removeOnFail: 500,
   });
 }
 
-export async function enqueueRedditItemSemanticMatch(data: SemanticJobData) {
+export async function enqueueSourceItemSemanticMatch(data: SemanticJobData) {
   const jobIdParts = data.campaignId
-    ? ["semantic-item", data.trigger ?? "reddit-item", data.campaignId, data.redditItemId]
-    : ["semantic-item", data.redditItemId];
+    ? ["semantic-item", data.trigger ?? "reddit-item", data.campaignId, data.sourceItemId]
+    : ["semantic-item", data.sourceItemId];
 
-  return semanticQueue.add("SEMANTIC_MATCH_REDDIT_ITEM", data, {
+  return semanticQueue.add("SEMANTIC_MATCH_SOURCE_ITEM", data, {
     jobId: buildJobId(...jobIdParts),
     removeOnComplete: 500,
     removeOnFail: 500,

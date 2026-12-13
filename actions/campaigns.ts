@@ -1488,10 +1488,11 @@ export async function getAdminCampaignSemanticPassedPosts(
             bestQueryId: true,
             bestQueryText: true,
             createdAt: true,
-            redditItem: {
+            sourceItem: {
               select: {
+                platform: true,
                 id: true,
-                fullname: true,
+                externalId: true,
                 type: true,
                 subreddit: true,
                 title: true,
@@ -1599,7 +1600,7 @@ export async function deleteCampaignLead(formData: FormData): Promise<CampaignAc
         },
         select: {
           id: true,
-          redditItemId: true,
+          sourceItemId: true,
         },
       });
 
@@ -1609,9 +1610,9 @@ export async function deleteCampaignLead(formData: FormData): Promise<CampaignAc
 
       const scan = await tx.campaignDailySemanticScan.findUnique({
         where: {
-          campaignId_redditItemId: {
+          campaignId_sourceItemId: {
             campaignId: parsed.data.campaignId,
-            redditItemId: lead.redditItemId,
+            sourceItemId: lead.sourceItemId,
           },
         },
         select: {
@@ -1627,7 +1628,7 @@ export async function deleteCampaignLead(formData: FormData): Promise<CampaignAc
       await tx.campaignDailySemanticScan.deleteMany({
         where: {
           campaignId: parsed.data.campaignId,
-          redditItemId: lead.redditItemId,
+          sourceItemId: lead.sourceItemId,
         },
       });
 
@@ -1659,7 +1660,7 @@ export async function deleteCampaignLead(formData: FormData): Promise<CampaignAc
             tx.lead.findMany({
               where: {
                 campaignId: run.campaignId,
-                redditItem: {
+                sourceItem: {
                   dailySemanticScans: {
                     some: {
                       campaignRunId: scan.campaignRunId,

@@ -17,9 +17,16 @@ enum LeadType {
   SERVICE
 }
 
-enum RedditItemType {
+enum SourcePlatform {
+  REDDIT
+  X
+}
+
+enum SourceItemType {
   POST
   COMMENT
+
+  @@map("RedditItemType")
 }
 
 enum LeadLabel {
@@ -327,6 +334,8 @@ model RedditAccount {
 }
 
 model Campaign {
+  enabledPlatforms SourcePlatform[] @default([REDDIT])
+  xRepliesEnabled Boolean @default(false)
   id          String   @id @default(cuid())
   userId      String
   name        String
@@ -713,7 +722,7 @@ model CampaignSemanticPlaygroundQuery {
 model CampaignSemanticPlaygroundResult {
   id           String @id @default(cuid())
   runId        String
-  redditItemId String
+  sourceItemId String @map("redditItemId")
 
   bestScore     Float
   bestQueryId   String?
@@ -737,18 +746,18 @@ model CampaignSemanticPlaygroundResult {
   updatedAt DateTime @updatedAt
 
   run        CampaignSemanticPlaygroundRun @relation(fields: [runId], references: [id], onDelete: Cascade)
-  redditItem RedditItem                     @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem                     @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
 
-  @@unique([runId, redditItemId])
+  @@unique([runId, sourceItemId])
   @@index([runId, bestScore(sort: Desc)])
-  @@index([redditItemId])
+  @@index([sourceItemId])
   @@index([classificationStatus, updatedAt(sort: Desc)])
 }
 
 model CampaignDailySemanticScan {
   id           String @id @default(cuid())
   campaignId   String
-  redditItemId String
+  sourceItemId String @map("redditItemId")
   campaignRunId String?
 
   status        CampaignDailySemanticScanStatus
@@ -760,12 +769,12 @@ model CampaignDailySemanticScan {
   updatedAt DateTime @updatedAt
 
   campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  redditItem RedditItem @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
   campaignRun CampaignRun? @relation(fields: [campaignRunId], references: [id], onDelete: SetNull)
 
-  @@unique([campaignId, redditItemId])
+  @@unique([campaignId, sourceItemId])
   @@index([campaignId, status, updatedAt(sort: Desc)])
-  @@index([redditItemId])
+  @@index([sourceItemId])
   @@index([campaignRunId])
 }
 
@@ -793,11 +802,13 @@ model CampaignSync {
   @@index([status, updatedAt(sort: Desc)])
 }
 
-model RedditItem {
+model SourceItem {
   id         String         @id @default(cuid())
-  fullname   String         @unique // t3_xxx or t1_xxx
-  type       RedditItemType
-  subreddit  String
+  externalId String @map("fullname")
+  platform SourcePlatform @default(REDDIT)
+  collectionProvider String?
+  type       SourceItemType
+  subreddit String?
   title      String?
   description String?
   body       String?
@@ -808,13 +819,13 @@ model RedditItem {
   sourceMode SourceMode     @default(PUBLIC)
 
   // For comments
-  postFullname   String? // parent post fullname (t3_xxx)
-  parentFullname String? // parent comment fullname (t1_xxx) if any
+  conversationExternalId String? @map("postFullname")
+  parentExternalId String? @map("parentFullname")
 
   rawJson Json?
 
   leads Lead[]
-  embedding RedditItemEmbedding?
+  embedding SourceItemEmbedding?
   dailySemanticScans CampaignDailySemanticScan[]
   semanticPlaygroundResults CampaignSemanticPlaygroundResult[]
   outreachRunPosts OutreachRunPost[]
@@ -822,12 +833,15 @@ model RedditItem {
 
   @@index([subreddit, createdUtc(sort: Desc)])
   @@index([createdUtc(sort: Desc)])
-  @@index([postFullname])
+  @@index([conversationExternalId])
+  @@unique([platform, externalId], map: "RedditItem_platform_fullname_key")
+  @@index([platform, createdUtc(sort: Desc)], map: "RedditItem_platform_createdUtc_idx")
+  @@map("RedditItem")
 }
 
-model RedditItemEmbedding {
+model SourceItemEmbedding {
   id           String @id @default(cuid())
-  redditItemId String @unique
+  sourceItemId String @unique @map("redditItemId")
 
   provider   String?
   model      String?
@@ -839,16 +853,17 @@ model RedditItemEmbedding {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  redditItem RedditItem @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
 
   @@index([model])
+  @@map("RedditItemEmbedding")
 }
 
 model Lead {
   id           String     @id @default(cuid())
   userId       String
   campaignId   String
-  redditItemId String
+  sourceItemId String @map("redditItemId")
 
   // Scoring
   score Int       @default(0) // 0-100
@@ -863,13 +878,13 @@ model Lead {
 
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  redditItem RedditItem @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
 
   ai            LeadAI?
   notifications Notification[]
   clientActivityEvents CampaignClientActivityEvent[]
 
-  @@unique([userId, redditItemId, campaignId]) // dedupe per campaign
+  @@unique([userId, sourceItemId, campaignId]) // dedupe per campaign
   @@index([userId, createdAt(sort: Desc)])
   @@index([campaignId, createdAt(sort: Desc)])
   @@index([campaignId, status, createdAt(sort: Desc)])
@@ -976,7 +991,7 @@ model OutreachRun {
 model OutreachRunPost {
   id           String                @id @default(cuid())
   runId        String
-  redditItemId String
+  sourceItemId String @map("redditItemId")
   leadId       String?
   status       OutreachRunPostStatus @default(QUEUED)
   commentCount Int                   @default(0)
@@ -988,10 +1003,10 @@ model OutreachRunPost {
   updatedAt    DateTime              @updatedAt
 
   run        OutreachRun @relation(fields: [runId], references: [id], onDelete: Cascade)
-  redditItem RedditItem  @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem  @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
   attempts  OutreachAttempt[]
 
-  @@unique([runId, redditItemId])
+  @@unique([runId, sourceItemId])
   @@index([runId, status, createdAt])
 }
 
@@ -1020,7 +1035,7 @@ model OutreachAttempt {
   runPostId          String?
   campaignId         String
   contactId          String
-  sourceRedditItemId String
+  sourceItemId String @map("sourceRedditItemId")
   sourceCommentId    String?
   sourceCommentUrl   String?
   stage              OutreachMessageStage
@@ -1038,7 +1053,7 @@ model OutreachAttempt {
   runPost          OutreachRunPost? @relation(fields: [runPostId], references: [id], onDelete: SetNull)
   campaign         Campaign         @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   contact          OutreachContact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
-  sourceRedditItem RedditItem       @relation(fields: [sourceRedditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem       @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
 
   @@unique([contactId, stage])
   @@index([runId, status, createdAt])

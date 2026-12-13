@@ -13,11 +13,12 @@ export type AdminSemanticPassedScanRecord = {
   bestQueryId: string | null;
   bestQueryText: string | null;
   createdAt: Date;
-  redditItem: {
+  sourceItem: {
     id: string;
-    fullname: string;
+    platform: "REDDIT" | "X";
+    externalId: string;
     type: "POST" | "COMMENT";
-    subreddit: string;
+    subreddit: string | null;
     title: string | null;
     description: string | null;
     body: string | null;
@@ -46,7 +47,7 @@ export type AdminSemanticPassedScanRecord = {
 };
 
 export type AdminSemanticPassedPost = ReturnType<typeof buildAdminSemanticPassedPost>;
-type AdminSemanticPassedLead = AdminSemanticPassedScanRecord["redditItem"]["leads"][number];
+type AdminSemanticPassedLead = AdminSemanticPassedScanRecord["sourceItem"]["leads"][number];
 type AdminSemanticPassedLeadAi = NonNullable<AdminSemanticPassedLead["ai"]>;
 
 export function buildAdminSemanticPassedScanWhere(selection: DailyLeadDateSelection) {
@@ -69,7 +70,7 @@ export function buildAdminSemanticPassedScanWhere(selection: DailyLeadDateSelect
   return {
     ...dateWhere,
     status: "MATCHED" as const,
-    redditItem: {
+    sourceItem: {
       type: "POST" as const,
     },
   };
@@ -119,7 +120,7 @@ export function buildCampaignLeadsJsonExport<TLead>({
 }
 
 function buildAdminSemanticPassedPost(scan: AdminSemanticPassedScanRecord) {
-  const lead = scan.redditItem.leads[0] ?? null;
+  const lead = scan.sourceItem.leads[0] ?? null;
   const llmScored = Boolean(
     lead?.ai?.model && !NON_LLM_CLASSIFICATION_MODELS.has(lead.ai.model),
   );
@@ -133,18 +134,19 @@ function buildAdminSemanticPassedPost(scan: AdminSemanticPassedScanRecord) {
       id: scan.bestQueryId,
       text: scan.bestQueryText,
     },
-    redditPost: {
-      id: scan.redditItem.id,
-      fullname: scan.redditItem.fullname,
-      type: scan.redditItem.type,
-      subreddit: scan.redditItem.subreddit,
-      title: scan.redditItem.title,
-      description: scan.redditItem.description,
-      body: scan.redditItem.body,
-      author: scan.redditItem.author,
-      url: scan.redditItem.url,
-      createdUtc: scan.redditItem.createdUtc.toISOString(),
-      fetchedAt: scan.redditItem.fetchedAt.toISOString(),
+    sourceItem: {
+      platform: scan.sourceItem.platform,
+      id: scan.sourceItem.id,
+      externalId: scan.sourceItem.externalId,
+      type: scan.sourceItem.type,
+      subreddit: scan.sourceItem.subreddit,
+      title: scan.sourceItem.title,
+      description: scan.sourceItem.description,
+      body: scan.sourceItem.body,
+      author: scan.sourceItem.author,
+      url: scan.sourceItem.url,
+      createdUtc: scan.sourceItem.createdUtc.toISOString(),
+      fetchedAt: scan.sourceItem.fetchedAt.toISOString(),
     },
     lead: lead
       ? {

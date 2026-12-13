@@ -24,7 +24,7 @@ export type DbMaintenanceConfig = {
   intervalMs: number;
   maxRuntimeMs: number;
   rawJsonRetentionHours: number;
-  redditItemRetentionHours: number;
+  sourceItemRetentionHours: number;
   rssEventRetentionHours: number;
   runRetentionDays: number;
   vacuumEnabled: boolean;
@@ -38,9 +38,9 @@ export type DbMaintenanceStats = {
   cronRunsDeleted: number;
   dryRun: boolean;
   durationMs: number;
-  redditItemEmbeddingSourceTextCleared: number;
-  redditItemRawJsonCleared: number;
-  redditItemsDeleted: number;
+  sourceItemEmbeddingSourceTextCleared: number;
+  sourceItemRawJsonCleared: number;
+  sourceItemsDeleted: number;
   sessionsDeleted: number;
   skipped: boolean;
   skipReason: string | null;
@@ -72,7 +72,7 @@ export function getDbMaintenanceConfig(env: NodeJS.ProcessEnv = process.env): Db
     intervalMs: readPositiveInt(env.DB_MAINTENANCE_INTERVAL_MS, DEFAULT_INTERVAL_MS),
     maxRuntimeMs: readPositiveInt(env.DB_MAINTENANCE_MAX_RUNTIME_MS, DEFAULT_MAX_RUNTIME_MS),
     rawJsonRetentionHours: readPositiveInt(env.DB_MAINTENANCE_RAW_JSON_RETENTION_HOURS, DEFAULT_RAW_JSON_RETENTION_HOURS),
-    redditItemRetentionHours: Math.max(
+    sourceItemRetentionHours: Math.max(
       DEFAULT_REDDIT_ITEM_RETENTION_HOURS,
       readPositiveInt(env.DB_MAINTENANCE_REDDIT_ITEM_RETENTION_HOURS, DEFAULT_REDDIT_ITEM_RETENTION_HOURS),
     ),
@@ -132,9 +132,9 @@ function createInitialStats(startedAt: Date, dryRun: boolean): MutableMaintenanc
     campaignRunsDeleted: 0,
     cronRunsDeleted: 0,
     dryRun,
-    redditItemEmbeddingSourceTextCleared: 0,
-    redditItemRawJsonCleared: 0,
-    redditItemsDeleted: 0,
+    sourceItemEmbeddingSourceTextCleared: 0,
+    sourceItemRawJsonCleared: 0,
+    sourceItemsDeleted: 0,
     sessionsDeleted: 0,
     skipped: false,
     skipReason: null,
@@ -172,19 +172,19 @@ async function collectDryRunStats(
   stats: MutableMaintenanceStats,
 ) {
   const now = new Date();
-  const redditItemCutoff = subtractHours(now, config.redditItemRetentionHours);
+  const sourceItemCutoff = subtractHours(now, config.sourceItemRetentionHours);
   const rawJsonCutoff = subtractHours(now, config.rawJsonRetentionHours);
   const rssEventCutoff = subtractHours(now, config.rssEventRetentionHours);
   const initialRssEventCutoff = subtractDays(now, config.initialRssEventRetentionDays);
   const runCutoff = subtractDays(now, config.runRetentionDays);
   const aiUsageCutoff = subtractDays(now, config.aiUsageRetentionDays);
 
-  stats.redditItemsDeleted = await queryCount(
+  stats.sourceItemsDeleted = await queryCount(
     db,
     Prisma.sql`
       SELECT COUNT(*)::int AS "count"
       FROM "RedditItem" "ri"
-      WHERE "ri"."fetchedAt" < ${redditItemCutoff}
+      WHERE "ri"."fetchedAt" < ${sourceItemCutoff}
         AND NOT EXISTS (
           SELECT 1
           FROM "Lead" "l"
@@ -192,7 +192,7 @@ async function collectDryRunStats(
         )
     `,
   );
-  stats.redditItemRawJsonCleared = await queryCount(
+  stats.sourceItemRawJsonCleared = await queryCount(
     db,
     Prisma.sql`
       SELECT COUNT(*)::int AS "count"
@@ -201,7 +201,7 @@ async function collectDryRunStats(
         AND "fetchedAt" < ${rawJsonCutoff}
     `,
   );
-  stats.redditItemEmbeddingSourceTextCleared = await queryCount(
+  stats.sourceItemEmbeddingSourceTextCleared = await queryCount(
     db,
     Prisma.sql`
       SELECT COUNT(*)::int AS "count"
@@ -249,14 +249,14 @@ async function runCleanupBatches(
   deadlineMs: number,
 ) {
   const now = new Date();
-  const redditItemCutoff = subtractHours(now, config.redditItemRetentionHours);
+  const sourceItemCutoff = subtractHours(now, config.sourceItemRetentionHours);
   const rawJsonCutoff = subtractHours(now, config.rawJsonRetentionHours);
   const rssEventCutoff = subtractHours(now, config.rssEventRetentionHours);
   const initialRssEventCutoff = subtractDays(now, config.initialRssEventRetentionDays);
   const runCutoff = subtractDays(now, config.runRetentionDays);
   const aiUsageCutoff = subtractDays(now, config.aiUsageRetentionDays);
 
-  stats.redditItemsDeleted = await runBatchedCleanup({
+  stats.sourceItemsDeleted = await runBatchedCleanup({
     db,
     batchSize: config.batchSize,
     deadlineMs,
@@ -265,7 +265,7 @@ async function runCleanupBatches(
       WITH "candidates" AS (
         SELECT "ri"."id"
         FROM "RedditItem" "ri"
-        WHERE "ri"."fetchedAt" < ${redditItemCutoff}
+        WHERE "ri"."fetchedAt" < ${sourceItemCutoff}
           AND NOT EXISTS (
             SELECT 1
             FROM "Lead" "l"
@@ -285,7 +285,7 @@ async function runCleanupBatches(
     `,
   });
 
-  stats.redditItemRawJsonCleared = await runBatchedCleanup({
+  stats.sourceItemRawJsonCleared = await runBatchedCleanup({
     db,
     batchSize: config.batchSize,
     deadlineMs,
@@ -311,7 +311,7 @@ async function runCleanupBatches(
     `,
   });
 
-  stats.redditItemEmbeddingSourceTextCleared = await runBatchedCleanup({
+  stats.sourceItemEmbeddingSourceTextCleared = await runBatchedCleanup({
     db,
     batchSize: config.batchSize,
     deadlineMs,

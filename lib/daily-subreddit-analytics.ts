@@ -53,9 +53,11 @@ export async function getDailySubredditAnalytics({
   to: Date;
 }) {
   const [fetchedPostGroups, completedEmbeddings, rssEvents] = await Promise.all([
-    prisma.redditItem.groupBy({
+    prisma.sourceItem.groupBy({
       by: ["subreddit"],
       where: {
+        platform: "REDDIT",
+        subreddit: { not: null },
         type: "POST",
         fetchedAt: {
           gte: from,
@@ -69,20 +71,22 @@ export async function getDailySubredditAnalytics({
         fetchedAt: true,
       },
     }),
-    prisma.redditItemEmbedding.findMany({
+    prisma.sourceItemEmbedding.findMany({
       where: {
         createdAt: {
           gte: from,
           lt: to,
         },
-        redditItem: {
-          type: "POST",
+        sourceItem: {
+          platform: "REDDIT",
+    type: "POST",
         },
       },
       select: {
         createdAt: true,
-        redditItem: {
+        sourceItem: {
           select: {
+            platform: true,
             subreddit: true,
           },
         },
@@ -107,6 +111,7 @@ export async function getDailySubredditAnalytics({
   const rowsBySubreddit = new Map<string, DailySubredditAnalyticsRow>();
 
   for (const group of fetchedPostGroups) {
+    if (!group.subreddit) continue;
     const subreddit = normalizeSubredditName(group.subreddit);
     const row = getOrCreateRow(rowsBySubreddit, subreddit);
 
@@ -115,7 +120,8 @@ export async function getDailySubredditAnalytics({
   }
 
   for (const embedding of completedEmbeddings) {
-    const subreddit = normalizeSubredditName(embedding.redditItem.subreddit);
+    if (!embedding.sourceItem.subreddit) continue;
+    const subreddit = normalizeSubredditName(embedding.sourceItem.subreddit);
     const row = getOrCreateRow(rowsBySubreddit, subreddit);
 
     row.embeddingsCompleted += 1;

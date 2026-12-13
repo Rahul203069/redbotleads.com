@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import {
   AlertTriangle,
   CheckCheck,
@@ -154,7 +156,7 @@ function DeliveryIssueCard({
   onHandleDemo: () => void;
   timeZone: string;
 }) {
-  const title = issue.lead.redditItem.title || issue.lead.redditItem.body || "Reddit lead";
+  const title = issue.lead.sourceItem.title || issue.lead.sourceItem.body || "Reddit lead";
 
   return (
     <article className={`rounded-[18px] border p-4 ${issue.status === "FAILED" ? "border-[#f3727f]/25 bg-[#1d1214]" : "border-[#ffd66e]/20 bg-[#1c1910]"}`}>
@@ -167,7 +169,7 @@ function DeliveryIssueCard({
           </div>
           <h4 className="mt-3 text-[14px] font-bold leading-6 text-white [overflow-wrap:anywhere]">{title}</h4>
           <p className="mt-1 text-[11px] leading-5 text-[#8f8f8f]">
-            {issue.campaignDisplayName} · r/{issue.lead.redditItem.subreddit} · {issue.lead.score}% match
+            {issue.campaignDisplayName} · {formatSourceLocation(issue.lead.sourceItem)} · {issue.lead.score}% match
           </p>
           <p className="mt-2 flex items-center gap-1.5 text-[10px] text-[#737373]">
             <Clock3 aria-hidden="true" className="h-3.5 w-3.5" />

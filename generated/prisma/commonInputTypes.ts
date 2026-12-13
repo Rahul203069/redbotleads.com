@@ -613,21 +613,38 @@ export type EnumCampaignSyncStageWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCampaignSyncStageFilter<$PrismaModel>
 }
 
-export type EnumRedditItemTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.RedditItemType | Prisma.EnumRedditItemTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumRedditItemTypeFilter<$PrismaModel> | $Enums.RedditItemType
+export type EnumSourcePlatformFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel> | $Enums.SourcePlatform
 }
 
-export type EnumRedditItemTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RedditItemType | Prisma.EnumRedditItemTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumRedditItemTypeWithAggregatesFilter<$PrismaModel> | $Enums.RedditItemType
+export type EnumSourceItemTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel> | $Enums.SourceItemType
+}
+
+export type EnumSourcePlatformWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourcePlatformWithAggregatesFilter<$PrismaModel> | $Enums.SourcePlatform
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRedditItemTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRedditItemTypeFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
+}
+
+export type EnumSourceItemTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceItemTypeWithAggregatesFilter<$PrismaModel> | $Enums.SourceItemType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel>
 }
 
 export type EnumLeadLabelFilter<$PrismaModel = never> = {
@@ -1302,21 +1319,38 @@ export type NestedEnumCampaignSyncStageWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumCampaignSyncStageFilter<$PrismaModel>
 }
 
-export type NestedEnumRedditItemTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.RedditItemType | Prisma.EnumRedditItemTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumRedditItemTypeFilter<$PrismaModel> | $Enums.RedditItemType
+export type NestedEnumSourcePlatformFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel> | $Enums.SourcePlatform
 }
 
-export type NestedEnumRedditItemTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RedditItemType | Prisma.EnumRedditItemTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.RedditItemType[] | Prisma.ListEnumRedditItemTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumRedditItemTypeWithAggregatesFilter<$PrismaModel> | $Enums.RedditItemType
+export type NestedEnumSourceItemTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel> | $Enums.SourceItemType
+}
+
+export type NestedEnumSourcePlatformWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourcePlatformWithAggregatesFilter<$PrismaModel> | $Enums.SourcePlatform
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRedditItemTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRedditItemTypeFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
+}
+
+export type NestedEnumSourceItemTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceItemTypeWithAggregatesFilter<$PrismaModel> | $Enums.SourceItemType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumLeadLabelFilter<$PrismaModel = never> = {

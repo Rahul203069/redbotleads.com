@@ -65,11 +65,11 @@ export async function POST(request: Request) {
       campaignId: campaign.id,
       score: { gte: OUTREACH_MIN_SCORE },
       ai: { isNot: null },
-      redditItem: { is: { type: "POST", url: { not: null } } },
+      sourceItem: { is: { platform: "REDDIT", subreddit: { not: null }, type: "POST", url: { not: null } } },
       ...leadDateWhere,
     },
     orderBy: [{ score: "desc" }, { createdAt: "desc" }],
-    select: { id: true, redditItemId: true },
+    select: { id: true, sourceItemId: true },
   });
 
   const run = await prisma.$transaction(async (tx) => {
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
         queuedPosts: leads.length,
         startedAt: new Date(),
         completedAt: leads.length ? null : new Date(),
-        posts: { create: leads.map((lead) => ({ leadId: lead.id, redditItemId: lead.redditItemId })) },
+        posts: { create: leads.map((lead) => ({ leadId: lead.id, sourceItemId: lead.sourceItemId })) },
       },
     });
   });

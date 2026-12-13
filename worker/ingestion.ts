@@ -88,7 +88,7 @@ async function runInitialIngest(data: InitialIngestJobData, jobId: string) {
   let matchedItems = 0;
   let createdLeads = 0;
   let queuedEmbeddingBatches = 0;
-  const pendingEmbeddingItems: Array<{ leadId: string; redditItemId: string }> = [];
+  const pendingEmbeddingItems: Array<{ leadId: string; sourceItemId: string }> = [];
   const subredditErrors: Array<{ subreddit: string; message: string }> = [];
 
   const flushPendingEmbeddingItems = async () => {
@@ -161,7 +161,7 @@ async function runInitialIngest(data: InitialIngestJobData, jobId: string) {
         const leadEmbeddingItem = await ensureLeadForEmbedding({
           campaignId: campaign.id,
           userId: campaign.userId,
-          redditItemId: redditPost.id,
+          sourceItemId: redditPost.id,
         });
 
         if (leadEmbeddingItem) {

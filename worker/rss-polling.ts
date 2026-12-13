@@ -13,8 +13,8 @@ import { workerIngestionConcurrency, workerRedisConnection } from "./config";
 import { workerLogger } from "./logger";
 import {
   enqueueCampaignRssPollRunMatch,
-  enqueueRedditItemEmbedding,
-  enqueueRedditItemSemanticMatch,
+  enqueueSourceItemEmbedding,
+  enqueueSourceItemSemanticMatch,
   matchCampaignRssPollRunJobName,
   pollSubredditRssJobName,
   rssPollingQueueName,
@@ -143,16 +143,16 @@ async function runSubredditRssPoll(data: PollSubredditRssJobData, jobId: string)
         break;
       }
 
-      const redditItem = await createRedditPostIfMissing(post);
+      const sourceItem = await createRedditPostIfMissing(post);
 
-      if (!redditItem.created) {
+      if (!sourceItem.created) {
         existingPosts += 1;
         continue;
       }
 
       createdPosts += 1;
-      await enqueueRedditItemEmbedding({
-        redditItemId: redditItem.id,
+      await enqueueSourceItemEmbedding({
+        sourceItemId: sourceItem.id,
         source: "rss_poll",
       });
       queuedEmbeddings += 1;
@@ -272,6 +272,7 @@ async function runCampaignRssPollRunMatch(data: MatchCampaignRssPollRunJobData, 
 
   const campaign = await prisma.campaign.findFirst({
     where: {
+      enabledPlatforms: { has: "REDDIT" },
       id: data.campaignId,
       isActive: true,
     },
@@ -350,8 +351,9 @@ async function runCampaignRssPollRunMatch(data: MatchCampaignRssPollRunJobData, 
   }
 
   const [missingEmbeddingCount, candidateItems] = await Promise.all([
-    prisma.redditItem.count({
+    prisma.sourceItem.count({
       where: {
+        platform: "REDDIT",
         createdUtc: {
           gte: redditPostRecencyCutoff,
         },
@@ -364,8 +366,9 @@ async function runCampaignRssPollRunMatch(data: MatchCampaignRssPollRunJobData, 
         embedding: null,
       },
     }),
-    prisma.redditItem.findMany({
+    prisma.sourceItem.findMany({
       where: {
+        platform: "REDDIT",
         createdUtc: {
           gte: redditPostRecencyCutoff,
         },
@@ -416,10 +419,10 @@ async function runCampaignRssPollRunMatch(data: MatchCampaignRssPollRunJobData, 
 
   await Promise.all(
     candidateItems.map((item) =>
-      enqueueRedditItemSemanticMatch({
+      enqueueSourceItemSemanticMatch({
         campaignId: campaign.id,
         campaignRunId: data.campaignRunId,
-        redditItemId: item.id,
+        sourceItemId: item.id,
         trigger: "rss_poll",
       }),
     ),
@@ -450,9 +453,11 @@ async function runCampaignRssPollRunMatch(data: MatchCampaignRssPollRunJobData, 
 
 async function createRedditPostIfMissing(post: RedditPost) {
   try {
-    const redditItem = await prisma.redditItem.create({
+    const sourceItem = await prisma.sourceItem.create({
       data: {
-        fullname: post.fullname,
+        externalId: post.fullname,
+        platform: "REDDIT",
+        collectionProvider: "reddit-rss",
         type: "POST",
         subreddit: post.subreddit,
         title: post.title || null,
@@ -469,14 +474,14 @@ async function createRedditPostIfMissing(post: RedditPost) {
     });
 
     return {
-      id: redditItem.id,
+      id: sourceItem.id,
       created: true,
     };
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      const existing = await prisma.redditItem.findUnique({
+      const existing = await prisma.sourceItem.findUnique({
         where: {
-          fullname: post.fullname,
+          platform_externalId: { platform: "REDDIT", externalId: post.fullname },
         },
         select: {
           id: true,

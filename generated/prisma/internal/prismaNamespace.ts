@@ -408,8 +408,8 @@ export const ModelName = {
   CampaignSemanticPlaygroundResult: 'CampaignSemanticPlaygroundResult',
   CampaignDailySemanticScan: 'CampaignDailySemanticScan',
   CampaignSync: 'CampaignSync',
-  RedditItem: 'RedditItem',
-  RedditItemEmbedding: 'RedditItemEmbedding',
+  SourceItem: 'SourceItem',
+  SourceItemEmbedding: 'SourceItemEmbedding',
   Lead: 'Lead',
   LeadAI: 'LeadAI',
   Notification: 'Notification',
@@ -436,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "redditItem" | "redditItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
+    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "sourceItem" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2216,151 +2216,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    RedditItem: {
-      payload: Prisma.$RedditItemPayload<ExtArgs>
-      fields: Prisma.RedditItemFieldRefs
+    SourceItem: {
+      payload: Prisma.$SourceItemPayload<ExtArgs>
+      fields: Prisma.SourceItemFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.RedditItemFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload> | null
+          args: Prisma.SourceItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.RedditItemFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>
+          args: Prisma.SourceItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>
         }
         findFirst: {
-          args: Prisma.RedditItemFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload> | null
+          args: Prisma.SourceItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.RedditItemFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>
+          args: Prisma.SourceItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>
         }
         findMany: {
-          args: Prisma.RedditItemFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>[]
+          args: Prisma.SourceItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>[]
         }
         create: {
-          args: Prisma.RedditItemCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>
+          args: Prisma.SourceItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>
         }
         createMany: {
-          args: Prisma.RedditItemCreateManyArgs<ExtArgs>
+          args: Prisma.SourceItemCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.RedditItemCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>[]
+          args: Prisma.SourceItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>[]
         }
         delete: {
-          args: Prisma.RedditItemDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>
+          args: Prisma.SourceItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>
         }
         update: {
-          args: Prisma.RedditItemUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>
+          args: Prisma.SourceItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>
         }
         deleteMany: {
-          args: Prisma.RedditItemDeleteManyArgs<ExtArgs>
+          args: Prisma.SourceItemDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.RedditItemUpdateManyArgs<ExtArgs>
+          args: Prisma.SourceItemUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.RedditItemUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>[]
+          args: Prisma.SourceItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>[]
         }
         upsert: {
-          args: Prisma.RedditItemUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemPayload>
+          args: Prisma.SourceItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemPayload>
         }
         aggregate: {
-          args: Prisma.RedditItemAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRedditItem>
+          args: Prisma.SourceItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSourceItem>
         }
         groupBy: {
-          args: Prisma.RedditItemGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RedditItemGroupByOutputType>[]
+          args: Prisma.SourceItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceItemGroupByOutputType>[]
         }
         count: {
-          args: Prisma.RedditItemCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RedditItemCountAggregateOutputType> | number
+          args: Prisma.SourceItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceItemCountAggregateOutputType> | number
         }
       }
     }
-    RedditItemEmbedding: {
-      payload: Prisma.$RedditItemEmbeddingPayload<ExtArgs>
-      fields: Prisma.RedditItemEmbeddingFieldRefs
+    SourceItemEmbedding: {
+      payload: Prisma.$SourceItemEmbeddingPayload<ExtArgs>
+      fields: Prisma.SourceItemEmbeddingFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.RedditItemEmbeddingFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload> | null
+          args: Prisma.SourceItemEmbeddingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.RedditItemEmbeddingFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>
+          args: Prisma.SourceItemEmbeddingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>
         }
         findFirst: {
-          args: Prisma.RedditItemEmbeddingFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload> | null
+          args: Prisma.SourceItemEmbeddingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.RedditItemEmbeddingFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>
+          args: Prisma.SourceItemEmbeddingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>
         }
         findMany: {
-          args: Prisma.RedditItemEmbeddingFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>[]
+          args: Prisma.SourceItemEmbeddingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>[]
         }
         create: {
-          args: Prisma.RedditItemEmbeddingCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>
+          args: Prisma.SourceItemEmbeddingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>
         }
         createMany: {
-          args: Prisma.RedditItemEmbeddingCreateManyArgs<ExtArgs>
+          args: Prisma.SourceItemEmbeddingCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.RedditItemEmbeddingCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>[]
+          args: Prisma.SourceItemEmbeddingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>[]
         }
         delete: {
-          args: Prisma.RedditItemEmbeddingDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>
+          args: Prisma.SourceItemEmbeddingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>
         }
         update: {
-          args: Prisma.RedditItemEmbeddingUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>
+          args: Prisma.SourceItemEmbeddingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>
         }
         deleteMany: {
-          args: Prisma.RedditItemEmbeddingDeleteManyArgs<ExtArgs>
+          args: Prisma.SourceItemEmbeddingDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.RedditItemEmbeddingUpdateManyArgs<ExtArgs>
+          args: Prisma.SourceItemEmbeddingUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.RedditItemEmbeddingUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>[]
+          args: Prisma.SourceItemEmbeddingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>[]
         }
         upsert: {
-          args: Prisma.RedditItemEmbeddingUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RedditItemEmbeddingPayload>
+          args: Prisma.SourceItemEmbeddingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceItemEmbeddingPayload>
         }
         aggregate: {
-          args: Prisma.RedditItemEmbeddingAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRedditItemEmbedding>
+          args: Prisma.SourceItemEmbeddingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSourceItemEmbedding>
         }
         groupBy: {
-          args: Prisma.RedditItemEmbeddingGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RedditItemEmbeddingGroupByOutputType>[]
+          args: Prisma.SourceItemEmbeddingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceItemEmbeddingGroupByOutputType>[]
         }
         count: {
-          args: Prisma.RedditItemEmbeddingCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RedditItemEmbeddingCountAggregateOutputType> | number
+          args: Prisma.SourceItemEmbeddingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceItemEmbeddingCountAggregateOutputType> | number
         }
       }
     }
@@ -3330,6 +3330,8 @@ export type RedditAccountScalarFieldEnum = (typeof RedditAccountScalarFieldEnum)
 
 
 export const CampaignScalarFieldEnum = {
+  enabledPlatforms: 'enabledPlatforms',
+  xRepliesEnabled: 'xRepliesEnabled',
   id: 'id',
   userId: 'userId',
   name: 'name',
@@ -3595,7 +3597,7 @@ export type CampaignSemanticPlaygroundQueryScalarFieldEnum = (typeof CampaignSem
 export const CampaignSemanticPlaygroundResultScalarFieldEnum = {
   id: 'id',
   runId: 'runId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   bestScore: 'bestScore',
   bestQueryId: 'bestQueryId',
   bestQueryText: 'bestQueryText',
@@ -3622,7 +3624,7 @@ export type CampaignSemanticPlaygroundResultScalarFieldEnum = (typeof CampaignSe
 export const CampaignDailySemanticScanScalarFieldEnum = {
   id: 'id',
   campaignId: 'campaignId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   campaignRunId: 'campaignRunId',
   status: 'status',
   bestScore: 'bestScore',
@@ -3655,9 +3657,11 @@ export const CampaignSyncScalarFieldEnum = {
 export type CampaignSyncScalarFieldEnum = (typeof CampaignSyncScalarFieldEnum)[keyof typeof CampaignSyncScalarFieldEnum]
 
 
-export const RedditItemScalarFieldEnum = {
+export const SourceItemScalarFieldEnum = {
   id: 'id',
-  fullname: 'fullname',
+  externalId: 'externalId',
+  platform: 'platform',
+  collectionProvider: 'collectionProvider',
   type: 'type',
   subreddit: 'subreddit',
   title: 'title',
@@ -3668,17 +3672,17 @@ export const RedditItemScalarFieldEnum = {
   createdUtc: 'createdUtc',
   fetchedAt: 'fetchedAt',
   sourceMode: 'sourceMode',
-  postFullname: 'postFullname',
-  parentFullname: 'parentFullname',
+  conversationExternalId: 'conversationExternalId',
+  parentExternalId: 'parentExternalId',
   rawJson: 'rawJson'
 } as const
 
-export type RedditItemScalarFieldEnum = (typeof RedditItemScalarFieldEnum)[keyof typeof RedditItemScalarFieldEnum]
+export type SourceItemScalarFieldEnum = (typeof SourceItemScalarFieldEnum)[keyof typeof SourceItemScalarFieldEnum]
 
 
-export const RedditItemEmbeddingScalarFieldEnum = {
+export const SourceItemEmbeddingScalarFieldEnum = {
   id: 'id',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   provider: 'provider',
   model: 'model',
   sourceText: 'sourceText',
@@ -3687,14 +3691,14 @@ export const RedditItemEmbeddingScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type RedditItemEmbeddingScalarFieldEnum = (typeof RedditItemEmbeddingScalarFieldEnum)[keyof typeof RedditItemEmbeddingScalarFieldEnum]
+export type SourceItemEmbeddingScalarFieldEnum = (typeof SourceItemEmbeddingScalarFieldEnum)[keyof typeof SourceItemEmbeddingScalarFieldEnum]
 
 
 export const LeadScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   campaignId: 'campaignId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   score: 'score',
   label: 'label',
   status: 'status',
@@ -3786,7 +3790,7 @@ export type OutreachRunScalarFieldEnum = (typeof OutreachRunScalarFieldEnum)[key
 export const OutreachRunPostScalarFieldEnum = {
   id: 'id',
   runId: 'runId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   leadId: 'leadId',
   status: 'status',
   commentCount: 'commentCount',
@@ -3823,7 +3827,7 @@ export const OutreachAttemptScalarFieldEnum = {
   runPostId: 'runPostId',
   campaignId: 'campaignId',
   contactId: 'contactId',
-  sourceRedditItemId: 'sourceRedditItemId',
+  sourceItemId: 'sourceItemId',
   sourceCommentId: 'sourceCommentId',
   sourceCommentUrl: 'sourceCommentUrl',
   stage: 'stage',
@@ -3948,399 +3952,413 @@ export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof Json
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
+
 
 
 /**
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
+
 
 
 /**
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
+
 
 
 /**
  * Reference to a field of type 'NotifyChannel'
  */
 export type EnumNotifyChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyChannel'>
-    
+
 
 
 /**
  * Reference to a field of type 'NotifyChannel[]'
  */
 export type ListEnumNotifyChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyChannel[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
+
 
 
 /**
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'SaasAppMode'
  */
 export type EnumSaasAppModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SaasAppMode'>
-    
+
 
 
 /**
  * Reference to a field of type 'SaasAppMode[]'
  */
 export type ListEnumSaasAppModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SaasAppMode[]'>
-    
+
+
+
+/**
+ * Reference to a field of type 'SourcePlatform[]'
+ */
+export type ListEnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform[]'>
+
+
+
+/**
+ * Reference to a field of type 'SourcePlatform'
+ */
+export type EnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform'>
+
 
 
 /**
  * Reference to a field of type 'LeadType'
  */
 export type EnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType'>
-    
+
 
 
 /**
  * Reference to a field of type 'LeadType[]'
  */
 export type ListEnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'SourceMode'
  */
 export type EnumSourceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceMode'>
-    
+
 
 
 /**
  * Reference to a field of type 'SourceMode[]'
  */
 export type ListEnumSourceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceMode[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignSemanticSearchScope'
  */
 export type EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSemanticSearchScope'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignSemanticSearchScope[]'
  */
 export type ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSemanticSearchScope[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignClientActivityEventType'
  */
 export type EnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignClientActivityEventType[]'
  */
 export type ListEnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
+
 
 
 /**
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
+
 
 
 /**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
+
 
 
 /**
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignInitialRssPollStatus'
  */
 export type EnumCampaignInitialRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignInitialRssPollStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignInitialRssPollStatus[]'
  */
 export type ListEnumCampaignInitialRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignInitialRssPollStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'SubredditRssPollSource'
  */
 export type EnumSubredditRssPollSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollSource'>
-    
+
 
 
 /**
  * Reference to a field of type 'SubredditRssPollSource[]'
  */
 export type ListEnumSubredditRssPollSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollSource[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'SubredditRssPollStatus'
  */
 export type EnumSubredditRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'SubredditRssPollStatus[]'
  */
 export type ListEnumSubredditRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'LeadLabel'
  */
 export type EnumLeadLabelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadLabel'>
-    
+
 
 
 /**
  * Reference to a field of type 'LeadLabel[]'
  */
 export type ListEnumLeadLabelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadLabel[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'LeadIntentType'
  */
 export type EnumLeadIntentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadIntentType'>
-    
+
 
 
 /**
  * Reference to a field of type 'LeadIntentType[]'
  */
 export type ListEnumLeadIntentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadIntentType[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'BuyerStage'
  */
 export type EnumBuyerStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuyerStage'>
-    
+
 
 
 /**
  * Reference to a field of type 'BuyerStage[]'
  */
 export type ListEnumBuyerStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuyerStage[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignDailySemanticScanStatus'
  */
 export type EnumCampaignDailySemanticScanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignDailySemanticScanStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignDailySemanticScanStatus[]'
  */
 export type ListEnumCampaignDailySemanticScanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignDailySemanticScanStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignSyncStatus'
  */
 export type EnumCampaignSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignSyncStatus[]'
  */
 export type ListEnumCampaignSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignSyncStage'
  */
 export type EnumCampaignSyncStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStage'>
-    
+
 
 
 /**
  * Reference to a field of type 'CampaignSyncStage[]'
  */
 export type ListEnumCampaignSyncStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStage[]'>
-    
 
-
-/**
- * Reference to a field of type 'RedditItemType'
- */
-export type EnumRedditItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RedditItemType'>
-    
 
 
 /**
- * Reference to a field of type 'RedditItemType[]'
+ * Reference to a field of type 'SourceItemType'
  */
-export type ListEnumRedditItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RedditItemType[]'>
-    
+export type EnumSourceItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceItemType'>
+
+
+
+/**
+ * Reference to a field of type 'SourceItemType[]'
+ */
+export type ListEnumSourceItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceItemType[]'>
+
 
 
 /**
  * Reference to a field of type 'LeadStatus'
  */
 export type EnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'LeadStatus[]'
  */
 export type ListEnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'NotificationRecipientRole'
  */
 export type EnumNotificationRecipientRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationRecipientRole'>
-    
+
 
 
 /**
  * Reference to a field of type 'NotificationRecipientRole[]'
  */
 export type ListEnumNotificationRecipientRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationRecipientRole[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'NotifyStatus'
  */
 export type EnumNotifyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'NotifyStatus[]'
  */
 export type ListEnumNotifyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachRunStatus'
  */
 export type EnumOutreachRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachRunStatus[]'
  */
 export type ListEnumOutreachRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachRunPostStatus'
  */
 export type EnumOutreachRunPostStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunPostStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachRunPostStatus[]'
  */
 export type ListEnumOutreachRunPostStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunPostStatus[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachMessageStage'
  */
 export type EnumOutreachMessageStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachMessageStage'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachMessageStage[]'
  */
 export type ListEnumOutreachMessageStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachMessageStage[]'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachAttemptStatus'
  */
 export type EnumOutreachAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachAttemptStatus'>
-    
+
 
 
 /**
  * Reference to a field of type 'OutreachAttemptStatus[]'
  */
 export type ListEnumOutreachAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachAttemptStatus[]'>
-    
+
 
 /**
  * Batch Payload for updateMany & deleteMany & createMany
@@ -4461,8 +4479,8 @@ export type GlobalOmitConfig = {
   campaignSemanticPlaygroundResult?: Prisma.CampaignSemanticPlaygroundResultOmit
   campaignDailySemanticScan?: Prisma.CampaignDailySemanticScanOmit
   campaignSync?: Prisma.CampaignSyncOmit
-  redditItem?: Prisma.RedditItemOmit
-  redditItemEmbedding?: Prisma.RedditItemEmbeddingOmit
+  sourceItem?: Prisma.SourceItemOmit
+  sourceItemEmbedding?: Prisma.SourceItemEmbeddingOmit
   lead?: Prisma.LeadOmit
   leadAI?: Prisma.LeadAIOmit
   notification?: Prisma.NotificationOmit

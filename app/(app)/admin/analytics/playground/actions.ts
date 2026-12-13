@@ -318,9 +318,10 @@ export async function addPlaygroundResultToCampaignLead(formData: FormData): Pro
       model: true,
       painPoints: true,
       promptVersion: true,
-      redditItemId: true,
-      redditItem: {
+      sourceItemId: true,
+      sourceItem: {
         select: {
+          platform: true,
           fetchedAt: true,
         },
       },
@@ -357,7 +358,7 @@ export async function addPlaygroundResultToCampaignLead(formData: FormData): Pro
   const campaign = playgroundResult.run.campaign;
   const score = playgroundResult.score;
   const label = playgroundResult.label ?? labelFromScore(score);
-  const inferredSyncAt = getNextSemanticSyncBoundary(playgroundResult.redditItem.fetchedAt);
+  const inferredSyncAt = getNextSemanticSyncBoundary(playgroundResult.sourceItem.fetchedAt);
   const overrideSyncAt = syncAtValue ? new Date(syncAtValue) : null;
 
   if (overrideSyncAt && Number.isNaN(overrideSyncAt.getTime())) {
@@ -372,9 +373,9 @@ export async function addPlaygroundResultToCampaignLead(formData: FormData): Pro
   const promotedLead = await prisma.$transaction(async (tx) => {
     const existingLead = await tx.lead.findUnique({
       where: {
-        userId_redditItemId_campaignId: {
+        userId_sourceItemId_campaignId: {
           campaignId: campaign.id,
-          redditItemId: playgroundResult.redditItemId,
+          sourceItemId: playgroundResult.sourceItemId,
           userId: campaign.userId,
         },
       },
@@ -403,7 +404,7 @@ export async function addPlaygroundResultToCampaignLead(formData: FormData): Pro
             campaignId: campaign.id,
             createdAt: syncAt,
             label,
-            redditItemId: playgroundResult.redditItemId,
+            sourceItemId: playgroundResult.sourceItemId,
             score,
             updatedAt: syncAt,
             userId: campaign.userId,
@@ -442,9 +443,9 @@ export async function addPlaygroundResultToCampaignLead(formData: FormData): Pro
 
     await tx.campaignDailySemanticScan.upsert({
       where: {
-        campaignId_redditItemId: {
+        campaignId_sourceItemId: {
           campaignId: campaign.id,
-          redditItemId: playgroundResult.redditItemId,
+          sourceItemId: playgroundResult.sourceItemId,
         },
       },
       update: {
@@ -461,7 +462,7 @@ export async function addPlaygroundResultToCampaignLead(formData: FormData): Pro
         bestScore: playgroundResult.bestScore,
         campaignId: campaign.id,
         createdAt: syncAt,
-        redditItemId: playgroundResult.redditItemId,
+        sourceItemId: playgroundResult.sourceItemId,
         status: "MATCHED",
         updatedAt: syncAt,
       },

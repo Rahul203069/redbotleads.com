@@ -39,7 +39,7 @@ export type OutreachRunPostSumAggregateOutputType = {
 export type OutreachRunPostMinAggregateOutputType = {
   id: string | null
   runId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   leadId: string | null
   status: $Enums.OutreachRunPostStatus | null
   commentCount: number | null
@@ -54,7 +54,7 @@ export type OutreachRunPostMinAggregateOutputType = {
 export type OutreachRunPostMaxAggregateOutputType = {
   id: string | null
   runId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   leadId: string | null
   status: $Enums.OutreachRunPostStatus | null
   commentCount: number | null
@@ -69,7 +69,7 @@ export type OutreachRunPostMaxAggregateOutputType = {
 export type OutreachRunPostCountAggregateOutputType = {
   id: number
   runId: number
-  redditItemId: number
+  sourceItemId: number
   leadId: number
   status: number
   commentCount: number
@@ -96,7 +96,7 @@ export type OutreachRunPostSumAggregateInputType = {
 export type OutreachRunPostMinAggregateInputType = {
   id?: true
   runId?: true
-  redditItemId?: true
+  sourceItemId?: true
   leadId?: true
   status?: true
   commentCount?: true
@@ -111,7 +111,7 @@ export type OutreachRunPostMinAggregateInputType = {
 export type OutreachRunPostMaxAggregateInputType = {
   id?: true
   runId?: true
-  redditItemId?: true
+  sourceItemId?: true
   leadId?: true
   status?: true
   commentCount?: true
@@ -126,7 +126,7 @@ export type OutreachRunPostMaxAggregateInputType = {
 export type OutreachRunPostCountAggregateInputType = {
   id?: true
   runId?: true
-  redditItemId?: true
+  sourceItemId?: true
   leadId?: true
   status?: true
   commentCount?: true
@@ -228,7 +228,7 @@ export type OutreachRunPostGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type OutreachRunPostGroupByOutputType = {
   id: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   leadId: string | null
   status: $Enums.OutreachRunPostStatus
   commentCount: number
@@ -266,7 +266,7 @@ export type OutreachRunPostWhereInput = {
   NOT?: Prisma.OutreachRunPostWhereInput | Prisma.OutreachRunPostWhereInput[]
   id?: Prisma.StringFilter<"OutreachRunPost"> | string
   runId?: Prisma.StringFilter<"OutreachRunPost"> | string
-  redditItemId?: Prisma.StringFilter<"OutreachRunPost"> | string
+  sourceItemId?: Prisma.StringFilter<"OutreachRunPost"> | string
   leadId?: Prisma.StringNullableFilter<"OutreachRunPost"> | string | null
   status?: Prisma.EnumOutreachRunPostStatusFilter<"OutreachRunPost"> | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFilter<"OutreachRunPost"> | number
@@ -277,14 +277,14 @@ export type OutreachRunPostWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"OutreachRunPost"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OutreachRunPost"> | Date | string
   run?: Prisma.XOR<Prisma.OutreachRunScalarRelationFilter, Prisma.OutreachRunWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
   attempts?: Prisma.OutreachAttemptListRelationFilter
 }
 
 export type OutreachRunPostOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
@@ -295,18 +295,18 @@ export type OutreachRunPostOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   run?: Prisma.OutreachRunOrderByWithRelationInput
-  redditItem?: Prisma.RedditItemOrderByWithRelationInput
+  sourceItem?: Prisma.SourceItemOrderByWithRelationInput
   attempts?: Prisma.OutreachAttemptOrderByRelationAggregateInput
 }
 
 export type OutreachRunPostWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  runId_redditItemId?: Prisma.OutreachRunPostRunIdRedditItemIdCompoundUniqueInput
+  runId_sourceItemId?: Prisma.OutreachRunPostRunIdSourceItemIdCompoundUniqueInput
   AND?: Prisma.OutreachRunPostWhereInput | Prisma.OutreachRunPostWhereInput[]
   OR?: Prisma.OutreachRunPostWhereInput[]
   NOT?: Prisma.OutreachRunPostWhereInput | Prisma.OutreachRunPostWhereInput[]
   runId?: Prisma.StringFilter<"OutreachRunPost"> | string
-  redditItemId?: Prisma.StringFilter<"OutreachRunPost"> | string
+  sourceItemId?: Prisma.StringFilter<"OutreachRunPost"> | string
   leadId?: Prisma.StringNullableFilter<"OutreachRunPost"> | string | null
   status?: Prisma.EnumOutreachRunPostStatusFilter<"OutreachRunPost"> | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFilter<"OutreachRunPost"> | number
@@ -317,14 +317,14 @@ export type OutreachRunPostWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"OutreachRunPost"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OutreachRunPost"> | Date | string
   run?: Prisma.XOR<Prisma.OutreachRunScalarRelationFilter, Prisma.OutreachRunWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
   attempts?: Prisma.OutreachAttemptListRelationFilter
-}, "id" | "runId_redditItemId">
+}, "id" | "runId_sourceItemId">
 
 export type OutreachRunPostOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
@@ -347,7 +347,7 @@ export type OutreachRunPostScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OutreachRunPostScalarWhereWithAggregatesInput | Prisma.OutreachRunPostScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"OutreachRunPost"> | string
   runId?: Prisma.StringWithAggregatesFilter<"OutreachRunPost"> | string
-  redditItemId?: Prisma.StringWithAggregatesFilter<"OutreachRunPost"> | string
+  sourceItemId?: Prisma.StringWithAggregatesFilter<"OutreachRunPost"> | string
   leadId?: Prisma.StringNullableWithAggregatesFilter<"OutreachRunPost"> | string | null
   status?: Prisma.EnumOutreachRunPostStatusWithAggregatesFilter<"OutreachRunPost"> | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntWithAggregatesFilter<"OutreachRunPost"> | number
@@ -371,14 +371,14 @@ export type OutreachRunPostCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   run: Prisma.OutreachRunCreateNestedOneWithoutPostsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutOutreachRunPostsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutOutreachRunPostsInput
   attempts?: Prisma.OutreachAttemptCreateNestedManyWithoutRunPostInput
 }
 
 export type OutreachRunPostUncheckedCreateInput = {
   id?: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   leadId?: string | null
   status?: $Enums.OutreachRunPostStatus
   commentCount?: number
@@ -403,14 +403,14 @@ export type OutreachRunPostUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   run?: Prisma.OutreachRunUpdateOneRequiredWithoutPostsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutOutreachRunPostsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutOutreachRunPostsNestedInput
   attempts?: Prisma.OutreachAttemptUpdateManyWithoutRunPostNestedInput
 }
 
 export type OutreachRunPostUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOutreachRunPostStatusFieldUpdateOperationsInput | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -426,7 +426,7 @@ export type OutreachRunPostUncheckedUpdateInput = {
 export type OutreachRunPostCreateManyInput = {
   id?: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   leadId?: string | null
   status?: $Enums.OutreachRunPostStatus
   commentCount?: number
@@ -454,7 +454,7 @@ export type OutreachRunPostUpdateManyMutationInput = {
 export type OutreachRunPostUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOutreachRunPostStatusFieldUpdateOperationsInput | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -476,15 +476,15 @@ export type OutreachRunPostOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type OutreachRunPostRunIdRedditItemIdCompoundUniqueInput = {
+export type OutreachRunPostRunIdSourceItemIdCompoundUniqueInput = {
   runId: string
-  redditItemId: string
+  sourceItemId: string
 }
 
 export type OutreachRunPostCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
@@ -504,7 +504,7 @@ export type OutreachRunPostAvgOrderByAggregateInput = {
 export type OutreachRunPostMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
@@ -519,7 +519,7 @@ export type OutreachRunPostMaxOrderByAggregateInput = {
 export type OutreachRunPostMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
@@ -541,45 +541,45 @@ export type OutreachRunPostNullableScalarRelationFilter = {
   isNot?: Prisma.OutreachRunPostWhereInput | null
 }
 
-export type OutreachRunPostCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput> | Prisma.OutreachRunPostCreateWithoutRedditItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.OutreachRunPostCreateManyRedditItemInputEnvelope
+export type OutreachRunPostCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput> | Prisma.OutreachRunPostCreateWithoutSourceItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.OutreachRunPostCreateManySourceItemInputEnvelope
   connect?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
 }
 
-export type OutreachRunPostUncheckedCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput> | Prisma.OutreachRunPostCreateWithoutRedditItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.OutreachRunPostCreateManyRedditItemInputEnvelope
+export type OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput> | Prisma.OutreachRunPostCreateWithoutSourceItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.OutreachRunPostCreateManySourceItemInputEnvelope
   connect?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
 }
 
-export type OutreachRunPostUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput> | Prisma.OutreachRunPostCreateWithoutRedditItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.OutreachRunPostCreateManyRedditItemInputEnvelope
+export type OutreachRunPostUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput> | Prisma.OutreachRunPostCreateWithoutSourceItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.OutreachRunPostCreateManySourceItemInputEnvelope
   set?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
   disconnect?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
   delete?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
   connect?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
-  update?: Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.OutreachRunPostUpdateManyWithWhereWithoutRedditItemInput | Prisma.OutreachRunPostUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.OutreachRunPostUpdateManyWithWhereWithoutSourceItemInput | Prisma.OutreachRunPostUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.OutreachRunPostScalarWhereInput | Prisma.OutreachRunPostScalarWhereInput[]
 }
 
-export type OutreachRunPostUncheckedUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput> | Prisma.OutreachRunPostCreateWithoutRedditItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.OutreachRunPostCreateManyRedditItemInputEnvelope
+export type OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput> | Prisma.OutreachRunPostCreateWithoutSourceItemInput[] | Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput | Prisma.OutreachRunPostCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.OutreachRunPostUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.OutreachRunPostCreateManySourceItemInputEnvelope
   set?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
   disconnect?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
   delete?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
   connect?: Prisma.OutreachRunPostWhereUniqueInput | Prisma.OutreachRunPostWhereUniqueInput[]
-  update?: Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.OutreachRunPostUpdateManyWithWhereWithoutRedditItemInput | Prisma.OutreachRunPostUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.OutreachRunPostUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.OutreachRunPostUpdateManyWithWhereWithoutSourceItemInput | Prisma.OutreachRunPostUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.OutreachRunPostScalarWhereInput | Prisma.OutreachRunPostScalarWhereInput[]
 }
 
@@ -645,7 +645,7 @@ export type OutreachRunPostUpdateOneWithoutAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OutreachRunPostUpdateToOneWithWhereWithoutAttemptsInput, Prisma.OutreachRunPostUpdateWithoutAttemptsInput>, Prisma.OutreachRunPostUncheckedUpdateWithoutAttemptsInput>
 }
 
-export type OutreachRunPostCreateWithoutRedditItemInput = {
+export type OutreachRunPostCreateWithoutSourceItemInput = {
   id?: string
   leadId?: string | null
   status?: $Enums.OutreachRunPostStatus
@@ -660,7 +660,7 @@ export type OutreachRunPostCreateWithoutRedditItemInput = {
   attempts?: Prisma.OutreachAttemptCreateNestedManyWithoutRunPostInput
 }
 
-export type OutreachRunPostUncheckedCreateWithoutRedditItemInput = {
+export type OutreachRunPostUncheckedCreateWithoutSourceItemInput = {
   id?: string
   runId: string
   leadId?: string | null
@@ -675,30 +675,30 @@ export type OutreachRunPostUncheckedCreateWithoutRedditItemInput = {
   attempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutRunPostInput
 }
 
-export type OutreachRunPostCreateOrConnectWithoutRedditItemInput = {
+export type OutreachRunPostCreateOrConnectWithoutSourceItemInput = {
   where: Prisma.OutreachRunPostWhereUniqueInput
-  create: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput>
+  create: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput>
 }
 
-export type OutreachRunPostCreateManyRedditItemInputEnvelope = {
-  data: Prisma.OutreachRunPostCreateManyRedditItemInput | Prisma.OutreachRunPostCreateManyRedditItemInput[]
+export type OutreachRunPostCreateManySourceItemInputEnvelope = {
+  data: Prisma.OutreachRunPostCreateManySourceItemInput | Prisma.OutreachRunPostCreateManySourceItemInput[]
   skipDuplicates?: boolean
 }
 
-export type OutreachRunPostUpsertWithWhereUniqueWithoutRedditItemInput = {
+export type OutreachRunPostUpsertWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.OutreachRunPostWhereUniqueInput
-  update: Prisma.XOR<Prisma.OutreachRunPostUpdateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedUpdateWithoutRedditItemInput>
-  create: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutRedditItemInput>
+  update: Prisma.XOR<Prisma.OutreachRunPostUpdateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedUpdateWithoutSourceItemInput>
+  create: Prisma.XOR<Prisma.OutreachRunPostCreateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedCreateWithoutSourceItemInput>
 }
 
-export type OutreachRunPostUpdateWithWhereUniqueWithoutRedditItemInput = {
+export type OutreachRunPostUpdateWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.OutreachRunPostWhereUniqueInput
-  data: Prisma.XOR<Prisma.OutreachRunPostUpdateWithoutRedditItemInput, Prisma.OutreachRunPostUncheckedUpdateWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.OutreachRunPostUpdateWithoutSourceItemInput, Prisma.OutreachRunPostUncheckedUpdateWithoutSourceItemInput>
 }
 
-export type OutreachRunPostUpdateManyWithWhereWithoutRedditItemInput = {
+export type OutreachRunPostUpdateManyWithWhereWithoutSourceItemInput = {
   where: Prisma.OutreachRunPostScalarWhereInput
-  data: Prisma.XOR<Prisma.OutreachRunPostUpdateManyMutationInput, Prisma.OutreachRunPostUncheckedUpdateManyWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.OutreachRunPostUpdateManyMutationInput, Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemInput>
 }
 
 export type OutreachRunPostScalarWhereInput = {
@@ -707,7 +707,7 @@ export type OutreachRunPostScalarWhereInput = {
   NOT?: Prisma.OutreachRunPostScalarWhereInput | Prisma.OutreachRunPostScalarWhereInput[]
   id?: Prisma.StringFilter<"OutreachRunPost"> | string
   runId?: Prisma.StringFilter<"OutreachRunPost"> | string
-  redditItemId?: Prisma.StringFilter<"OutreachRunPost"> | string
+  sourceItemId?: Prisma.StringFilter<"OutreachRunPost"> | string
   leadId?: Prisma.StringNullableFilter<"OutreachRunPost"> | string | null
   status?: Prisma.EnumOutreachRunPostStatusFilter<"OutreachRunPost"> | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFilter<"OutreachRunPost"> | number
@@ -730,13 +730,13 @@ export type OutreachRunPostCreateWithoutRunInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutOutreachRunPostsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutOutreachRunPostsInput
   attempts?: Prisma.OutreachAttemptCreateNestedManyWithoutRunPostInput
 }
 
 export type OutreachRunPostUncheckedCreateWithoutRunInput = {
   id?: string
-  redditItemId: string
+  sourceItemId: string
   leadId?: string | null
   status?: $Enums.OutreachRunPostStatus
   commentCount?: number
@@ -787,13 +787,13 @@ export type OutreachRunPostCreateWithoutAttemptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   run: Prisma.OutreachRunCreateNestedOneWithoutPostsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutOutreachRunPostsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutOutreachRunPostsInput
 }
 
 export type OutreachRunPostUncheckedCreateWithoutAttemptsInput = {
   id?: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   leadId?: string | null
   status?: $Enums.OutreachRunPostStatus
   commentCount?: number
@@ -833,13 +833,13 @@ export type OutreachRunPostUpdateWithoutAttemptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   run?: Prisma.OutreachRunUpdateOneRequiredWithoutPostsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutOutreachRunPostsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutOutreachRunPostsNestedInput
 }
 
 export type OutreachRunPostUncheckedUpdateWithoutAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOutreachRunPostStatusFieldUpdateOperationsInput | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -851,7 +851,7 @@ export type OutreachRunPostUncheckedUpdateWithoutAttemptsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type OutreachRunPostCreateManyRedditItemInput = {
+export type OutreachRunPostCreateManySourceItemInput = {
   id?: string
   runId: string
   leadId?: string | null
@@ -865,7 +865,7 @@ export type OutreachRunPostCreateManyRedditItemInput = {
   updatedAt?: Date | string
 }
 
-export type OutreachRunPostUpdateWithoutRedditItemInput = {
+export type OutreachRunPostUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOutreachRunPostStatusFieldUpdateOperationsInput | $Enums.OutreachRunPostStatus
@@ -880,7 +880,7 @@ export type OutreachRunPostUpdateWithoutRedditItemInput = {
   attempts?: Prisma.OutreachAttemptUpdateManyWithoutRunPostNestedInput
 }
 
-export type OutreachRunPostUncheckedUpdateWithoutRedditItemInput = {
+export type OutreachRunPostUncheckedUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -895,7 +895,7 @@ export type OutreachRunPostUncheckedUpdateWithoutRedditItemInput = {
   attempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutRunPostNestedInput
 }
 
-export type OutreachRunPostUncheckedUpdateManyWithoutRedditItemInput = {
+export type OutreachRunPostUncheckedUpdateManyWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -911,7 +911,7 @@ export type OutreachRunPostUncheckedUpdateManyWithoutRedditItemInput = {
 
 export type OutreachRunPostCreateManyRunInput = {
   id?: string
-  redditItemId: string
+  sourceItemId: string
   leadId?: string | null
   status?: $Enums.OutreachRunPostStatus
   commentCount?: number
@@ -934,13 +934,13 @@ export type OutreachRunPostUpdateWithoutRunInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutOutreachRunPostsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutOutreachRunPostsNestedInput
   attempts?: Prisma.OutreachAttemptUpdateManyWithoutRunPostNestedInput
 }
 
 export type OutreachRunPostUncheckedUpdateWithoutRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOutreachRunPostStatusFieldUpdateOperationsInput | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -955,7 +955,7 @@ export type OutreachRunPostUncheckedUpdateWithoutRunInput = {
 
 export type OutreachRunPostUncheckedUpdateManyWithoutRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOutreachRunPostStatusFieldUpdateOperationsInput | $Enums.OutreachRunPostStatus
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1001,7 +1001,7 @@ export type OutreachRunPostCountOutputTypeCountAttemptsArgs<ExtArgs extends runt
 export type OutreachRunPostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   leadId?: boolean
   status?: boolean
   commentCount?: boolean
@@ -1012,7 +1012,7 @@ export type OutreachRunPostSelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdAt?: boolean
   updatedAt?: boolean
   run?: boolean | Prisma.OutreachRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   attempts?: boolean | Prisma.OutreachRunPost$attemptsArgs<ExtArgs>
   _count?: boolean | Prisma.OutreachRunPostCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["outreachRunPost"]>
@@ -1020,7 +1020,7 @@ export type OutreachRunPostSelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type OutreachRunPostSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   leadId?: boolean
   status?: boolean
   commentCount?: boolean
@@ -1031,13 +1031,13 @@ export type OutreachRunPostSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   createdAt?: boolean
   updatedAt?: boolean
   run?: boolean | Prisma.OutreachRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["outreachRunPost"]>
 
 export type OutreachRunPostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   leadId?: boolean
   status?: boolean
   commentCount?: boolean
@@ -1048,13 +1048,13 @@ export type OutreachRunPostSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   createdAt?: boolean
   updatedAt?: boolean
   run?: boolean | Prisma.OutreachRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["outreachRunPost"]>
 
 export type OutreachRunPostSelectScalar = {
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   leadId?: boolean
   status?: boolean
   commentCount?: boolean
@@ -1066,33 +1066,33 @@ export type OutreachRunPostSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OutreachRunPostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "runId" | "redditItemId" | "leadId" | "status" | "commentCount" | "selectedCount" | "error" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["outreachRunPost"]>
+export type OutreachRunPostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "runId" | "sourceItemId" | "leadId" | "status" | "commentCount" | "selectedCount" | "error" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["outreachRunPost"]>
 export type OutreachRunPostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   run?: boolean | Prisma.OutreachRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   attempts?: boolean | Prisma.OutreachRunPost$attemptsArgs<ExtArgs>
   _count?: boolean | Prisma.OutreachRunPostCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OutreachRunPostIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   run?: boolean | Prisma.OutreachRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 export type OutreachRunPostIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   run?: boolean | Prisma.OutreachRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 
 export type $OutreachRunPostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OutreachRunPost"
   objects: {
     run: Prisma.$OutreachRunPayload<ExtArgs>
-    redditItem: Prisma.$RedditItemPayload<ExtArgs>
+    sourceItem: Prisma.$SourceItemPayload<ExtArgs>
     attempts: Prisma.$OutreachAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     runId: string
-    redditItemId: string
+    sourceItemId: string
     leadId: string | null
     status: $Enums.OutreachRunPostStatus
     commentCount: number
@@ -1497,7 +1497,7 @@ readonly fields: OutreachRunPostFieldRefs;
 export interface Prisma__OutreachRunPostClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   run<T extends Prisma.OutreachRunDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OutreachRunDefaultArgs<ExtArgs>>): Prisma.Prisma__OutreachRunClient<runtime.Types.Result.GetResult<Prisma.$OutreachRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  redditItem<T extends Prisma.RedditItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RedditItemDefaultArgs<ExtArgs>>): Prisma.Prisma__RedditItemClient<runtime.Types.Result.GetResult<Prisma.$RedditItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sourceItem<T extends Prisma.SourceItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItemDefaultArgs<ExtArgs>>): Prisma.Prisma__SourceItemClient<runtime.Types.Result.GetResult<Prisma.$SourceItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attempts<T extends Prisma.OutreachRunPost$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OutreachRunPost$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutreachAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1530,7 +1530,7 @@ export interface Prisma__OutreachRunPostClient<T, Null = never, ExtArgs extends 
 export interface OutreachRunPostFieldRefs {
   readonly id: Prisma.FieldRef<"OutreachRunPost", 'String'>
   readonly runId: Prisma.FieldRef<"OutreachRunPost", 'String'>
-  readonly redditItemId: Prisma.FieldRef<"OutreachRunPost", 'String'>
+  readonly sourceItemId: Prisma.FieldRef<"OutreachRunPost", 'String'>
   readonly leadId: Prisma.FieldRef<"OutreachRunPost", 'String'>
   readonly status: Prisma.FieldRef<"OutreachRunPost", 'OutreachRunPostStatus'>
   readonly commentCount: Prisma.FieldRef<"OutreachRunPost", 'Int'>

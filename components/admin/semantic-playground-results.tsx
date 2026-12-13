@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDownWideNarrow, Check, Copy, ExternalLink, Loader2, Plus } from "lucide-react";
@@ -40,13 +42,14 @@ export type SemanticPlaygroundResultItem = {
   label: string | null;
   model: string | null;
   painPoints: string[];
-  redditItem: {
+  sourceItem: {
+    platform: "REDDIT" | "X";
     author: string | null;
     body: string | null;
     createdUtc: string;
     description: string | null;
     fetchedAt: string;
-    subreddit: string;
+    subreddit: string | null;
     title: string | null;
     url: string | null;
   };
@@ -269,8 +272,8 @@ function SortButton({
 function ResultCard({ result }: { result: SemanticPlaygroundResultItem }) {
   const router = useRouter();
   const { toast } = useToast();
-  const sourceText = getSourcePreview(result.redditItem.body, result.redditItem.description);
-  const inferredSyncAtIso = getInferredDailySemanticSyncIso(result.redditItem.fetchedAt);
+  const sourceText = getSourcePreview(result.sourceItem.body, result.sourceItem.description);
+  const inferredSyncAtIso = getInferredDailySemanticSyncIso(result.sourceItem.fetchedAt);
   const inferredSyncAtInputValue = inferredSyncAtIso ? isoToIstInputValue(inferredSyncAtIso) : "";
   const [dialogOpen, setDialogOpen] = useState(false);
   const [syncAt, setSyncAt] = useState(inferredSyncAtInputValue);
@@ -335,12 +338,12 @@ function ResultCard({ result }: { result: SemanticPlaygroundResultItem }) {
             </div>
 
             <h4 className="mt-3 text-[15px] font-bold leading-6 text-[#ffffff] [overflow-wrap:anywhere]">
-              {result.redditItem.title || sourceText || "Untitled Reddit post"}
+              {result.sourceItem.title || sourceText || "Untitled post"}
             </h4>
             <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b3b3b3]">
-              <span>r/{result.redditItem.subreddit}</span>
-              <span>Fetched {formatDate(result.redditItem.fetchedAt)}</span>
-              <span>Posted {formatDate(result.redditItem.createdUtc)}</span>
+              <span>{formatSourceLocation(result.sourceItem)}</span>
+              <span>Fetched {formatDate(result.sourceItem.fetchedAt)}</span>
+              <span>Posted {formatDate(result.sourceItem.createdUtc)}</span>
               {result.intentType ? <span>{formatEnum(result.intentType)}</span> : null}
               {result.buyerStage ? <span>{formatEnum(result.buyerStage)}</span> : null}
             </div>
@@ -379,15 +382,15 @@ function ResultCard({ result }: { result: SemanticPlaygroundResultItem }) {
             {sourceText ? <p className="mt-4 text-[13px] leading-5 text-[#b3b3b3]">{sourceText}</p> : null}
 
             <div className="mt-4 flex flex-wrap gap-2">
-              {result.redditItem.url ? (
+              {result.sourceItem.url ? (
                 <Link
                   className="inline-flex min-h-9 items-center rounded-full bg-[#1ed760] px-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#121212] transition-colors hover:bg-[#3be477]"
-                  href={result.redditItem.url}
+                  href={result.sourceItem.url}
                   rel="noreferrer"
                   target="_blank"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  View on Reddit
+                  View source
                 </Link>
               ) : null}
               <button
@@ -426,10 +429,10 @@ function ResultCard({ result }: { result: SemanticPlaygroundResultItem }) {
               <div className="flex flex-wrap items-center gap-2">
                 <StatusPill label={`score ${result.score ?? "-"}`} tone="good" />
                 <StatusPill label={`semantic ${result.bestScore.toFixed(3)}`} tone="neutral" />
-                <StatusPill label={`r/${result.redditItem.subreddit}`} tone="neutral" />
+                <StatusPill label={`${formatSourceLocation(result.sourceItem)}`} tone="neutral" />
               </div>
               <p className="mt-3 text-[14px] font-semibold leading-6 text-[#ffffff] [overflow-wrap:anywhere]">
-                {result.redditItem.title || sourceText || "Untitled Reddit post"}
+                {result.sourceItem.title || sourceText || "Untitled post"}
               </p>
               {result.summary ? <p className="mt-2 text-[13px] leading-5 text-[#cbcbcb]">{result.summary}</p> : null}
             </div>
@@ -438,7 +441,7 @@ function ResultCard({ result }: { result: SemanticPlaygroundResultItem }) {
               <div className="rounded-[16px] bg-[#1f1f1f] px-4 py-3 shadow-[rgb(124,124,124)_0px_0px_0px_1px_inset]">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#b3b3b3]">Fetched</p>
                 <p className="mt-2 text-[13px] font-semibold leading-5 text-[#ffffff]">
-                  {formatTimestamp(result.redditItem.fetchedAt, "Asia/Kolkata")} IST
+                  {formatTimestamp(result.sourceItem.fetchedAt, "Asia/Kolkata")} IST
                 </p>
               </div>
               <div className="rounded-[16px] bg-[#12331f] px-4 py-3 shadow-[rgb(30,215,96)_0px_0px_0px_1px_inset]">
@@ -639,15 +642,15 @@ function formatPlaygroundLeadForJson(result: SemanticPlaygroundResultItem) {
     model: result.model,
     error: result.error,
     matchedQuery: result.bestQueryText,
-    redditItem: {
-      author: result.redditItem.author,
-      body: result.redditItem.body,
-      createdUtc: result.redditItem.createdUtc,
-      description: result.redditItem.description,
-      fetchedAt: result.redditItem.fetchedAt,
-      subreddit: result.redditItem.subreddit,
-      title: result.redditItem.title,
-      url: result.redditItem.url,
+    sourceItem: {
+      author: result.sourceItem.author,
+      body: result.sourceItem.body,
+      createdUtc: result.sourceItem.createdUtc,
+      description: result.sourceItem.description,
+      fetchedAt: result.sourceItem.fetchedAt,
+      subreddit: result.sourceItem.subreddit,
+      title: result.sourceItem.title,
+      url: result.sourceItem.url,
     },
   };
 }

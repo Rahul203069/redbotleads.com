@@ -17,12 +17,20 @@ export const LeadType = {
 export type LeadType = (typeof LeadType)[keyof typeof LeadType]
 
 
-export const RedditItemType = {
+export const SourcePlatform = {
+  REDDIT: 'REDDIT',
+  X: 'X'
+} as const
+
+export type SourcePlatform = (typeof SourcePlatform)[keyof typeof SourcePlatform]
+
+
+export const SourceItemType = {
   POST: 'POST',
   COMMENT: 'COMMENT'
 } as const
 
-export type RedditItemType = (typeof RedditItemType)[keyof typeof RedditItemType]
+export type SourceItemType = (typeof SourceItemType)[keyof typeof SourceItemType]
 
 
 export const LeadLabel = {

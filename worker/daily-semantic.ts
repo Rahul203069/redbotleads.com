@@ -37,11 +37,11 @@ import {
 } from "./queues";
 
 type CandidateRow = {
-  redditItemId: string;
+  sourceItemId: string;
 };
 
 type MatchRow = {
-  redditItemId: string;
+  sourceItemId: string;
   queryId: string;
   queryText: string;
   similarity: number;
@@ -77,6 +77,7 @@ async function runDailySemanticCampaign(data: DailySemanticCampaignJobData, jobI
   try {
   const campaign = await prisma.campaign.findFirst({
     where: {
+      enabledPlatforms: { has: "REDDIT" },
       id: data.campaignId,
       isActive: true,
     },
@@ -190,25 +191,25 @@ async function runDailySemanticCampaign(data: DailySemanticCampaignJobData, jobI
       break;
     }
 
-    const candidateIds = candidateRows.map((row) => row.redditItemId);
+    const candidateIds = candidateRows.map((row) => row.sourceItemId);
     const matchRows = await findBestMatches({
       campaignId: campaign.id,
-      redditItemIds: candidateIds,
+      sourceItemIds: candidateIds,
     });
-    const matchByRedditItemId = new Map(matchRows.map((row) => [row.redditItemId, row]));
+    const matchBySourceItemId = new Map(matchRows.map((row) => [row.sourceItemId, row]));
 
     const noMatchScans = candidateIds
-      .filter((redditItemId) => !matchByRedditItemId.has(redditItemId))
-      .map((redditItemId) => ({
+      .filter((sourceItemId) => !matchBySourceItemId.has(sourceItemId))
+      .map((sourceItemId) => ({
         campaignId: campaign.id,
         campaignRunId: data.campaignRunId,
-        redditItemId,
+        sourceItemId,
         status: "NO_MATCH" as const,
       }));
     const matchedScans = matchRows.map((match) => ({
       campaignId: campaign.id,
       campaignRunId: data.campaignRunId,
-      redditItemId: match.redditItemId,
+      sourceItemId: match.sourceItemId,
       status: "MATCHED" as const,
       bestScore: match.similarity,
       bestQueryId: match.queryId,
@@ -220,7 +221,7 @@ async function runDailySemanticCampaign(data: DailySemanticCampaignJobData, jobI
     for (const match of matchRows) {
       const lead = await ensureLead({
         campaignId: campaign.id,
-        redditItemId: match.redditItemId,
+        sourceItemId: match.sourceItemId,
         userId: campaign.userId,
       });
 
@@ -317,14 +318,15 @@ async function loadCandidateRows({
 }) {
   return prisma.$queryRaw<CandidateRow[]>(
     Prisma.sql`
-      SELECT "ri"."id" AS "redditItemId"
+      SELECT "ri"."id" AS "sourceItemId"
       FROM "RedditItem" "ri"
       JOIN "RedditItemEmbedding" "rie"
         ON "rie"."redditItemId" = "ri"."id"
       LEFT JOIN "CampaignDailySemanticScan" "scan"
         ON "scan"."campaignId" = ${campaignId}
        AND "scan"."redditItemId" = "ri"."id"
-      WHERE "ri"."type" = 'POST'
+      WHERE "ri"."platform" = 'REDDIT'
+        AND "ri"."type" = 'POST'
         AND "ri"."subreddit" IN (${Prisma.join(subreddits)})
         AND "ri"."createdUtc" >= ${redditPostRecencyCutoff}
         AND "ri"."fetchedAt" >= ${lookbackSince}
@@ -338,32 +340,32 @@ async function loadCandidateRows({
 
 async function findBestMatches({
   campaignId,
-  redditItemIds,
+  sourceItemIds,
 }: {
   campaignId: string;
-  redditItemIds: string[];
+  sourceItemIds: string[];
 }) {
-  if (redditItemIds.length === 0) {
+  if (sourceItemIds.length === 0) {
     return [];
   }
 
-  const effectiveTopK = Math.max(dailySemanticTopKPerQuery, redditItemIds.length);
+  const effectiveTopK = Math.max(dailySemanticTopKPerQuery, sourceItemIds.length);
 
   return prisma.$queryRaw<MatchRow[]>(
     Prisma.sql`
       WITH "queryMatches" AS (
         SELECT
-          "candidate"."redditItemId" AS "redditItemId",
+          "candidate"."sourceItemId" AS "sourceItemId",
           "csq"."id" AS "queryId",
           "csq"."queryText" AS "queryText",
           "candidate"."similarity" AS "similarity"
         FROM "CampaignSemanticQuery" "csq"
         CROSS JOIN LATERAL (
           SELECT
-            "rie"."redditItemId" AS "redditItemId",
+            "rie"."redditItemId" AS "sourceItemId",
             1 - ("rie"."embedding" <=> "csq"."embedding") AS "similarity"
           FROM "RedditItemEmbedding" "rie"
-          WHERE "rie"."redditItemId" IN (${Prisma.join(redditItemIds)})
+          WHERE "rie"."redditItemId" IN (${Prisma.join(sourceItemIds)})
             AND "rie"."embedding" IS NOT NULL
           ORDER BY "rie"."embedding" <=> "csq"."embedding" ASC
           LIMIT ${effectiveTopK}
@@ -372,13 +374,13 @@ async function findBestMatches({
           AND "csq"."embedding" IS NOT NULL
           AND "candidate"."similarity" >= ${semanticMatchThreshold}
       )
-      SELECT DISTINCT ON ("redditItemId")
-        "redditItemId",
+      SELECT DISTINCT ON ("sourceItemId")
+        "sourceItemId",
         "queryId",
         "queryText",
         "similarity"
       FROM "queryMatches"
-      ORDER BY "redditItemId", "similarity" DESC
+      ORDER BY "sourceItemId", "similarity" DESC
     `,
   );
 }
@@ -386,18 +388,18 @@ async function findBestMatches({
 async function ensureLead({
   campaignId,
   userId,
-  redditItemId,
+  sourceItemId,
 }: {
   campaignId: string;
   userId: string;
-  redditItemId: string;
+  sourceItemId: string;
 }) {
   try {
     const lead = await prisma.lead.create({
       data: {
         campaignId,
         userId,
-        redditItemId,
+        sourceItemId,
       },
       select: {
         id: true,
@@ -415,7 +417,7 @@ async function ensureLead({
         where: {
           campaignId,
           userId,
-          redditItemId,
+          sourceItemId,
         },
         select: {
           id: true,

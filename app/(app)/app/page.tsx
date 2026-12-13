@@ -1,3 +1,5 @@
+
+import { formatSourceLocation } from "@/lib/source-item";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -97,8 +99,9 @@ export default async function AppHomePage() {
                 summary: true,
               },
             },
-            redditItem: {
+            sourceItem: {
               select: {
+                platform: true,
                 subreddit: true,
                 title: true,
                 url: true,
@@ -211,10 +214,10 @@ export default async function AppHomePage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-[13px] font-bold text-[#fdfdfd]">
-                        {lead.redditItem.title || `Lead from r/${lead.redditItem.subreddit}`}
+                        {lead.sourceItem.title || `Lead from ${formatSourceLocation(lead.sourceItem)}`}
                       </p>
                       <p className="mt-1 text-[12px] uppercase tracking-[0.18em] text-[#b3b3b3]">
-                        r/{lead.redditItem.subreddit}
+                        {formatSourceLocation(lead.sourceItem)}
                       </p>
                     </div>
                     <span className="rounded-full bg-[#1f1f1f] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1ed760]">
@@ -228,8 +231,8 @@ export default async function AppHomePage() {
                     <span className="text-[12px] text-[#b3b3b3]">{formatDate(lead.createdAt, browserTimeZone)}</span>
                     <div className="flex flex-wrap gap-2">
                       {campaign ? <MiniLink href={`/campaigns/${campaign.id}`}>Open</MiniLink> : null}
-                      {lead.redditItem.url ? (
-                        <MiniExternalLink href={lead.redditItem.url}>Reddit</MiniExternalLink>
+                      {lead.sourceItem.url ? (
+                        <MiniExternalLink href={lead.sourceItem.url}>Reddit</MiniExternalLink>
                       ) : null}
                     </div>
                   </div>
@@ -320,8 +323,9 @@ async function AdminWorkspaceDashboard({
           },
         },
         ai: { select: { summary: true } },
-        redditItem: {
+        sourceItem: {
           select: {
+            platform: true,
             subreddit: true,
             title: true,
             url: true,
@@ -472,10 +476,10 @@ async function AdminWorkspaceDashboard({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-[13px] font-bold text-[#fdfdfd]">
-                        {lead.redditItem.title || `Lead from r/${lead.redditItem.subreddit}`}
+                        {lead.sourceItem.title || `Lead from ${formatSourceLocation(lead.sourceItem)}`}
                       </p>
                       <p className="mt-1 text-[12px] uppercase tracking-[0.18em] text-[#b3b3b3]">
-                        {lead.campaignDisplayName} / r/{lead.redditItem.subreddit}
+                        {lead.campaignDisplayName} / {formatSourceLocation(lead.sourceItem)}
                       </p>
                     </div>
                     <span className="rounded-full bg-[#1f1f1f] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1ed760]">
@@ -489,7 +493,7 @@ async function AdminWorkspaceDashboard({
                     <span className="text-[12px] text-[#b3b3b3]">{formatDate(lead.createdAt)}</span>
                     <div className="flex flex-wrap gap-2">
                       <MiniLink href={`/campaigns/${lead.campaign.id}`}>Open</MiniLink>
-                      {lead.redditItem.url ? <MiniExternalLink href={lead.redditItem.url}>Reddit</MiniExternalLink> : null}
+                      {lead.sourceItem.url ? <MiniExternalLink href={lead.sourceItem.url}>Reddit</MiniExternalLink> : null}
                     </div>
                   </div>
                 </div>
@@ -655,7 +659,7 @@ async function getCampaignTrendAggregates({
       WITH "classifiedLeads" AS (
         SELECT
           "lead"."campaignId" AS "campaignId",
-          "lead"."redditItemId" AS "redditItemId",
+          "lead"."redditItemId" AS "sourceItemId",
           MAX("lead"."score") AS "score"
         FROM "Lead" "lead"
         INNER JOIN "LeadAI" "ai"

@@ -1,3 +1,4 @@
+import { formatSourceLocation } from "@/lib/source-item";
 import { Prisma } from "../generated/prisma/client";
 
 import { canViewAnalytics } from "@/lib/beta-access";
@@ -617,8 +618,9 @@ export async function getCampaignClientActivityDetail({
             id: true,
             label: true,
             score: true,
-            redditItem: {
+            sourceItem: {
               select: {
+                platform: true,
                 subreddit: true,
                 title: true,
                 body: true,
@@ -745,9 +747,10 @@ export async function getCampaignClientActivityDetail({
               id: event.lead.id,
               label: event.lead.label,
               score: event.lead.score,
-              subreddit: event.lead.redditItem.subreddit,
-              title: event.lead.redditItem.title ?? event.lead.redditItem.body ?? "Untitled Reddit item",
-              url: event.lead.redditItem.url,
+              sourceLocation: formatSourceLocation(event.lead.sourceItem),
+              subreddit: event.lead.sourceItem.subreddit,
+              title: event.lead.sourceItem.title ?? event.lead.sourceItem.body ?? "Untitled post",
+              url: event.lead.sourceItem.url,
             }
           : null,
         newLeadCountSinceLastVisit: event.newLeadCountSinceLastVisit,

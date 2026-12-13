@@ -262,7 +262,7 @@ export async function getDailyLeadAnalytics({
       select: {
         campaignId: true,
         campaignRunId: true,
-        redditItemId: true,
+        sourceItemId: true,
       },
     }),
     prisma.campaignDailySemanticScan.findMany({
@@ -288,8 +288,9 @@ export async function getDailyLeadAnalytics({
             statsJson: true,
           },
         },
-        redditItem: {
+        sourceItem: {
           select: {
+            platform: true,
             id: true,
             subreddit: true,
             title: true,
@@ -310,7 +311,7 @@ export async function getDailyLeadAnalytics({
       where: scanWhere,
       select: {
         campaignId: true,
-        redditItemId: true,
+        sourceItemId: true,
         status: true,
         updatedAt: true,
       },
@@ -324,11 +325,11 @@ export async function getDailyLeadAnalytics({
     .filter((scan) => scan.status === "MATCHED")
     .map((scan) => ({
       campaignId: scan.campaignId,
-      redditItemId: scan.redditItemId,
+      sourceItemId: scan.sourceItemId,
     }));
   const metricLeadPairs = matchedScansForMetrics.map((scan) => ({
     campaignId: scan.campaignId,
-    redditItemId: scan.redditItemId,
+    sourceItemId: scan.sourceItemId,
   }));
   const [leads, metricLeads] = await Promise.all([
     pageLeadPairs.length === 0
@@ -385,10 +386,10 @@ export async function getDailyLeadAnalytics({
           },
         }),
   ]);
-  const leadByPair = new Map(leads.map((lead) => [buildPairKey(lead.campaignId, lead.redditItemId), lead]));
+  const leadByPair = new Map(leads.map((lead) => [buildPairKey(lead.campaignId, lead.sourceItemId), lead]));
 
   const rows = scans.map((scan) => {
-    const lead = leadByPair.get(buildPairKey(scan.campaignId, scan.redditItemId)) ?? null;
+    const lead = leadByPair.get(buildPairKey(scan.campaignId, scan.sourceItemId)) ?? null;
     const notification = summarizeNotificationDeliveries(
       selectNotificationsForRun(lead?.notifications ?? [], scan.campaignRunId),
     );
@@ -408,7 +409,7 @@ export async function getDailyLeadAnalytics({
       semanticStatus: scan.status,
       semanticScore: scan.bestScore,
       bestQueryText: scan.bestQueryText,
-      redditItem: scan.redditItem,
+      sourceItem: scan.sourceItem,
       lead: lead
         ? {
             id: lead.id,
@@ -431,7 +432,7 @@ export async function getDailyLeadAnalytics({
   const totalSemanticMatches =
     scanStatusCounts.find((entry) => entry.status === "MATCHED")?._count._all ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalScans / effectivePageSize));
-  const metricLeadByPair = new Map(metricLeads.map((lead) => [buildPairKey(lead.campaignId, lead.redditItemId), lead]));
+  const metricLeadByPair = new Map(metricLeads.map((lead) => [buildPairKey(lead.campaignId, lead.sourceItemId), lead]));
   const trendRows = buildDailyLeadTrendRows({
     from,
     leadByPair: metricLeadByPair,
@@ -440,7 +441,7 @@ export async function getDailyLeadAnalytics({
     to,
   });
   const matchedMetricRows = matchedScansForMetrics.map((scan) => {
-    const lead = metricLeadByPair.get(buildPairKey(scan.campaignId, scan.redditItemId)) ?? null;
+    const lead = metricLeadByPair.get(buildPairKey(scan.campaignId, scan.sourceItemId)) ?? null;
     const notificationStatuses = selectNotificationsForRun(
       lead?.notifications ?? [],
       scan.campaignRunId,
@@ -511,8 +512,8 @@ function selectNotificationsForRun<
   return matchingRun.length > 0 ? matchingRun : notifications;
 }
 
-function buildPairKey(campaignId: string, redditItemId: string) {
-  return `${campaignId}:${redditItemId}`;
+function buildPairKey(campaignId: string, sourceItemId: string) {
+  return `${campaignId}:${sourceItemId}`;
 }
 
 const MAX_FILLED_TREND_DAYS = 90;
@@ -530,12 +531,12 @@ function buildDailyLeadTrendRows({
       model: string | null;
     } | null;
     campaignId: string;
-    redditItemId: string;
+    sourceItemId: string;
     score: number;
   }>;
   scans: Array<{
     campaignId: string;
-    redditItemId: string;
+    sourceItemId: string;
     status: "MATCHED" | "NO_MATCH";
     updatedAt: Date;
   }>;
@@ -563,7 +564,7 @@ function buildDailyLeadTrendRows({
 
     if (scan.status === "MATCHED") {
       bucket.semanticMatches += 1;
-      const lead = leadByPair.get(buildPairKey(scan.campaignId, scan.redditItemId));
+      const lead = leadByPair.get(buildPairKey(scan.campaignId, scan.sourceItemId));
       const classificationFailed = lead?.ai?.model === CLASSIFICATION_ERROR_MODEL;
       const classified = Boolean(lead?.ai && !classificationFailed);
 

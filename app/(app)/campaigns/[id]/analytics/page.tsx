@@ -57,6 +57,7 @@ export default async function CampaignAnalyticsPage({
           ai: {
             isNot: null,
           },
+          sourceItem: { platform: "REDDIT", subreddit: { not: null } },
           score: {
             gte: MIN_VISIBLE_LEAD_SCORE,
           },
@@ -65,8 +66,9 @@ export default async function CampaignAnalyticsPage({
           score: true,
           label: true,
           createdAt: true,
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               subreddit: true,
             },
           },

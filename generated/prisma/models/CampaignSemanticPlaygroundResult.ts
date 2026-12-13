@@ -39,7 +39,7 @@ export type CampaignSemanticPlaygroundResultSumAggregateOutputType = {
 export type CampaignSemanticPlaygroundResultMinAggregateOutputType = {
   id: string | null
   runId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   bestScore: number | null
   bestQueryId: string | null
   bestQueryText: string | null
@@ -62,7 +62,7 @@ export type CampaignSemanticPlaygroundResultMinAggregateOutputType = {
 export type CampaignSemanticPlaygroundResultMaxAggregateOutputType = {
   id: string | null
   runId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   bestScore: number | null
   bestQueryId: string | null
   bestQueryText: string | null
@@ -85,7 +85,7 @@ export type CampaignSemanticPlaygroundResultMaxAggregateOutputType = {
 export type CampaignSemanticPlaygroundResultCountAggregateOutputType = {
   id: number
   runId: number
-  redditItemId: number
+  sourceItemId: number
   bestScore: number
   bestQueryId: number
   bestQueryText: number
@@ -121,7 +121,7 @@ export type CampaignSemanticPlaygroundResultSumAggregateInputType = {
 export type CampaignSemanticPlaygroundResultMinAggregateInputType = {
   id?: true
   runId?: true
-  redditItemId?: true
+  sourceItemId?: true
   bestScore?: true
   bestQueryId?: true
   bestQueryText?: true
@@ -144,7 +144,7 @@ export type CampaignSemanticPlaygroundResultMinAggregateInputType = {
 export type CampaignSemanticPlaygroundResultMaxAggregateInputType = {
   id?: true
   runId?: true
-  redditItemId?: true
+  sourceItemId?: true
   bestScore?: true
   bestQueryId?: true
   bestQueryText?: true
@@ -167,7 +167,7 @@ export type CampaignSemanticPlaygroundResultMaxAggregateInputType = {
 export type CampaignSemanticPlaygroundResultCountAggregateInputType = {
   id?: true
   runId?: true
-  redditItemId?: true
+  sourceItemId?: true
   bestScore?: true
   bestQueryId?: true
   bestQueryText?: true
@@ -278,7 +278,7 @@ export type CampaignSemanticPlaygroundResultGroupByArgs<ExtArgs extends runtime.
 export type CampaignSemanticPlaygroundResultGroupByOutputType = {
   id: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   bestScore: number
   bestQueryId: string | null
   bestQueryText: string | null
@@ -325,7 +325,7 @@ export type CampaignSemanticPlaygroundResultWhereInput = {
   NOT?: Prisma.CampaignSemanticPlaygroundResultWhereInput | Prisma.CampaignSemanticPlaygroundResultWhereInput[]
   id?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
   runId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
-  redditItemId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
+  sourceItemId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
   bestScore?: Prisma.FloatFilter<"CampaignSemanticPlaygroundResult"> | number
   bestQueryId?: Prisma.StringNullableFilter<"CampaignSemanticPlaygroundResult"> | string | null
   bestQueryText?: Prisma.StringNullableFilter<"CampaignSemanticPlaygroundResult"> | string | null
@@ -345,13 +345,13 @@ export type CampaignSemanticPlaygroundResultWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CampaignSemanticPlaygroundResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignSemanticPlaygroundResult"> | Date | string
   run?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundRunScalarRelationFilter, Prisma.CampaignSemanticPlaygroundRunWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
 }
 
 export type CampaignSemanticPlaygroundResultOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
   bestQueryId?: Prisma.SortOrderInput | Prisma.SortOrder
   bestQueryText?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -371,17 +371,17 @@ export type CampaignSemanticPlaygroundResultOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   run?: Prisma.CampaignSemanticPlaygroundRunOrderByWithRelationInput
-  redditItem?: Prisma.RedditItemOrderByWithRelationInput
+  sourceItem?: Prisma.SourceItemOrderByWithRelationInput
 }
 
 export type CampaignSemanticPlaygroundResultWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  runId_redditItemId?: Prisma.CampaignSemanticPlaygroundResultRunIdRedditItemIdCompoundUniqueInput
+  runId_sourceItemId?: Prisma.CampaignSemanticPlaygroundResultRunIdSourceItemIdCompoundUniqueInput
   AND?: Prisma.CampaignSemanticPlaygroundResultWhereInput | Prisma.CampaignSemanticPlaygroundResultWhereInput[]
   OR?: Prisma.CampaignSemanticPlaygroundResultWhereInput[]
   NOT?: Prisma.CampaignSemanticPlaygroundResultWhereInput | Prisma.CampaignSemanticPlaygroundResultWhereInput[]
   runId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
-  redditItemId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
+  sourceItemId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
   bestScore?: Prisma.FloatFilter<"CampaignSemanticPlaygroundResult"> | number
   bestQueryId?: Prisma.StringNullableFilter<"CampaignSemanticPlaygroundResult"> | string | null
   bestQueryText?: Prisma.StringNullableFilter<"CampaignSemanticPlaygroundResult"> | string | null
@@ -401,13 +401,13 @@ export type CampaignSemanticPlaygroundResultWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"CampaignSemanticPlaygroundResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignSemanticPlaygroundResult"> | Date | string
   run?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundRunScalarRelationFilter, Prisma.CampaignSemanticPlaygroundRunWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
-}, "id" | "runId_redditItemId">
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
+}, "id" | "runId_sourceItemId">
 
 export type CampaignSemanticPlaygroundResultOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
   bestQueryId?: Prisma.SortOrderInput | Prisma.SortOrder
   bestQueryText?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -439,7 +439,7 @@ export type CampaignSemanticPlaygroundResultScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CampaignSemanticPlaygroundResultScalarWhereWithAggregatesInput | Prisma.CampaignSemanticPlaygroundResultScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | string
   runId?: Prisma.StringWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | string
-  redditItemId?: Prisma.StringWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | string
+  sourceItemId?: Prisma.StringWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | string
   bestScore?: Prisma.FloatWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | number
   bestQueryId?: Prisma.StringNullableWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | string | null
   bestQueryText?: Prisma.StringNullableWithAggregatesFilter<"CampaignSemanticPlaygroundResult"> | string | null
@@ -481,13 +481,13 @@ export type CampaignSemanticPlaygroundResultCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   run: Prisma.CampaignSemanticPlaygroundRunCreateNestedOneWithoutResultsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutSemanticPlaygroundResultsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutSemanticPlaygroundResultsInput
 }
 
 export type CampaignSemanticPlaygroundResultUncheckedCreateInput = {
   id?: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   bestScore: number
   bestQueryId?: string | null
   bestQueryText?: string | null
@@ -529,13 +529,13 @@ export type CampaignSemanticPlaygroundResultUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   run?: Prisma.CampaignSemanticPlaygroundRunUpdateOneRequiredWithoutResultsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutSemanticPlaygroundResultsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutSemanticPlaygroundResultsNestedInput
 }
 
 export type CampaignSemanticPlaygroundResultUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bestQueryText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -559,7 +559,7 @@ export type CampaignSemanticPlaygroundResultUncheckedUpdateInput = {
 export type CampaignSemanticPlaygroundResultCreateManyInput = {
   id?: string
   runId: string
-  redditItemId: string
+  sourceItemId: string
   bestScore: number
   bestQueryId?: string | null
   bestQueryText?: string | null
@@ -605,7 +605,7 @@ export type CampaignSemanticPlaygroundResultUpdateManyMutationInput = {
 export type CampaignSemanticPlaygroundResultUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bestQueryText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -636,15 +636,15 @@ export type CampaignSemanticPlaygroundResultOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type CampaignSemanticPlaygroundResultRunIdRedditItemIdCompoundUniqueInput = {
+export type CampaignSemanticPlaygroundResultRunIdSourceItemIdCompoundUniqueInput = {
   runId: string
-  redditItemId: string
+  sourceItemId: string
 }
 
 export type CampaignSemanticPlaygroundResultCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
   bestQueryId?: Prisma.SortOrder
   bestQueryText?: Prisma.SortOrder
@@ -673,7 +673,7 @@ export type CampaignSemanticPlaygroundResultAvgOrderByAggregateInput = {
 export type CampaignSemanticPlaygroundResultMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
   bestQueryId?: Prisma.SortOrder
   bestQueryText?: Prisma.SortOrder
@@ -696,7 +696,7 @@ export type CampaignSemanticPlaygroundResultMaxOrderByAggregateInput = {
 export type CampaignSemanticPlaygroundResultMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   runId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
   bestQueryId?: Prisma.SortOrder
   bestQueryText?: Prisma.SortOrder
@@ -784,45 +784,45 @@ export type CampaignSemanticPlaygroundResultUpdatepainPointsInput = {
   push?: string | string[]
 }
 
-export type CampaignSemanticPlaygroundResultCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManyRedditItemInputEnvelope
+export type CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManySourceItemInputEnvelope
   connect?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
 }
 
-export type CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManyRedditItemInputEnvelope
+export type CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManySourceItemInputEnvelope
   connect?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
 }
 
-export type CampaignSemanticPlaygroundResultUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManyRedditItemInputEnvelope
+export type CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManySourceItemInputEnvelope
   set?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
   disconnect?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
   delete?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
   connect?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
-  update?: Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.CampaignSemanticPlaygroundResultScalarWhereInput | Prisma.CampaignSemanticPlaygroundResultScalarWhereInput[]
 }
 
-export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManyRedditItemInputEnvelope
+export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput[] | Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignSemanticPlaygroundResultCreateManySourceItemInputEnvelope
   set?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
   disconnect?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
   delete?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
   connect?: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput | Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput[]
-  update?: Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutRedditItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutSourceItemInput | Prisma.CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.CampaignSemanticPlaygroundResultScalarWhereInput | Prisma.CampaignSemanticPlaygroundResultScalarWhereInput[]
 }
 
@@ -846,12 +846,12 @@ export type CampaignSemanticPlaygroundResultCreateWithoutRunInput = {
   classifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutSemanticPlaygroundResultsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutSemanticPlaygroundResultsInput
 }
 
 export type CampaignSemanticPlaygroundResultUncheckedCreateWithoutRunInput = {
   id?: string
-  redditItemId: string
+  sourceItemId: string
   bestScore: number
   bestQueryId?: string | null
   bestQueryText?: string | null
@@ -904,7 +904,7 @@ export type CampaignSemanticPlaygroundResultScalarWhereInput = {
   NOT?: Prisma.CampaignSemanticPlaygroundResultScalarWhereInput | Prisma.CampaignSemanticPlaygroundResultScalarWhereInput[]
   id?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
   runId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
-  redditItemId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
+  sourceItemId?: Prisma.StringFilter<"CampaignSemanticPlaygroundResult"> | string
   bestScore?: Prisma.FloatFilter<"CampaignSemanticPlaygroundResult"> | number
   bestQueryId?: Prisma.StringNullableFilter<"CampaignSemanticPlaygroundResult"> | string | null
   bestQueryText?: Prisma.StringNullableFilter<"CampaignSemanticPlaygroundResult"> | string | null
@@ -925,7 +925,7 @@ export type CampaignSemanticPlaygroundResultScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"CampaignSemanticPlaygroundResult"> | Date | string
 }
 
-export type CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput = {
   id?: string
   bestScore: number
   bestQueryId?: string | null
@@ -948,7 +948,7 @@ export type CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput = {
   run: Prisma.CampaignSemanticPlaygroundRunCreateNestedOneWithoutResultsInput
 }
 
-export type CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput = {
   id?: string
   runId: string
   bestScore: number
@@ -971,35 +971,35 @@ export type CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInpu
   updatedAt?: Date | string
 }
 
-export type CampaignSemanticPlaygroundResultCreateOrConnectWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultCreateOrConnectWithoutSourceItemInput = {
   where: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput
-  create: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput>
+  create: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput>
 }
 
-export type CampaignSemanticPlaygroundResultCreateManyRedditItemInputEnvelope = {
-  data: Prisma.CampaignSemanticPlaygroundResultCreateManyRedditItemInput | Prisma.CampaignSemanticPlaygroundResultCreateManyRedditItemInput[]
+export type CampaignSemanticPlaygroundResultCreateManySourceItemInputEnvelope = {
+  data: Prisma.CampaignSemanticPlaygroundResultCreateManySourceItemInput | Prisma.CampaignSemanticPlaygroundResultCreateManySourceItemInput[]
   skipDuplicates?: boolean
 }
 
-export type CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUpsertWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput
-  update: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultUpdateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateWithoutRedditItemInput>
-  create: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutRedditItemInput>
+  update: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultUpdateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateWithoutSourceItemInput>
+  create: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultCreateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedCreateWithoutSourceItemInput>
 }
 
-export type CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUpdateWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.CampaignSemanticPlaygroundResultWhereUniqueInput
-  data: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultUpdateWithoutRedditItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultUpdateWithoutSourceItemInput, Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateWithoutSourceItemInput>
 }
 
-export type CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUpdateManyWithWhereWithoutSourceItemInput = {
   where: Prisma.CampaignSemanticPlaygroundResultScalarWhereInput
-  data: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultUpdateManyMutationInput, Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.CampaignSemanticPlaygroundResultUpdateManyMutationInput, Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemInput>
 }
 
 export type CampaignSemanticPlaygroundResultCreateManyRunInput = {
   id?: string
-  redditItemId: string
+  sourceItemId: string
   bestScore: number
   bestQueryId?: string | null
   bestQueryText?: string | null
@@ -1040,12 +1040,12 @@ export type CampaignSemanticPlaygroundResultUpdateWithoutRunInput = {
   classifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutSemanticPlaygroundResultsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutSemanticPlaygroundResultsNestedInput
 }
 
 export type CampaignSemanticPlaygroundResultUncheckedUpdateWithoutRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bestQueryText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1068,7 +1068,7 @@ export type CampaignSemanticPlaygroundResultUncheckedUpdateWithoutRunInput = {
 
 export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bestQueryText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1089,7 +1089,7 @@ export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutRunInput =
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CampaignSemanticPlaygroundResultCreateManyRedditItemInput = {
+export type CampaignSemanticPlaygroundResultCreateManySourceItemInput = {
   id?: string
   runId: string
   bestScore: number
@@ -1112,7 +1112,7 @@ export type CampaignSemanticPlaygroundResultCreateManyRedditItemInput = {
   updatedAt?: Date | string
 }
 
-export type CampaignSemanticPlaygroundResultUpdateWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1135,7 +1135,7 @@ export type CampaignSemanticPlaygroundResultUpdateWithoutRedditItemInput = {
   run?: Prisma.CampaignSemanticPlaygroundRunUpdateOneRequiredWithoutResultsNestedInput
 }
 
-export type CampaignSemanticPlaygroundResultUncheckedUpdateWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUncheckedUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1158,7 +1158,7 @@ export type CampaignSemanticPlaygroundResultUncheckedUpdateWithoutRedditItemInpu
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutRedditItemInput = {
+export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   runId?: Prisma.StringFieldUpdateOperationsInput | string
   bestScore?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1186,7 +1186,7 @@ export type CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutRedditItem
 export type CampaignSemanticPlaygroundResultSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   bestScore?: boolean
   bestQueryId?: boolean
   bestQueryText?: boolean
@@ -1206,13 +1206,13 @@ export type CampaignSemanticPlaygroundResultSelect<ExtArgs extends runtime.Types
   createdAt?: boolean
   updatedAt?: boolean
   run?: boolean | Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignSemanticPlaygroundResult"]>
 
 export type CampaignSemanticPlaygroundResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   bestScore?: boolean
   bestQueryId?: boolean
   bestQueryText?: boolean
@@ -1232,13 +1232,13 @@ export type CampaignSemanticPlaygroundResultSelectCreateManyAndReturn<ExtArgs ex
   createdAt?: boolean
   updatedAt?: boolean
   run?: boolean | Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignSemanticPlaygroundResult"]>
 
 export type CampaignSemanticPlaygroundResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   bestScore?: boolean
   bestQueryId?: boolean
   bestQueryText?: boolean
@@ -1258,13 +1258,13 @@ export type CampaignSemanticPlaygroundResultSelectUpdateManyAndReturn<ExtArgs ex
   createdAt?: boolean
   updatedAt?: boolean
   run?: boolean | Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignSemanticPlaygroundResult"]>
 
 export type CampaignSemanticPlaygroundResultSelectScalar = {
   id?: boolean
   runId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   bestScore?: boolean
   bestQueryId?: boolean
   bestQueryText?: boolean
@@ -1285,30 +1285,30 @@ export type CampaignSemanticPlaygroundResultSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CampaignSemanticPlaygroundResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "runId" | "redditItemId" | "bestScore" | "bestQueryId" | "bestQueryText" | "classificationStatus" | "score" | "label" | "intentType" | "buyerStage" | "category" | "summary" | "painPoints" | "disqualifier" | "model" | "promptVersion" | "error" | "classifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["campaignSemanticPlaygroundResult"]>
+export type CampaignSemanticPlaygroundResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "runId" | "sourceItemId" | "bestScore" | "bestQueryId" | "bestQueryText" | "classificationStatus" | "score" | "label" | "intentType" | "buyerStage" | "category" | "summary" | "painPoints" | "disqualifier" | "model" | "promptVersion" | "error" | "classifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["campaignSemanticPlaygroundResult"]>
 export type CampaignSemanticPlaygroundResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   run?: boolean | Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 export type CampaignSemanticPlaygroundResultIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   run?: boolean | Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 export type CampaignSemanticPlaygroundResultIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   run?: boolean | Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 
 export type $CampaignSemanticPlaygroundResultPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CampaignSemanticPlaygroundResult"
   objects: {
     run: Prisma.$CampaignSemanticPlaygroundRunPayload<ExtArgs>
-    redditItem: Prisma.$RedditItemPayload<ExtArgs>
+    sourceItem: Prisma.$SourceItemPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     runId: string
-    redditItemId: string
+    sourceItemId: string
     bestScore: number
     bestQueryId: string | null
     bestQueryText: string | null
@@ -1722,7 +1722,7 @@ readonly fields: CampaignSemanticPlaygroundResultFieldRefs;
 export interface Prisma__CampaignSemanticPlaygroundResultClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   run<T extends Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignSemanticPlaygroundRunDefaultArgs<ExtArgs>>): Prisma.Prisma__CampaignSemanticPlaygroundRunClient<runtime.Types.Result.GetResult<Prisma.$CampaignSemanticPlaygroundRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  redditItem<T extends Prisma.RedditItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RedditItemDefaultArgs<ExtArgs>>): Prisma.Prisma__RedditItemClient<runtime.Types.Result.GetResult<Prisma.$RedditItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sourceItem<T extends Prisma.SourceItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItemDefaultArgs<ExtArgs>>): Prisma.Prisma__SourceItemClient<runtime.Types.Result.GetResult<Prisma.$SourceItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1754,7 +1754,7 @@ export interface Prisma__CampaignSemanticPlaygroundResultClient<T, Null = never,
 export interface CampaignSemanticPlaygroundResultFieldRefs {
   readonly id: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'String'>
   readonly runId: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'String'>
-  readonly redditItemId: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'String'>
+  readonly sourceItemId: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'String'>
   readonly bestScore: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'Float'>
   readonly bestQueryId: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'String'>
   readonly bestQueryText: Prisma.FieldRef<"CampaignSemanticPlaygroundResult", 'String'>

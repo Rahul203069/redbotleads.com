@@ -24,11 +24,13 @@ export type LiveLeadView = {
   isDemo?: boolean;
   label: "HIGH" | "MED" | "LOW";
   notes: string | null;
-  redditItem: {
+  sourceItem: {
+    platform: "REDDIT" | "X";
+    author?: string | null;
     body: string | null;
     createdUtc: string;
     description: string | null;
-    subreddit: string;
+    subreddit: string | null;
     title: string | null;
     type: "POST" | "COMMENT";
     url: string | null;
@@ -77,8 +79,10 @@ const liveLeadSelect = {
   createdAt: true,
   campaign: { select: { id: true, name: true } },
   ai: { select: { intentType: true, buyerStage: true, category: true, summary: true, painPoints: true } },
-  redditItem: {
+  sourceItem: {
     select: {
+      platform: true,
+      author: true,
       type: true,
       subreddit: true,
       title: true,
@@ -102,7 +106,7 @@ function serializeLead(lead: LiveLeadRecord, displayName?: string): LiveLeadView
     status: lead.status,
     notes: lead.notes,
     createdAt: lead.createdAt.toISOString(),
-    semanticScore: lead.redditItem.dailySemanticScans.find((scan) => scan.campaignId === lead.campaignId)?.bestScore ?? null,
+    semanticScore: lead.sourceItem.dailySemanticScans.find((scan) => scan.campaignId === lead.campaignId)?.bestScore ?? null,
     ai: lead.ai
       ? {
           intentType: lead.ai.intentType?.toLowerCase() ?? null,
@@ -112,14 +116,16 @@ function serializeLead(lead: LiveLeadRecord, displayName?: string): LiveLeadView
           painPoints: lead.ai.painPoints,
         }
       : null,
-    redditItem: {
-      type: lead.redditItem.type,
-      subreddit: lead.redditItem.subreddit,
-      title: lead.redditItem.title,
-      description: lead.redditItem.description,
-      body: lead.redditItem.body,
-      url: lead.redditItem.url,
-      createdUtc: lead.redditItem.createdUtc.toISOString(),
+    sourceItem: {
+      platform: lead.sourceItem.platform,
+      author: lead.sourceItem.author,
+      type: lead.sourceItem.type,
+      subreddit: lead.sourceItem.subreddit,
+      title: lead.sourceItem.title,
+      description: lead.sourceItem.description,
+      body: lead.sourceItem.body,
+      url: lead.sourceItem.url,
+      createdUtc: lead.sourceItem.createdUtc.toISOString(),
     },
   };
 }
@@ -377,7 +383,7 @@ export async function getLiveCampaignHistory(
     ...(viewer.from || viewer.to ? { createdAt: { ...(viewer.from ? { gte: viewer.from } : {}), ...(viewer.to ? { lt: viewer.to } : {}) } } : {}),
     ...(viewer.intent ? { label: viewer.intent } : {}),
     ...(viewer.status ? { status: viewer.status } : {}),
-    ...(viewer.source || viewer.subreddit ? { redditItem: { is: { ...(viewer.source ? { type: viewer.source } : {}), ...(viewer.subreddit ? { subreddit: viewer.subreddit } : {}) } } } : {}),
+    ...(viewer.source || viewer.subreddit ? { sourceItem: { is: { ...(viewer.source ? { type: viewer.source } : {}), ...(viewer.subreddit ? { subreddit: viewer.subreddit } : {}) } } } : {}),
   };
   const [campaign, records, subreddits] = await Promise.all([
     prisma.campaign.findFirst({
@@ -399,8 +405,8 @@ export async function getLiveCampaignHistory(
       take: LIVE_PAGE_SIZE + 1,
       ...(viewer.cursor ? { cursor: { id: viewer.cursor }, skip: 1 } : {}),
     }),
-    prisma.redditItem.findMany({
-      where: { leads: { some: qualifiedLeadWhere(viewer, { campaignId: viewer.campaignId }) } },
+    prisma.sourceItem.findMany({
+      where: { platform: "REDDIT", subreddit: { not: null }, leads: { some: qualifiedLeadWhere(viewer, { campaignId: viewer.campaignId }) } },
       distinct: ["subreddit"],
       orderBy: { subreddit: "asc" },
       select: { subreddit: true },
@@ -430,9 +436,10 @@ export type LiveNotificationIssue = {
     campaignId: string;
     id: string;
     score: number;
-    redditItem: {
+    sourceItem: {
+      platform: "REDDIT" | "X";
       body: string | null;
-      subreddit: string;
+      subreddit: string | null;
       title: string | null;
     };
   };
@@ -496,7 +503,7 @@ export async function getLiveNotificationHealth(
             id: true,
             campaignId: true,
             score: true,
-            redditItem: { select: { title: true, body: true, subreddit: true } },
+            sourceItem: { select: { platform: true, author: true, title: true, body: true, subreddit: true } },
           },
         },
       },

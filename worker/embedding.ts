@@ -1,3 +1,4 @@
+import { normalizeSourceItemJobData } from "@/lib/source-job-payload";
 import "dotenv/config";
 
 import { Prisma } from "../generated/prisma/client";
@@ -18,18 +19,18 @@ import {
   enqueueLeadSemanticMatchBatch,
   type EmbeddingJobData,
   type LeadEmbeddingBatchItem,
-  type RedditItemEmbeddingSource,
+  type SourceItemEmbeddingSource,
   type SemanticJobData,
 } from "./queues";
 
 type LeadSemanticData = Extract<SemanticJobData, { leadId: string }>;
 
-type RedditItemForEmbedding = {
+type SourceItemForEmbedding = {
   id: string;
   title: string | null;
   body: string | null;
   description: string | null;
-  subreddit: string;
+  subreddit: string | null;
   type: string;
   embedding: {
     model: string | null;
@@ -40,13 +41,14 @@ type RedditItemForEmbedding = {
 
 type EmbeddingInputRecord = {
   item: LeadEmbeddingBatchItem;
-  redditItem: RedditItemForEmbedding;
+  sourceItem: SourceItemForEmbedding;
   sourceText: string;
 };
 
 const worker = new Worker<EmbeddingJobData>(
   embeddingQueueName,
   async (job) => {
+    job.data = normalizeSourceItemJobData(job.data);
     if (job.name === "EMBED_LEAD_BATCH") {
       if (!("items" in job.data)) {
         workerLogger.warn({ jobId: job.id, name: job.name, data: job.data }, "Embedding batch job payload is missing items");
@@ -69,7 +71,7 @@ const worker = new Worker<EmbeddingJobData>(
           items: [
             {
               leadId: job.data.leadId,
-              redditItemId: job.data.redditItemId,
+              sourceItemId: job.data.sourceItemId,
             },
           ],
         },
@@ -77,14 +79,14 @@ const worker = new Worker<EmbeddingJobData>(
       );
     }
 
-    if (job.name === "EMBED_REDDIT_ITEM") {
-      if (!("redditItemId" in job.data)) {
+    if ((job.name === "EMBED_SOURCE_ITEM" || job.name === "EMBED_REDDIT_ITEM")) {
+      if (!("sourceItemId" in job.data)) {
         workerLogger.warn({ jobId: job.id, name: job.name, data: job.data }, "Embedding Reddit item job payload is missing item identifier");
         return;
       }
 
       const source = "source" in job.data ? job.data.source : undefined;
-      return runRedditItemEmbedding(job.data.redditItemId, job.id ?? "unknown", source);
+      return runSourceItemEmbedding(job.data.sourceItemId, job.id ?? "unknown", source);
     }
 
     workerLogger.warn({ jobId: job.id, name: job.name }, "Ignoring unsupported embedding job");
@@ -116,8 +118,8 @@ async function runLeadEmbeddingBatch(
     return { skipped: true, reason: "empty_embedding_batch" };
   }
 
-  const redditItems = await loadRedditItems(items.map((item) => item.redditItemId));
-  const redditItemsById = new Map(redditItems.map((item) => [item.id, item]));
+  const sourceItems = await loadSourceItems(items.map((item) => item.sourceItemId));
+  const sourceItemsById = new Map(sourceItems.map((item) => [item.id, item]));
   const semanticItems: LeadSemanticData[] = [];
   const embeddingInputs: EmbeddingInputRecord[] = [];
   let missingItems = 0;
@@ -126,40 +128,40 @@ async function runLeadEmbeddingBatch(
   let generatedEmbeddings = 0;
 
   for (const item of items) {
-    const redditItem = redditItemsById.get(item.redditItemId);
+    const sourceItem = sourceItemsById.get(item.sourceItemId);
 
-    if (!redditItem) {
+    if (!sourceItem) {
       missingItems += 1;
-      workerLogger.warn({ jobId, redditItemId: item.redditItemId, leadId: item.leadId }, "Reddit item not found for embedding");
+      workerLogger.warn({ jobId, sourceItemId: item.sourceItemId, leadId: item.leadId }, "Reddit item not found for embedding");
       continue;
     }
 
     const sourceText = buildEmbeddingText({
-      body: redditItem.body,
-      description: redditItem.description,
-      title: redditItem.title,
+      body: sourceItem.body,
+      description: sourceItem.description,
+      title: sourceItem.title,
     });
 
     if (!sourceText) {
       emptySourceTexts += 1;
-      workerLogger.warn({ jobId, redditItemId: item.redditItemId, leadId: item.leadId }, "Skipping embedding because there is no usable source text");
+      workerLogger.warn({ jobId, sourceItemId: item.sourceItemId, leadId: item.leadId }, "Skipping embedding because there is no usable source text");
       continue;
     }
 
-    if (redditItem.embedding?.sourceText === sourceText) {
+    if (sourceItem.embedding?.sourceText === sourceText) {
       reusedEmbeddings += 1;
       semanticItems.push({
         leadId: item.leadId,
         campaignId: data.campaignId,
         campaignRunId: data.campaignRunId,
-        redditItemId: item.redditItemId,
+        sourceItemId: item.sourceItemId,
       });
       continue;
     }
 
     embeddingInputs.push({
       item,
-      redditItem,
+      sourceItem,
       sourceText,
     });
   }
@@ -184,8 +186,8 @@ async function runLeadEmbeddingBatch(
       const record = chunk[index];
       const embedding = result.embeddings[index];
 
-      await upsertRedditItemEmbedding({
-        redditItemId: record.redditItem.id,
+      await upsertSourceItemEmbedding({
+        sourceItemId: record.sourceItem.id,
         sourceText: record.sourceText,
         model: result.model,
         dimensions: result.dimensions,
@@ -197,7 +199,7 @@ async function runLeadEmbeddingBatch(
         leadId: record.item.leadId,
         campaignId: data.campaignId,
         campaignRunId: data.campaignRunId,
-        redditItemId: record.item.redditItemId,
+        sourceItemId: record.item.sourceItemId,
       });
     }
   }
@@ -232,47 +234,47 @@ async function runLeadEmbeddingBatch(
   };
 }
 
-async function runRedditItemEmbedding(
-  redditItemId: string,
+async function runSourceItemEmbedding(
+  sourceItemId: string,
   jobId: string,
-  source?: RedditItemEmbeddingSource,
+  source?: SourceItemEmbeddingSource,
 ) {
-  const [redditItem] = await loadRedditItems([redditItemId]);
+  const [sourceItem] = await loadSourceItems([sourceItemId]);
 
-  if (!redditItem) {
-    workerLogger.warn({ jobId, redditItemId }, "Reddit item not found for embedding");
+  if (!sourceItem) {
+    workerLogger.warn({ jobId, sourceItemId }, "Reddit item not found for embedding");
     return { skipped: true, reason: "reddit_item_not_found" };
   }
 
   const sourceText = buildEmbeddingText({
-    body: redditItem.body,
-    description: redditItem.description,
-    title: redditItem.title,
+    body: sourceItem.body,
+    description: sourceItem.description,
+    title: sourceItem.title,
   });
 
   if (!sourceText) {
-    workerLogger.warn({ jobId, redditItemId }, "Skipping embedding because there is no usable source text");
+    workerLogger.warn({ jobId, sourceItemId }, "Skipping embedding because there is no usable source text");
     return { skipped: true, reason: "empty_source_text" };
   }
 
-  if (redditItem.embedding?.sourceText === sourceText) {
+  if (sourceItem.embedding?.sourceText === sourceText) {
     workerLogger.info(
       {
         jobId,
-        redditItemId: redditItem.id,
-        type: redditItem.type,
-        subreddit: redditItem.subreddit,
-        dimensions: redditItem.embedding.dimensions,
-        model: redditItem.embedding.model,
+        sourceItemId: sourceItem.id,
+        type: sourceItem.type,
+        subreddit: sourceItem.subreddit,
+        dimensions: sourceItem.embedding.dimensions,
+        model: sourceItem.embedding.model,
         sourceLength: sourceText.length,
       },
       "Reusing existing Reddit item embedding",
     );
 
     return {
-      redditItemId: redditItem.id,
-      dimensions: redditItem.embedding.dimensions,
-      model: redditItem.embedding.model,
+      sourceItemId: sourceItem.id,
+      dimensions: sourceItem.embedding.dimensions,
+      model: sourceItem.embedding.model,
       sourceLength: sourceText.length,
       reused: true,
     };
@@ -285,16 +287,16 @@ async function runRedditItemEmbedding(
           operation: "daily_reddit_item_embedding",
           metadata: {
             jobId,
-            redditItemId: redditItem.id,
+            sourceItemId: sourceItem.id,
             source,
-            subreddit: redditItem.subreddit,
+            subreddit: sourceItem.subreddit,
           },
         }
       : undefined,
   });
 
-  await upsertRedditItemEmbedding({
-    redditItemId: redditItem.id,
+  await upsertSourceItemEmbedding({
+    sourceItemId: sourceItem.id,
     sourceText,
     model: result.model,
     dimensions: result.dimensions,
@@ -304,9 +306,9 @@ async function runRedditItemEmbedding(
   workerLogger.info(
     {
       jobId,
-      redditItemId: redditItem.id,
-      type: redditItem.type,
-      subreddit: redditItem.subreddit,
+      sourceItemId: sourceItem.id,
+      type: sourceItem.type,
+      subreddit: sourceItem.subreddit,
       dimensions: result.dimensions,
       model: result.model,
       sourceLength: sourceText.length,
@@ -315,21 +317,21 @@ async function runRedditItemEmbedding(
   );
 
   return {
-    redditItemId: redditItem.id,
+    sourceItemId: sourceItem.id,
     dimensions: result.dimensions,
     model: result.model,
     sourceLength: sourceText.length,
   };
 }
 
-async function loadRedditItems(redditItemIds: string[]) {
-  const uniqueIds = [...new Set(redditItemIds)];
+async function loadSourceItems(sourceItemIds: string[]) {
+  const uniqueIds = [...new Set(sourceItemIds)];
 
   if (uniqueIds.length === 0) {
     return [];
   }
 
-  return prisma.redditItem.findMany({
+  return prisma.sourceItem.findMany({
     where: {
       id: {
         in: uniqueIds,
@@ -353,14 +355,14 @@ async function loadRedditItems(redditItemIds: string[]) {
   });
 }
 
-async function upsertRedditItemEmbedding({
-  redditItemId,
+async function upsertSourceItemEmbedding({
+  sourceItemId,
   sourceText,
   model,
   dimensions,
   embedding,
 }: {
-  redditItemId: string;
+  sourceItemId: string;
   sourceText: string;
   model: string;
   dimensions: number;
@@ -383,7 +385,7 @@ async function upsertRedditItemEmbedding({
       )
       VALUES (
         ${crypto.randomUUID()},
-        ${redditItemId},
+        ${sourceItemId},
         ${"openai"},
         ${model},
         ${sourceText},
@@ -498,7 +500,7 @@ async function countEmbeddedLeads(campaignId: string) {
   return prisma.lead.count({
     where: {
       campaignId,
-      redditItem: {
+      sourceItem: {
         embedding: {
           isNot: null,
         },

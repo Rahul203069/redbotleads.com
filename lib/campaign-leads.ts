@@ -21,9 +21,11 @@ export type CampaignLeadView = {
     painPoints: string[];
     disqualifier: string | null;
   } | null;
-  redditItem: {
+  sourceItem: {
+    platform: "REDDIT" | "X";
+    author?: string | null;
     type: "POST" | "COMMENT";
-    subreddit: string;
+    subreddit: string | null;
     title: string | null;
     description: string | null;
     body: string | null;
@@ -76,9 +78,11 @@ export async function getCampaignLeadViewsForUser({
               disqualifier: true,
             },
           },
-          redditItem: {
+          sourceItem: {
             select: {
-              type: true,
+              platform: true,
+              author: true,
+      type: true,
               subreddit: true,
               title: true,
               description: true,
@@ -146,9 +150,11 @@ export async function getPublicCampaignLeadViews({
               disqualifier: true,
             },
           },
-          redditItem: {
+          sourceItem: {
             select: {
-              type: true,
+              platform: true,
+              author: true,
+      type: true,
               subreddit: true,
               title: true,
               description: true,
@@ -227,9 +233,11 @@ function buildCampaignLeadViews(
       painPoints: string[];
       disqualifier: string | null;
     } | null;
-    redditItem: {
-      type: "POST" | "COMMENT";
-      subreddit: string;
+    sourceItem: {
+      platform: "REDDIT" | "X";
+    author?: string | null;
+    type: "POST" | "COMMENT";
+      subreddit: string | null;
       title: string | null;
       description: string | null;
       body: string | null;
@@ -247,7 +255,7 @@ function buildCampaignLeadViews(
     label: lead.label,
     status: lead.status,
     createdAt: lead.createdAt.toISOString(),
-    semanticScore: lead.redditItem.dailySemanticScans[0]?.bestScore ?? null,
+    semanticScore: lead.sourceItem.dailySemanticScans[0]?.bestScore ?? null,
     ai: lead.ai
       ? {
           intentType: normalizeIntentType(lead.ai.intentType),
@@ -258,14 +266,16 @@ function buildCampaignLeadViews(
           disqualifier: lead.ai.disqualifier,
         }
       : null,
-    redditItem: {
-      type: lead.redditItem.type,
-      subreddit: lead.redditItem.subreddit,
-      title: lead.redditItem.title,
-      description: lead.redditItem.description,
-      body: lead.redditItem.body,
-      url: lead.redditItem.url,
-      createdUtc: lead.redditItem.createdUtc.toISOString(),
+    sourceItem: {
+      platform: lead.sourceItem.platform,
+      author: lead.sourceItem.author,
+      type: lead.sourceItem.type,
+      subreddit: lead.sourceItem.subreddit,
+      title: lead.sourceItem.title,
+      description: lead.sourceItem.description,
+      body: lead.sourceItem.body,
+      url: lead.sourceItem.url,
+      createdUtc: lead.sourceItem.createdUtc.toISOString(),
     },
   }));
 }

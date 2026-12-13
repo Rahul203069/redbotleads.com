@@ -1,3 +1,4 @@
+import { formatSourceLocation, sourcePlatformName } from "@/lib/source-item";
 import "dotenv/config";
 
 import { canViewAnalytics } from "@/lib/beta-access";
@@ -114,8 +115,9 @@ async function runSlackNotification(
               category: true,
             },
           },
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               subreddit: true,
               title: true,
               url: true,
@@ -162,8 +164,8 @@ async function runSlackNotification(
     return { skipped: true, reason: "missing_webhook" };
   }
 
-  const title = notification.lead.redditItem.title?.trim() || "New high-intent Reddit lead";
-  const redditUrl = notification.lead.redditItem.url?.trim() || "https://www.reddit.com";
+  const title = notification.lead.sourceItem.title?.trim() || `New high-intent ${sourcePlatformName(notification.lead.sourceItem.platform)} lead`;
+  const sourceUrl = notification.lead.sourceItem.url?.trim() || (notification.lead.sourceItem.platform === "X" ? "https://x.com" : "https://www.reddit.com");
   const summary = notification.lead.ai?.summary?.trim() || "A lead crossed the alert threshold and is ready for review.";
   const category = notification.lead.ai?.category?.trim();
 
@@ -196,7 +198,7 @@ async function runSlackNotification(
               },
               {
                 type: "mrkdwn",
-                text: `*Subreddit*\nr/${notification.lead.redditItem.subreddit}`,
+                text: `*Source*\n${formatSourceLocation(notification.lead.sourceItem)}`,
               },
               {
                 type: "mrkdwn",
@@ -218,9 +220,9 @@ async function runSlackNotification(
                 type: "button",
                 text: {
                   type: "plain_text",
-                  text: "View on Reddit",
+                  text: `View on ${sourcePlatformName(notification.lead.sourceItem.platform)}`,
                 },
-                url: redditUrl,
+                url: sourceUrl,
               },
             ],
           },
@@ -340,8 +342,9 @@ async function runTelegramNotification(
               category: true,
             },
           },
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               subreddit: true,
               title: true,
               url: true,
@@ -379,8 +382,8 @@ async function runTelegramNotification(
     return { skipped: true, reason: "missing_chat_id" };
   }
 
-  const title = notification.lead.redditItem.title?.trim() || "New high-intent Reddit lead";
-  const redditUrl = notification.lead.redditItem.url?.trim() || "https://www.reddit.com";
+  const title = notification.lead.sourceItem.title?.trim() || `New high-intent ${sourcePlatformName(notification.lead.sourceItem.platform)} lead`;
+  const sourceUrl = notification.lead.sourceItem.url?.trim() || (notification.lead.sourceItem.platform === "X" ? "https://x.com" : "https://www.reddit.com");
   const summary = notification.lead.ai?.summary?.trim() || "A lead crossed the alert threshold and is ready for review.";
   const category = notification.lead.ai?.category?.trim() || "General";
 
@@ -394,9 +397,10 @@ async function runTelegramNotification(
         campaignName: notification.campaignDisplayName,
         category,
         label: notification.lead.label,
-        redditUrl,
+        sourceUrl,
         score: notification.lead.score,
-        subreddit: notification.lead.redditItem.subreddit,
+        sourceLocation: formatSourceLocation(notification.lead.sourceItem),
+        platformName: sourcePlatformName(notification.lead.sourceItem.platform),
         summary,
         title,
       }),
@@ -567,8 +571,9 @@ async function runEmailNotification(
               category: true,
             },
           },
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               subreddit: true,
               title: true,
               url: true,
@@ -613,11 +618,11 @@ async function runEmailNotification(
     return { skipped: true, reason: "missing_email_config" };
   }
 
-  const title = notification.lead.redditItem.title?.trim() || "New high-intent Reddit lead";
-  const redditUrl = notification.lead.redditItem.url?.trim() || "https://www.reddit.com";
+  const title = notification.lead.sourceItem.title?.trim() || `New high-intent ${sourcePlatformName(notification.lead.sourceItem.platform)} lead`;
+  const sourceUrl = notification.lead.sourceItem.url?.trim() || (notification.lead.sourceItem.platform === "X" ? "https://x.com" : "https://www.reddit.com");
   const summary = notification.lead.ai?.summary?.trim() || "A lead crossed the alert threshold and is ready for review.";
   const category = notification.lead.ai?.category?.trim() || "General";
-  const subject = `New Reddit lead for ${notification.campaignDisplayName}`;
+  const subject = `New ${sourcePlatformName(notification.lead.sourceItem.platform)} lead for ${notification.campaignDisplayName}`;
 
   try {
     const resend = new Resend(apiKey);
@@ -629,9 +634,10 @@ async function runEmailNotification(
         campaignName: notification.campaignDisplayName,
         category,
         label: notification.lead.label,
-        redditUrl,
+        sourceUrl,
         score: notification.lead.score,
-        subreddit: notification.lead.redditItem.subreddit,
+        sourceLocation: formatSourceLocation(notification.lead.sourceItem),
+        platformName: sourcePlatformName(notification.lead.sourceItem.platform),
         summary,
         title,
       }),
@@ -639,9 +645,10 @@ async function runEmailNotification(
         campaignName: notification.campaignDisplayName,
         category,
         label: notification.lead.label,
-        redditUrl,
+        sourceUrl,
         score: notification.lead.score,
-        subreddit: notification.lead.redditItem.subreddit,
+        sourceLocation: formatSourceLocation(notification.lead.sourceItem),
+        platformName: sourcePlatformName(notification.lead.sourceItem.platform),
         summary,
         title,
       }),
@@ -828,26 +835,27 @@ type LeadAlertEmail = {
   campaignName: string;
   category: string;
   label: string;
-  redditUrl: string;
+  sourceUrl: string;
   score: number;
-  subreddit: string;
+  sourceLocation: string;
+  platformName: string;
   summary: string;
   title: string;
 };
 
 function buildLeadAlertText(email: LeadAlertEmail) {
   return [
-    `New Reddit lead for ${email.campaignName}`,
+    `New ${email.platformName} lead for ${email.campaignName}`,
     "",
     `Score: ${email.score}`,
     `Label: ${email.label}`,
-    `Subreddit: r/${email.subreddit}`,
+    `Source: ${email.sourceLocation}`,
     `Category: ${email.category}`,
     "",
     email.title,
     email.summary,
     "",
-    `View on Reddit: ${email.redditUrl}`,
+    `View on ${email.platformName}: ${email.sourceUrl}`,
   ].join("\n");
 }
 
@@ -857,17 +865,17 @@ function buildLeadAlertHtml(email: LeadAlertEmail) {
       <p style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#71717a">
         Redbot Leads
       </p>
-      <h1 style="font-size:24px;line-height:1.2;margin:0 0 16px">New Reddit lead for ${escapeHtml(email.campaignName)}</h1>
+      <h1 style="font-size:24px;line-height:1.2;margin:0 0 16px">New ${escapeHtml(email.platformName)} lead for ${escapeHtml(email.campaignName)}</h1>
       <p style="margin:0 0 16px">${escapeHtml(email.summary)}</p>
       <table style="border-collapse:collapse;margin:0 0 20px">
         <tr><td style="padding:4px 16px 4px 0;color:#71717a">Score</td><td style="padding:4px 0">${email.score}</td></tr>
         <tr><td style="padding:4px 16px 4px 0;color:#71717a">Label</td><td style="padding:4px 0">${escapeHtml(email.label)}</td></tr>
-        <tr><td style="padding:4px 16px 4px 0;color:#71717a">Subreddit</td><td style="padding:4px 0">r/${escapeHtml(email.subreddit)}</td></tr>
+        <tr><td style="padding:4px 16px 4px 0;color:#71717a">Source</td><td style="padding:4px 0">${escapeHtml(email.sourceLocation)}</td></tr>
         <tr><td style="padding:4px 16px 4px 0;color:#71717a">Category</td><td style="padding:4px 0">${escapeHtml(email.category)}</td></tr>
       </table>
       <h2 style="font-size:18px;line-height:1.3;margin:0 0 12px">${escapeHtml(email.title)}</h2>
-      <a href="${escapeHtml(email.redditUrl)}" style="display:inline-block;border-radius:999px;background:#18181b;color:#ffffff;padding:10px 16px;text-decoration:none">
-        View on Reddit
+      <a href="${escapeHtml(email.sourceUrl)}" style="display:inline-block;border-radius:999px;background:#18181b;color:#ffffff;padding:10px 16px;text-decoration:none">
+        View on ${escapeHtml(email.platformName)}
       </a>
     </div>
   `;

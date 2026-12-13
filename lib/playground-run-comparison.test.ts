@@ -4,7 +4,7 @@ import test from "node:test";
 import { analyzePlaygroundRunComparison } from "./playground-run-comparison";
 
 function result(
-  redditItemId: string,
+  sourceItemId: string,
   score: number | null,
   label: string | null = score !== null && score >= 80 ? "HIGH" : "MED",
   classificationStatus = "CLASSIFIED",
@@ -13,7 +13,7 @@ function result(
     bestScore: 0.7,
     classificationStatus,
     label,
-    redditItemId,
+    sourceItemId,
     score,
   };
 }
@@ -30,10 +30,10 @@ test("finds common and unique qualified leads while retaining semantic membershi
     b: ["only-b"],
   });
   assert.deepEqual(
-    analysis.memberships.find((membership) => membership.redditItemId === "only-a"),
+    analysis.memberships.find((membership) => membership.sourceItemId === "only-a"),
     {
       qualifiedRunIds: ["a"],
-      redditItemId: "only-a",
+      sourceItemId: "only-a",
       semanticRunIds: ["a", "b"],
       strongRunIds: [],
     },
@@ -50,9 +50,9 @@ test("groups partial overlaps by exact membership across three and four runs", (
 
   assert.deepEqual(analysis.commonToAllQualifiedIds, ["all"]);
   assert.deepEqual(analysis.partialQualifiedGroups, [
-    { redditItemIds: ["ab"], runIds: ["a", "b"] },
-    { redditItemIds: ["ac"], runIds: ["a", "c"] },
-    { redditItemIds: ["bd"], runIds: ["b", "d"] },
+    { sourceItemIds: ["ab"], runIds: ["a", "b"] },
+    { sourceItemIds: ["ac"], runIds: ["a", "c"] },
+    { sourceItemIds: ["bd"], runIds: ["b", "d"] },
   ]);
   assert.deepEqual(analysis.uniqueQualifiedIdsByRunId.d, ["only-d"]);
 });
@@ -94,8 +94,8 @@ test("counts scores of 80 or higher as strong regardless of the stored AI label"
   ]);
 
   assert.equal(analysis.runMetrics[0]?.strongLeads, 1);
-  assert.deepEqual(analysis.memberships.find((item) => item.redditItemId === "below-80")?.strongRunIds, []);
-  assert.deepEqual(analysis.memberships.find((item) => item.redditItemId === "at-80")?.strongRunIds, ["boundary"]);
+  assert.deepEqual(analysis.memberships.find((item) => item.sourceItemId === "below-80")?.strongRunIds, []);
+  assert.deepEqual(analysis.memberships.find((item) => item.sourceItemId === "at-80")?.strongRunIds, ["boundary"]);
 });
 
 test("returns every run when the strong-first metrics are tied", () => {

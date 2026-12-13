@@ -33,7 +33,7 @@ type PlaygroundQueryRow = {
 };
 
 type MatchRow = {
-  redditItemId: string;
+  sourceItemId: string;
   queryId: string;
   queryText: string;
   similarity: number;
@@ -208,8 +208,9 @@ async function runSemanticPlayground(data: SemanticPlaygroundRunJobData, jobId: 
       select: {
         id: true,
         bestScore: true,
-        redditItem: {
+        sourceItem: {
           select: {
+            platform: true,
             type: true,
             subreddit: true,
             title: true,
@@ -237,14 +238,15 @@ async function runSemanticPlayground(data: SemanticPlaygroundRunJobData, jobId: 
             subreddits: run.campaign.subreddits,
           },
           campaignId: run.campaignId,
-          redditItem: {
-            type: result.redditItem.type,
-            subreddit: result.redditItem.subreddit,
-            title: result.redditItem.title,
-            description: result.redditItem.description,
-            body: result.redditItem.body,
-            author: result.redditItem.author,
-            url: result.redditItem.url,
+          sourceItem: {
+            platform: result.sourceItem.platform,
+            type: result.sourceItem.type,
+            subreddit: result.sourceItem.subreddit,
+            title: result.sourceItem.title,
+            description: result.sourceItem.description,
+            body: result.sourceItem.body,
+            author: result.sourceItem.author,
+            url: result.sourceItem.url,
           },
           usageMetadata: {
             playgroundRunId: run.id,
@@ -421,7 +423,8 @@ async function countCandidatePosts({
       FROM "RedditItem" "ri"
       JOIN "RedditItemEmbedding" "rie"
         ON "rie"."redditItemId" = "ri"."id"
-      WHERE "ri"."type" = 'POST'
+      WHERE "ri"."platform" = 'REDDIT'
+        AND "ri"."type" = 'POST'
         AND "ri"."subreddit" IN (${Prisma.join(subreddits)})
         AND "ri"."fetchedAt" >= ${fetchedFrom}
         AND "ri"."fetchedAt" < ${fetchedTo}
@@ -453,7 +456,7 @@ async function findBestMatches({
     Prisma.sql`
       WITH "queryMatches" AS (
         SELECT
-          "ri"."id" AS "redditItemId",
+          "ri"."id" AS "sourceItemId",
           "q"."id" AS "queryId",
           "q"."queryText" AS "queryText",
           1 - ("rie"."embedding" <=> "q"."embedding") AS "similarity"
@@ -464,19 +467,20 @@ async function findBestMatches({
           ON "ri"."id" = "rie"."redditItemId"
         WHERE "q"."runId" = ${runId}
           AND "q"."embedding" IS NOT NULL
+          AND "ri"."platform" = 'REDDIT'
           AND "ri"."type" = 'POST'
           AND "ri"."subreddit" IN (${Prisma.join(subreddits)})
           AND "ri"."fetchedAt" >= ${fetchedFrom}
           AND "ri"."fetchedAt" < ${fetchedTo}
           AND 1 - ("rie"."embedding" <=> "q"."embedding") >= ${threshold}
       )
-      SELECT DISTINCT ON ("redditItemId")
-        "redditItemId",
+      SELECT DISTINCT ON ("sourceItemId")
+        "sourceItemId",
         "queryId",
         "queryText",
         "similarity"
       FROM "queryMatches"
-      ORDER BY "redditItemId", "similarity" DESC
+      ORDER BY "sourceItemId", "similarity" DESC
     `,
   );
 }
@@ -489,8 +493,8 @@ async function upsertPlaygroundResults(runId: string, matches: MatchRow[]) {
   for (const match of matches) {
     await prisma.campaignSemanticPlaygroundResult.upsert({
       where: {
-        runId_redditItemId: {
-          redditItemId: match.redditItemId,
+        runId_sourceItemId: {
+          sourceItemId: match.sourceItemId,
           runId,
         },
       },
@@ -503,7 +507,7 @@ async function upsertPlaygroundResults(runId: string, matches: MatchRow[]) {
         bestQueryId: match.queryId,
         bestQueryText: match.queryText,
         bestScore: match.similarity,
-        redditItemId: match.redditItemId,
+        sourceItemId: match.sourceItemId,
         runId,
       },
     });

@@ -137,7 +137,7 @@ export async function retryFailedDailySemanticClassifications(input: {
             campaignId: input.campaignId,
           }
         : {}),
-      redditItem: {
+      sourceItem: {
         leads: {
           some: {
             campaignId: input.campaignId ? input.campaignId : undefined,
@@ -154,9 +154,10 @@ export async function retryFailedDailySemanticClassifications(input: {
     select: {
       campaignId: true,
       campaignRunId: true,
-      redditItemId: true,
-      redditItem: {
+      sourceItemId: true,
+      sourceItem: {
         select: {
+          platform: true,
           leads: {
             where: {
               campaignId: input.campaignId ? input.campaignId : undefined,
@@ -179,7 +180,7 @@ export async function retryFailedDailySemanticClassifications(input: {
   });
 
   const retryItems = scans.flatMap((scan) =>
-    scan.redditItem.leads
+    scan.sourceItem.leads
       .filter((lead) => lead.campaignId === scan.campaignId)
       .map((lead) => ({
         campaignId: scan.campaignId,

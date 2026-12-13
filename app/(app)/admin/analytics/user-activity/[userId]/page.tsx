@@ -224,7 +224,7 @@ export default async function ClientActivityDetailPage({
                         <div className="mt-3 rounded-[14px] bg-[#1a1a1a] p-3">
                           <p className="line-clamp-2 text-[13px] font-semibold leading-5 text-[#ffffff]">{event.lead.title}</p>
                           <p className="mt-1 text-[11px] text-[#8f8f8f]">
-                            r/{event.lead.subreddit} · {event.lead.label} · score {event.lead.score}
+                            {event.lead.sourceLocation} · {event.lead.label} · score {event.lead.score}
                           </p>
                           {event.lead.url ? (
                             <a

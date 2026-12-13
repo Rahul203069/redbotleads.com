@@ -22,7 +22,8 @@ const classifiedLead: CampaignLeadView = {
     painPoints: ["Manual work"],
     disqualifier: null,
   },
-  redditItem: {
+  sourceItem: {
+    platform: "REDDIT",
     type: "POST",
     subreddit: "saas",
     title: "How do you manage this?",
@@ -66,6 +67,6 @@ test("builds JSON with campaign and date-selection context", () => {
   assert.equal(payload.dateSelection.label, "Jul 20, 2026");
   assert.equal(payload.leads[0].score, 12);
   assert.equal(payload.leads[0].ai.summary, "The author is looking for a better workflow.");
-  assert.equal(payload.leads[0].redditItem.body, "The full source text");
-  assert.equal(payload.leads[0].redditItem.createdUtc, "2026-07-20T09:45:00.000Z");
+  assert.equal(payload.leads[0].sourceItem.body, "The full source text");
+  assert.equal(payload.leads[0].sourceItem.createdUtc, "2026-07-20T09:45:00.000Z");
 });

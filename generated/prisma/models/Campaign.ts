@@ -39,6 +39,7 @@ export type CampaignSumAggregateOutputType = {
 }
 
 export type CampaignMinAggregateOutputType = {
+  xRepliesEnabled: boolean | null
   id: string | null
   userId: string | null
   name: string | null
@@ -58,6 +59,7 @@ export type CampaignMinAggregateOutputType = {
 }
 
 export type CampaignMaxAggregateOutputType = {
+  xRepliesEnabled: boolean | null
   id: string | null
   userId: string | null
   name: string | null
@@ -77,6 +79,8 @@ export type CampaignMaxAggregateOutputType = {
 }
 
 export type CampaignCountAggregateOutputType = {
+  enabledPlatforms: number
+  xRepliesEnabled: number
   id: number
   userId: number
   name: number
@@ -114,6 +118,7 @@ export type CampaignSumAggregateInputType = {
 }
 
 export type CampaignMinAggregateInputType = {
+  xRepliesEnabled?: true
   id?: true
   userId?: true
   name?: true
@@ -133,6 +138,7 @@ export type CampaignMinAggregateInputType = {
 }
 
 export type CampaignMaxAggregateInputType = {
+  xRepliesEnabled?: true
   id?: true
   userId?: true
   name?: true
@@ -152,6 +158,8 @@ export type CampaignMaxAggregateInputType = {
 }
 
 export type CampaignCountAggregateInputType = {
+  enabledPlatforms?: true
+  xRepliesEnabled?: true
   id?: true
   userId?: true
   name?: true
@@ -262,6 +270,8 @@ export type CampaignGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type CampaignGroupByOutputType = {
+  enabledPlatforms: $Enums.SourcePlatform[]
+  xRepliesEnabled: boolean
   id: string
   userId: string
   name: string
@@ -308,6 +318,8 @@ export type CampaignWhereInput = {
   AND?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
   OR?: Prisma.CampaignWhereInput[]
   NOT?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
+  enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
+  xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   id?: Prisma.StringFilter<"Campaign"> | string
   userId?: Prisma.StringFilter<"Campaign"> | string
   name?: Prisma.StringFilter<"Campaign"> | string
@@ -348,6 +360,8 @@ export type CampaignWhereInput = {
 }
 
 export type CampaignOrderByWithRelationInput = {
+  enabledPlatforms?: Prisma.SortOrder
+  xRepliesEnabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -392,6 +406,8 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
   OR?: Prisma.CampaignWhereInput[]
   NOT?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
+  enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
+  xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   userId?: Prisma.StringFilter<"Campaign"> | string
   name?: Prisma.StringFilter<"Campaign"> | string
   leadType?: Prisma.EnumLeadTypeFilter<"Campaign"> | $Enums.LeadType
@@ -431,6 +447,8 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
 }, "id">
 
 export type CampaignOrderByWithAggregationInput = {
+  enabledPlatforms?: Prisma.SortOrder
+  xRepliesEnabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -462,6 +480,8 @@ export type CampaignScalarWhereWithAggregatesInput = {
   AND?: Prisma.CampaignScalarWhereWithAggregatesInput | Prisma.CampaignScalarWhereWithAggregatesInput[]
   OR?: Prisma.CampaignScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CampaignScalarWhereWithAggregatesInput | Prisma.CampaignScalarWhereWithAggregatesInput[]
+  enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
+  xRepliesEnabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
   id?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
   name?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
@@ -485,6 +505,8 @@ export type CampaignScalarWhereWithAggregatesInput = {
 }
 
 export type CampaignCreateInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -523,6 +545,8 @@ export type CampaignCreateInput = {
 }
 
 export type CampaignUncheckedCreateInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -561,6 +585,8 @@ export type CampaignUncheckedCreateInput = {
 }
 
 export type CampaignUpdateInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -599,6 +625,8 @@ export type CampaignUpdateInput = {
 }
 
 export type CampaignUncheckedUpdateInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -637,6 +665,8 @@ export type CampaignUncheckedUpdateInput = {
 }
 
 export type CampaignCreateManyInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -660,6 +690,8 @@ export type CampaignCreateManyInput = {
 }
 
 export type CampaignUpdateManyMutationInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -681,6 +713,8 @@ export type CampaignUpdateManyMutationInput = {
 }
 
 export type CampaignUncheckedUpdateManyInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -713,6 +747,14 @@ export type CampaignOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type EnumSourcePlatformNullableListFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel> | null
+  has?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel> | null
+  hasEvery?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  hasSome?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type StringNullableListFilter<$PrismaModel = never> = {
   equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
   has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
@@ -722,6 +764,8 @@ export type StringNullableListFilter<$PrismaModel = never> = {
 }
 
 export type CampaignCountOrderByAggregateInput = {
+  enabledPlatforms?: Prisma.SortOrder
+  xRepliesEnabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -751,6 +795,7 @@ export type CampaignAvgOrderByAggregateInput = {
 }
 
 export type CampaignMaxOrderByAggregateInput = {
+  xRepliesEnabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -770,6 +815,7 @@ export type CampaignMaxOrderByAggregateInput = {
 }
 
 export type CampaignMinOrderByAggregateInput = {
+  xRepliesEnabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -888,6 +934,10 @@ export type CampaignUncheckedUpdateManyWithoutRedditAccountNestedInput = {
   deleteMany?: Prisma.CampaignScalarWhereInput | Prisma.CampaignScalarWhereInput[]
 }
 
+export type CampaignCreateenabledPlatformsInput = {
+  set: $Enums.SourcePlatform[]
+}
+
 export type CampaignCreatekeywordsInput = {
   set: string[]
 }
@@ -902,6 +952,11 @@ export type CampaignCreatesubredditsInput = {
 
 export type CampaignCreateregionsInput = {
   set: string[]
+}
+
+export type CampaignUpdateenabledPlatformsInput = {
+  set?: $Enums.SourcePlatform[]
+  push?: $Enums.SourcePlatform | $Enums.SourcePlatform[]
 }
 
 export type EnumLeadTypeFieldUpdateOperationsInput = {
@@ -1149,6 +1204,8 @@ export type CampaignUpdateOneRequiredWithoutOutreachAttemptsNestedInput = {
 }
 
 export type CampaignCreateWithoutUserInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1186,6 +1243,8 @@ export type CampaignCreateWithoutUserInput = {
 }
 
 export type CampaignUncheckedCreateWithoutUserInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1252,6 +1311,8 @@ export type CampaignScalarWhereInput = {
   AND?: Prisma.CampaignScalarWhereInput | Prisma.CampaignScalarWhereInput[]
   OR?: Prisma.CampaignScalarWhereInput[]
   NOT?: Prisma.CampaignScalarWhereInput | Prisma.CampaignScalarWhereInput[]
+  enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
+  xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   id?: Prisma.StringFilter<"Campaign"> | string
   userId?: Prisma.StringFilter<"Campaign"> | string
   name?: Prisma.StringFilter<"Campaign"> | string
@@ -1275,6 +1336,8 @@ export type CampaignScalarWhereInput = {
 }
 
 export type CampaignCreateWithoutRedditAccountInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1312,6 +1375,8 @@ export type CampaignCreateWithoutRedditAccountInput = {
 }
 
 export type CampaignUncheckedCreateWithoutRedditAccountInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -1375,6 +1440,8 @@ export type CampaignUpdateManyWithWhereWithoutRedditAccountInput = {
 }
 
 export type CampaignCreateWithoutPublicVisitorsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1412,6 +1479,8 @@ export type CampaignCreateWithoutPublicVisitorsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -1465,6 +1534,8 @@ export type CampaignUpdateToOneWithWhereWithoutPublicVisitorsInput = {
 }
 
 export type CampaignUpdateWithoutPublicVisitorsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1502,6 +1573,8 @@ export type CampaignUpdateWithoutPublicVisitorsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1539,6 +1612,8 @@ export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
 }
 
 export type CampaignCreateWithoutClientAccessesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1576,6 +1651,8 @@ export type CampaignCreateWithoutClientAccessesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutClientAccessesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -1629,6 +1706,8 @@ export type CampaignUpdateToOneWithWhereWithoutClientAccessesInput = {
 }
 
 export type CampaignUpdateWithoutClientAccessesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1666,6 +1745,8 @@ export type CampaignUpdateWithoutClientAccessesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1703,6 +1784,8 @@ export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
 }
 
 export type CampaignCreateWithoutClientActivityEventsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1740,6 +1823,8 @@ export type CampaignCreateWithoutClientActivityEventsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -1793,6 +1878,8 @@ export type CampaignUpdateToOneWithWhereWithoutClientActivityEventsInput = {
 }
 
 export type CampaignUpdateWithoutClientActivityEventsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1830,6 +1917,8 @@ export type CampaignUpdateWithoutClientActivityEventsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1867,6 +1956,8 @@ export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
 }
 
 export type CampaignCreateWithoutLeadViewStatesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1904,6 +1995,8 @@ export type CampaignCreateWithoutLeadViewStatesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -1957,6 +2050,8 @@ export type CampaignUpdateToOneWithWhereWithoutLeadViewStatesInput = {
 }
 
 export type CampaignUpdateWithoutLeadViewStatesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1994,6 +2089,8 @@ export type CampaignUpdateWithoutLeadViewStatesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2031,6 +2128,8 @@ export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
 }
 
 export type CampaignCreateWithoutRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2068,6 +2167,8 @@ export type CampaignCreateWithoutRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -2121,6 +2222,8 @@ export type CampaignUpdateToOneWithWhereWithoutRunsInput = {
 }
 
 export type CampaignUpdateWithoutRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2158,6 +2261,8 @@ export type CampaignUpdateWithoutRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2195,6 +2300,8 @@ export type CampaignUncheckedUpdateWithoutRunsInput = {
 }
 
 export type CampaignCreateWithoutInitialRssPollEventsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2232,6 +2339,8 @@ export type CampaignCreateWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -2285,6 +2394,8 @@ export type CampaignUpdateToOneWithWhereWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignUpdateWithoutInitialRssPollEventsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2322,6 +2433,8 @@ export type CampaignUpdateWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2359,6 +2472,8 @@ export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignCreateWithoutAiUsageEventsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2396,6 +2511,8 @@ export type CampaignCreateWithoutAiUsageEventsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -2449,6 +2566,8 @@ export type CampaignUpdateToOneWithWhereWithoutAiUsageEventsInput = {
 }
 
 export type CampaignUpdateWithoutAiUsageEventsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2486,6 +2605,8 @@ export type CampaignUpdateWithoutAiUsageEventsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2523,6 +2644,8 @@ export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
 }
 
 export type CampaignCreateWithoutSemanticQueriesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2560,6 +2683,8 @@ export type CampaignCreateWithoutSemanticQueriesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -2613,6 +2738,8 @@ export type CampaignUpdateToOneWithWhereWithoutSemanticQueriesInput = {
 }
 
 export type CampaignUpdateWithoutSemanticQueriesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2650,6 +2777,8 @@ export type CampaignUpdateWithoutSemanticQueriesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2687,6 +2816,8 @@ export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
 }
 
 export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2724,6 +2855,8 @@ export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -2777,6 +2910,8 @@ export type CampaignUpdateToOneWithWhereWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2814,6 +2949,8 @@ export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2851,6 +2988,8 @@ export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignCreateWithoutDailySemanticScansInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2888,6 +3027,8 @@ export type CampaignCreateWithoutDailySemanticScansInput = {
 }
 
 export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -2941,6 +3082,8 @@ export type CampaignUpdateToOneWithWhereWithoutDailySemanticScansInput = {
 }
 
 export type CampaignUpdateWithoutDailySemanticScansInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2978,6 +3121,8 @@ export type CampaignUpdateWithoutDailySemanticScansInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3015,6 +3160,8 @@ export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
 }
 
 export type CampaignCreateWithoutSyncInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3052,6 +3199,8 @@ export type CampaignCreateWithoutSyncInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSyncInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -3105,6 +3254,8 @@ export type CampaignUpdateToOneWithWhereWithoutSyncInput = {
 }
 
 export type CampaignUpdateWithoutSyncInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3142,6 +3293,8 @@ export type CampaignUpdateWithoutSyncInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSyncInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3179,6 +3332,8 @@ export type CampaignUncheckedUpdateWithoutSyncInput = {
 }
 
 export type CampaignCreateWithoutLeadsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3216,6 +3371,8 @@ export type CampaignCreateWithoutLeadsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLeadsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -3269,6 +3426,8 @@ export type CampaignUpdateToOneWithWhereWithoutLeadsInput = {
 }
 
 export type CampaignUpdateWithoutLeadsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3306,6 +3465,8 @@ export type CampaignUpdateWithoutLeadsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLeadsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3343,6 +3504,8 @@ export type CampaignUncheckedUpdateWithoutLeadsInput = {
 }
 
 export type CampaignCreateWithoutOutreachSettingsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3380,6 +3543,8 @@ export type CampaignCreateWithoutOutreachSettingsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -3433,6 +3598,8 @@ export type CampaignUpdateToOneWithWhereWithoutOutreachSettingsInput = {
 }
 
 export type CampaignUpdateWithoutOutreachSettingsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3470,6 +3637,8 @@ export type CampaignUpdateWithoutOutreachSettingsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3507,6 +3676,8 @@ export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
 }
 
 export type CampaignCreateWithoutOutreachRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3544,6 +3715,8 @@ export type CampaignCreateWithoutOutreachRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -3597,6 +3770,8 @@ export type CampaignUpdateToOneWithWhereWithoutOutreachRunsInput = {
 }
 
 export type CampaignUpdateWithoutOutreachRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3634,6 +3809,8 @@ export type CampaignUpdateWithoutOutreachRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3671,6 +3848,8 @@ export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
 }
 
 export type CampaignCreateWithoutOutreachAttemptsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3708,6 +3887,8 @@ export type CampaignCreateWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -3761,6 +3942,8 @@ export type CampaignUpdateToOneWithWhereWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignUpdateWithoutOutreachAttemptsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3798,6 +3981,8 @@ export type CampaignUpdateWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3835,6 +4020,8 @@ export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignCreateManyUserInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3857,6 +4044,8 @@ export type CampaignCreateManyUserInput = {
 }
 
 export type CampaignUpdateWithoutUserInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3894,6 +4083,8 @@ export type CampaignUpdateWithoutUserInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutUserInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3931,6 +4122,8 @@ export type CampaignUncheckedUpdateWithoutUserInput = {
 }
 
 export type CampaignUncheckedUpdateManyWithoutUserInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3953,6 +4146,8 @@ export type CampaignUncheckedUpdateManyWithoutUserInput = {
 }
 
 export type CampaignCreateManyRedditAccountInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
   id?: string
   userId: string
   name: string
@@ -3975,6 +4170,8 @@ export type CampaignCreateManyRedditAccountInput = {
 }
 
 export type CampaignUpdateWithoutRedditAccountInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -4012,6 +4209,8 @@ export type CampaignUpdateWithoutRedditAccountInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4049,6 +4248,8 @@ export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
 }
 
 export type CampaignUncheckedUpdateManyWithoutRedditAccountInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4210,6 +4411,8 @@ export type CampaignCountOutputTypeCountOutreachAttemptsArgs<ExtArgs extends run
 
 
 export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  enabledPlatforms?: boolean
+  xRepliesEnabled?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4251,6 +4454,8 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }, ExtArgs["result"]["campaign"]>
 
 export type CampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  enabledPlatforms?: boolean
+  xRepliesEnabled?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4276,6 +4481,8 @@ export type CampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }, ExtArgs["result"]["campaign"]>
 
 export type CampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  enabledPlatforms?: boolean
+  xRepliesEnabled?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4301,6 +4508,8 @@ export type CampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }, ExtArgs["result"]["campaign"]>
 
 export type CampaignSelectScalar = {
+  enabledPlatforms?: boolean
+  xRepliesEnabled?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4323,7 +4532,7 @@ export type CampaignSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
+export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"enabledPlatforms" | "xRepliesEnabled" | "id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
 export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   redditAccount?: boolean | Prisma.Campaign$redditAccountArgs<ExtArgs>
@@ -4375,6 +4584,8 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     outreachAttempts: Prisma.$OutreachAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    enabledPlatforms: $Enums.SourcePlatform[]
+    xRepliesEnabled: boolean
     id: string
     userId: string
     name: string
@@ -4478,8 +4689,8 @@ export interface CampaignDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 Campaigns
    * const campaigns = await prisma.campaign.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const campaignWithIdOnly = await prisma.campaign.findMany({ select: { id: true } })
+   * // Only select the `xRepliesEnabled`
+   * const campaignWithXRepliesEnabledOnly = await prisma.campaign.findMany({ select: { xRepliesEnabled: true } })
    * 
    */
   findMany<T extends CampaignFindManyArgs>(args?: Prisma.SelectSubset<T, CampaignFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -4523,9 +4734,9 @@ export interface CampaignDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many Campaigns and only return the `id`
-   * const campaignWithIdOnly = await prisma.campaign.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Campaigns and only return the `xRepliesEnabled`
+   * const campaignWithXRepliesEnabledOnly = await prisma.campaign.createManyAndReturn({
+   *   select: { xRepliesEnabled: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -4614,9 +4825,9 @@ export interface CampaignDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more Campaigns and only return the `id`
-   * const campaignWithIdOnly = await prisma.campaign.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Campaigns and only return the `xRepliesEnabled`
+   * const campaignWithXRepliesEnabledOnly = await prisma.campaign.updateManyAndReturn({
+   *   select: { xRepliesEnabled: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -4835,6 +5046,8 @@ export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Campaign model
  */
 export interface CampaignFieldRefs {
+  readonly enabledPlatforms: Prisma.FieldRef<"Campaign", 'SourcePlatform[]'>
+  readonly xRepliesEnabled: Prisma.FieldRef<"Campaign", 'Boolean'>
   readonly id: Prisma.FieldRef<"Campaign", 'String'>
   readonly userId: Prisma.FieldRef<"Campaign", 'String'>
   readonly name: Prisma.FieldRef<"Campaign", 'String'>

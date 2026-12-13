@@ -1,3 +1,5 @@
+
+import { formatSourceLocation } from "@/lib/source-item";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -27,14 +29,15 @@ type SearchParams = {
   runIds?: string;
 };
 
-type ComparisonRedditItem = {
+type ComparisonSourceItem = {
+  platform: "REDDIT" | "X";
   author: string | null;
   body: string | null;
   createdUtc: Date;
   description: string | null;
   fetchedAt: Date;
   id: string;
-  subreddit: string;
+  subreddit: string | null;
   title: string | null;
   url: string | null;
 };
@@ -44,8 +47,8 @@ type ComparisonResult = {
   bestScore: number;
   classificationStatus: string;
   label: string | null;
-  redditItem: ComparisonRedditItem;
-  redditItemId: string;
+  sourceItem: ComparisonSourceItem;
+  sourceItemId: string;
   score: number | null;
   summary: string | null;
 };
@@ -136,15 +139,16 @@ export default async function PlaygroundRunComparisonPage({
       },
       results: {
         select: {
-          redditItemId: true,
+          sourceItemId: true,
           bestScore: true,
           bestQueryText: true,
           classificationStatus: true,
           score: true,
           label: true,
           summary: true,
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               id: true,
               subreddit: true,
               title: true,
@@ -185,7 +189,7 @@ export default async function PlaygroundRunComparisonPage({
         bestScore: result.bestScore,
         classificationStatus: result.classificationStatus,
         label: result.label,
-        redditItemId: result.redditItemId,
+        sourceItemId: result.sourceItemId,
         score: result.score,
       })),
     })),
@@ -194,15 +198,15 @@ export default async function PlaygroundRunComparisonPage({
   const runIndexById = new Map(orderedRuns.map((run, index) => [run.id, index]));
   const runById = new Map(orderedRuns.map((run) => [run.id, run]));
   const metricsByRunId = new Map(analysis.runMetrics.map((metric) => [metric.runId, metric]));
-  const membershipByItemId = new Map(analysis.memberships.map((membership) => [membership.redditItemId, membership]));
+  const membershipByItemId = new Map(analysis.memberships.map((membership) => [membership.sourceItemId, membership]));
   const resultByRunAndItem = new Map(
-    orderedRuns.map((run) => [run.id, new Map(run.results.map((result) => [result.redditItemId, result]))]),
+    orderedRuns.map((run) => [run.id, new Map(run.results.map((result) => [result.sourceItemId, result]))]),
   );
-  const redditItemById = new Map<string, ComparisonRedditItem>();
+  const sourceItemById = new Map<string, ComparisonSourceItem>();
 
   for (const run of orderedRuns) {
     for (const result of run.results) {
-      redditItemById.set(result.redditItemId, result.redditItem);
+      sourceItemById.set(result.sourceItemId, result.sourceItem);
     }
   }
 
@@ -316,7 +320,7 @@ export default async function PlaygroundRunComparisonPage({
         <LeadGrid
           itemIds={analysis.commonToAllQualifiedIds}
           membershipByItemId={membershipByItemId}
-          redditItemById={redditItemById}
+          sourceItemById={sourceItemById}
           resultByRunAndItem={resultByRunAndItem}
           runIndexById={runIndexById}
           runs={orderedRuns}
@@ -331,11 +335,11 @@ export default async function PlaygroundRunComparisonPage({
           <div className="grid gap-4">
             {analysis.partialQualifiedGroups.map((group) => (
               <LeadSubsection
-                description={`${group.redditItemIds.length} lead${group.redditItemIds.length === 1 ? "" : "s"} qualified in this exact run combination.`}
-                itemIds={group.redditItemIds}
+                description={`${group.sourceItemIds.length} lead${group.sourceItemIds.length === 1 ? "" : "s"} qualified in this exact run combination.`}
+                itemIds={group.sourceItemIds}
                 key={group.runIds.join("|")}
                 membershipByItemId={membershipByItemId}
-                redditItemById={redditItemById}
+                sourceItemById={sourceItemById}
                 resultByRunAndItem={resultByRunAndItem}
                 runIndexById={runIndexById}
                 runs={orderedRuns}
@@ -360,7 +364,7 @@ export default async function PlaygroundRunComparisonPage({
                 itemIds={itemIds}
                 key={run.id}
                 membershipByItemId={membershipByItemId}
-                redditItemById={redditItemById}
+                sourceItemById={sourceItemById}
                 resultByRunAndItem={resultByRunAndItem}
                 runIndexById={runIndexById}
                 runs={orderedRuns}
@@ -534,7 +538,7 @@ function LeadSubsection({
   description,
   itemIds,
   membershipByItemId,
-  redditItemById,
+  sourceItemById,
   resultByRunAndItem,
   runIndexById,
   runs,
@@ -543,7 +547,7 @@ function LeadSubsection({
   description: string;
   itemIds: string[];
   membershipByItemId: Map<string, PlaygroundComparisonMembership>;
-  redditItemById: Map<string, ComparisonRedditItem>;
+  sourceItemById: Map<string, ComparisonSourceItem>;
   resultByRunAndItem: Map<string, Map<string, ComparisonResult>>;
   runIndexById: Map<string, number>;
   runs: ComparisonRun[];
@@ -564,7 +568,7 @@ function LeadSubsection({
         <LeadGrid
           itemIds={itemIds}
           membershipByItemId={membershipByItemId}
-          redditItemById={redditItemById}
+          sourceItemById={sourceItemById}
           resultByRunAndItem={resultByRunAndItem}
           runIndexById={runIndexById}
           runs={runs}
@@ -577,14 +581,14 @@ function LeadSubsection({
 function LeadGrid({
   itemIds,
   membershipByItemId,
-  redditItemById,
+  sourceItemById,
   resultByRunAndItem,
   runIndexById,
   runs,
 }: {
   itemIds: string[];
   membershipByItemId: Map<string, PlaygroundComparisonMembership>;
-  redditItemById: Map<string, ComparisonRedditItem>;
+  sourceItemById: Map<string, ComparisonSourceItem>;
   resultByRunAndItem: Map<string, Map<string, ComparisonResult>>;
   runIndexById: Map<string, number>;
   runs: ComparisonRun[];
@@ -596,10 +600,10 @@ function LeadGrid({
   return (
     <div className="grid gap-3">
       {itemIds.map((itemId) => {
-        const redditItem = redditItemById.get(itemId);
+        const sourceItem = sourceItemById.get(itemId);
         const membership = membershipByItemId.get(itemId);
 
-        if (!redditItem || !membership) {
+        if (!sourceItem || !membership) {
           return null;
         }
 
@@ -607,7 +611,7 @@ function LeadGrid({
           <ComparisonLeadCard
             key={itemId}
             membership={membership}
-            redditItem={redditItem}
+            sourceItem={sourceItem}
             resultByRunAndItem={resultByRunAndItem}
             runIndexById={runIndexById}
             runs={runs}
@@ -620,23 +624,23 @@ function LeadGrid({
 
 function ComparisonLeadCard({
   membership,
-  redditItem,
+  sourceItem,
   resultByRunAndItem,
   runIndexById,
   runs,
 }: {
   membership: PlaygroundComparisonMembership;
-  redditItem: ComparisonRedditItem;
+  sourceItem: ComparisonSourceItem;
   resultByRunAndItem: Map<string, Map<string, ComparisonResult>>;
   runIndexById: Map<string, number>;
   runs: ComparisonRun[];
 }) {
   const qualifiedResults = runs
     .filter((run) => membership.qualifiedRunIds.includes(run.id))
-    .map((run) => resultByRunAndItem.get(run.id)?.get(redditItem.id))
+    .map((run) => resultByRunAndItem.get(run.id)?.get(sourceItem.id))
     .filter((result): result is ComparisonResult => Boolean(result));
   const summary = qualifiedResults.find((result) => result.summary)?.summary ?? null;
-  const source = getSourcePreview(redditItem.body, redditItem.description);
+  const source = getSourcePreview(sourceItem.body, sourceItem.description);
 
   return (
     <article className="rounded-[18px] border border-white/[0.06] bg-[#181818] p-4">
@@ -647,11 +651,11 @@ function ComparisonLeadCard({
             <span className="rounded-full bg-[#242424] px-2.5 py-1 text-[#a1a1aa]">Matched in {membership.semanticRunIds.length}</span>
             {membership.strongRunIds.length > 0 ? <span className="rounded-full bg-[#3b2d10] px-2.5 py-1 text-[#ffd66e]">Strong in {membership.strongRunIds.length}</span> : null}
           </div>
-          <h3 className="mt-3 text-[15px] font-bold leading-6 text-[#ffffff] [overflow-wrap:anywhere]">{redditItem.title || source || "Untitled Reddit post"}</h3>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#737373]">r/{redditItem.subreddit} / Fetched {formatDate(redditItem.fetchedAt)}</p>
+          <h3 className="mt-3 text-[15px] font-bold leading-6 text-[#ffffff] [overflow-wrap:anywhere]">{sourceItem.title || source || "Untitled post"}</h3>
+          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#737373]">{formatSourceLocation(sourceItem)} / Fetched {formatDate(sourceItem.fetchedAt)}</p>
         </div>
-        {redditItem.url ? (
-          <Link className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border border-white/[0.08] bg-[#111111] px-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#ffffff] hover:bg-[#252525]" href={redditItem.url} rel="noreferrer" target="_blank">
+        {sourceItem.url ? (
+          <Link className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border border-white/[0.08] bg-[#111111] px-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#ffffff] hover:bg-[#252525]" href={sourceItem.url} rel="noreferrer" target="_blank">
             Reddit
             <ExternalLink className="h-3.5 w-3.5" />
           </Link>
@@ -666,7 +670,7 @@ function ComparisonLeadCard({
       ) : null}
       <div className="mt-4 grid gap-2 md:grid-cols-2 2xl:grid-cols-4">
         {runs.map((run) => {
-          const result = resultByRunAndItem.get(run.id)?.get(redditItem.id);
+          const result = resultByRunAndItem.get(run.id)?.get(sourceItem.id);
           const qualified = membership.qualifiedRunIds.includes(run.id);
           const strong = membership.strongRunIds.includes(run.id);
 

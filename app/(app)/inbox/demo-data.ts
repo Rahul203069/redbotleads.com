@@ -250,7 +250,8 @@ function createLead(now: number, input: DemoLeadInput): LiveLeadView {
     isDemo: true,
     label: input.label,
     notes: input.notes ?? null,
-    redditItem: {
+    sourceItem: {
+      platform: "REDDIT" as const,
       body: input.body,
       createdUtc: minutesAgo(now, input.postedMinutesAgo),
       description: input.body,
@@ -270,10 +271,11 @@ function toNotificationLead(lead: LiveLeadView) {
     campaignId: lead.campaign.id,
     id: lead.id,
     score: lead.score,
-    redditItem: {
-      body: lead.redditItem.body,
-      subreddit: lead.redditItem.subreddit,
-      title: lead.redditItem.title,
+    sourceItem: {
+      platform: "REDDIT" as const,
+      body: lead.sourceItem.body,
+      subreddit: lead.sourceItem.subreddit,
+      title: lead.sourceItem.title,
     },
   };
 }

@@ -185,8 +185,9 @@ export default async function AdminSemanticPlaygroundPage({
               disqualifier: true,
               error: true,
               model: true,
-              redditItem: {
+              sourceItem: {
                 select: {
+                  platform: true,
                   id: true,
                   subreddit: true,
                   title: true,
@@ -478,10 +479,10 @@ export default async function AdminSemanticPlaygroundPage({
               }}
               results={selectedRun.results.map((result) => ({
                 ...result,
-                redditItem: {
-                  ...result.redditItem,
-                  createdUtc: result.redditItem.createdUtc.toISOString(),
-                  fetchedAt: result.redditItem.fetchedAt.toISOString(),
+                sourceItem: {
+                  ...result.sourceItem,
+                  createdUtc: result.sourceItem.createdUtc.toISOString(),
+                  fetchedAt: result.sourceItem.fetchedAt.toISOString(),
                 },
               }))}
               runStatus={selectedRun.status}

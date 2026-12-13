@@ -63,6 +63,7 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
     select: {
       id: true,
       campaignId: true,
+      sourceItemId: true,
       score: true,
       label: true,
       ai: {
@@ -74,6 +75,7 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
       campaign: {
         select: {
           name: true,
+          enabledPlatforms: true,
           leadType: true,
           description: true,
           keywords: true,
@@ -119,8 +121,9 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
           status: true,
         },
       },
-      redditItem: {
+      sourceItem: {
         select: {
+          platform: true,
           type: true,
           subreddit: true,
           title: true,
@@ -136,6 +139,15 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
   if (!lead) {
     workerLogger.warn({ jobId, leadId: data.leadId, campaignId: data.campaignId }, "Lead not found for classification");
     return { skipped: true, reason: "lead_not_found" };
+  }
+
+  if (lead.sourceItem.platform === "X") {
+    if (!lead.campaign.enabledPlatforms.includes("X")) return { skipped: true, reason: "source_disabled" };
+    const semanticPass = await prisma.campaignDailySemanticScan.findFirst({
+      where: { campaignId: lead.campaignId, sourceItemId: lead.sourceItemId, status: "MATCHED" },
+      select: { id: true },
+    });
+    if (!semanticPass) return { skipped: true, reason: "semantic_pass_required" };
   }
 
   try {
@@ -166,14 +178,15 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
         negativeKeywords: lead.campaign.negativeKeywords,
         subreddits: lead.campaign.subreddits,
       },
-      redditItem: {
-        type: lead.redditItem.type,
-        subreddit: lead.redditItem.subreddit,
-        title: lead.redditItem.title,
-        description: lead.redditItem.description,
-        body: lead.redditItem.body,
-        author: lead.redditItem.author,
-        url: lead.redditItem.url,
+      sourceItem: {
+        platform: lead.sourceItem.platform,
+        author: lead.sourceItem.author,
+      type: lead.sourceItem.type,
+        subreddit: lead.sourceItem.subreddit,
+        title: lead.sourceItem.title,
+        description: lead.sourceItem.description,
+        body: lead.sourceItem.body,
+          url: lead.sourceItem.url,
       },
       campaignId: lead.campaignId,
       campaignRunId: data.campaignRunId,
@@ -464,7 +477,7 @@ async function countSemanticProgress(campaignId: string) {
     prisma.lead.count({
       where: {
         campaignId,
-        redditItem: {
+        sourceItem: {
           embedding: {
             isNot: null,
           },

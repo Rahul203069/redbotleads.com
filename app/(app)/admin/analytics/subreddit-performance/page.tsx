@@ -58,6 +58,7 @@ export default async function AdminSubredditPerformancePage({
           ai: {
             isNot: null,
           },
+          sourceItem: { platform: "REDDIT", subreddit: { not: null } },
           score: {
             gte: MIN_VISIBLE_LEAD_SCORE,
           },
@@ -66,8 +67,9 @@ export default async function AdminSubredditPerformancePage({
           score: true,
           label: true,
           createdAt: true,
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               subreddit: true,
             },
           },

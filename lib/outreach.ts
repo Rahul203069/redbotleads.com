@@ -31,13 +31,15 @@ export async function getAdminOutreachRun(runId: string, userId: string) {
     where: { id: runId, userId },
     include: {
       posts: {
+        where: { sourceItem: { platform: "REDDIT" } },
         orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         include: {
-          redditItem: {
+          sourceItem: {
             select: {
+              platform: true,
               author: true,
               body: true,
-              fullname: true,
+              externalId: true,
               subreddit: true,
               title: true,
               url: true,
@@ -75,13 +77,15 @@ export function serializeOutreachRun(run: NonNullable<Awaited<ReturnType<typeof 
     updatedAt: run.updatedAt.toISOString(),
     posts: run.posts.map((post) => ({
       id: post.id,
-      redditItemId: post.redditItemId,
+      sourceItemId: post.sourceItemId,
+      redditItemId: post.sourceItemId, // Legacy browser-extension response field.
       leadId: post.leadId,
       status: post.status,
       commentCount: post.commentCount,
       selectedCount: post.selectedCount,
       error: post.error,
-      redditItem: post.redditItem,
+      sourceItem: post.sourceItem,
+      redditItem: { ...post.sourceItem, fullname: post.sourceItem.externalId }, // Installed extension compatibility.
     })),
     attempts: run.attempts.map((attempt) => ({
       id: attempt.id,

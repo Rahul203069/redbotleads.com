@@ -1,3 +1,5 @@
+
+import { formatSourceLocation } from "@/lib/source-item";
 import Link from "next/link";
 import type React from "react";
 
@@ -105,11 +107,11 @@ export function DailyLeadsReport({
                       {row.campaignRunId ? <div className="mt-1 text-[10px] text-[#8f8f8f]">{shortId(row.campaignRunId)}</div> : null}
                     </Td>
                     <Td>{formatDateTime(row.scannedAt, timeZone)}</Td>
-                    <Td>r/{row.redditItem.subreddit}</Td>
+                    <Td>{formatSourceLocation(row.sourceItem)}</Td>
                     <Td>
                       <div className="max-w-[360px]">
-                        <div className="line-clamp-2 font-semibold text-[#ffffff]">{row.redditItem.title || row.redditItem.body || "Untitled Reddit item"}</div>
-                        <div className="mt-1 text-[11px] text-[#8f8f8f]">Posted {formatDate(row.redditItem.createdUtc, timeZone)}</div>
+                        <div className="line-clamp-2 font-semibold text-[#ffffff]">{row.sourceItem.title || row.sourceItem.body || "Untitled post"}</div>
+                        <div className="mt-1 text-[11px] text-[#8f8f8f]">Posted {formatDate(row.sourceItem.createdUtc, timeZone)}</div>
                       </div>
                     </Td>
                     <Td>
@@ -161,13 +163,13 @@ export function DailyLeadsReport({
                         {row.bestQueryText ? <div><span className="text-[#8f8f8f]">Query:</span> {row.bestQueryText}</div> : null}
                         {row.lead?.summary ? <div><span className="text-[#8f8f8f]">AI:</span> {row.lead.summary}</div> : null}
                         {row.notification?.error ? <div className="text-[#f3727f]">{row.notification.error}</div> : null}
-                        {row.redditItem.url ? (
+                        {row.sourceItem.url ? (
                           <TrackedRedditLeadLink
                             campaignId={row.campaignId}
                             className="inline-flex min-h-11 items-center font-semibold text-[#1ed760] transition-colors hover:text-[#3be477] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffffff]"
                             leadId={row.lead?.id ?? null}
                             trackActivity={trackClientActivity}
-                            url={row.redditItem.url}
+                            url={row.sourceItem.url}
                           />
                         ) : null}
                       </div>

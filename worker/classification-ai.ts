@@ -1,3 +1,4 @@
+import { formatSourceLocation, sourcePlatformName } from "@/lib/source-item";
 import { z } from "zod";
 
 import { generateStructuredOutput } from "@/lib/openai";
@@ -35,9 +36,10 @@ type ClassificationInput = {
     negativeKeywords: string[];
     subreddits: string[];
   };
-  redditItem: {
+  sourceItem: {
+    platform: "REDDIT" | "X";
     type: "POST" | "COMMENT";
-    subreddit: string;
+    subreddit: string | null;
     title: string | null;
     description: string | null;
     body: string | null;
@@ -95,7 +97,7 @@ export async function classifyLeadWithOpenAI(input: ClassificationInput): Promis
   return {
     ...parsed,
     model: response.model,
-    promptVersion: input.campaign.leadType === "PRODUCT" ? PRODUCT_PROMPT_VERSION : SERVICE_PROMPT_VERSION,
+    promptVersion: (input.campaign.leadType === "PRODUCT" ? PRODUCT_PROMPT_VERSION : SERVICE_PROMPT_VERSION) + (input.sourceItem.platform === "X" ? "-x-v1" : ""),
   };
 }
 
@@ -130,7 +132,7 @@ function buildPrompt(input: ClassificationInput) {
 
 function buildServicePrompt(input: ClassificationInput) {
   return {
-    systemPrompt: `You classify Reddit posts and comments for a B2B lead discovery SaaS.
+    systemPrompt: `You classify ${sourcePlatformName(input.sourceItem.platform)} posts and comments for a B2B lead discovery SaaS.
 
 Your job is to identify real potential buyers of the SERVICE described in the campaign.
 
@@ -156,7 +158,7 @@ A valuable service lead normally has:
 Both service fit and commercial intent must be strong before assigning HIGH.
 
 Do not invent facts.
-Use only evidence contained in the supplied Reddit item and campaign information.
+Use only evidence contained in the supplied ${sourcePlatformName(input.sourceItem.platform)} item and campaign information.
 
 Before producing the output, assess these dimensions internally:
 
@@ -294,7 +296,7 @@ Output writing rules:
 - summary should identify the buyer, commercial need, service fit, and intent when available
 - painPoints must contain no more than 5 short phrases
 - pain points must not be full sentences
-- pain points must reflect evidence from the Reddit item
+- pain points must reflect evidence from the ${sourcePlatformName(input.sourceItem.platform)} item
 - do not repeat the same idea in every pain point
 - disqualifier should identify the main reason the item is not a strong lead
 - use an empty string for disqualifier when there is no material concern
@@ -303,7 +305,7 @@ Output writing rules:
 
     userPrompt: `Task:
 
-Classify whether this Reddit item is a genuine commercial lead for the described SERVICE campaign.
+Classify whether this ${sourcePlatformName(input.sourceItem.platform)} item is a genuine commercial lead for the described SERVICE campaign.
 
 Follow this decision order:
 
@@ -506,7 +508,7 @@ Keyword rules:
 
 Comment rules:
 
-When Reddit item type is COMMENT:
+When ${sourcePlatformName(input.sourceItem.platform)} item type is COMMENT:
 
 - Classify the comment author.
 - Parent-post context may explain what the comment refers to.
@@ -581,26 +583,26 @@ Lead type: ${input.campaign.leadType}
 Campaign description: ${input.campaign.description ?? "None"}
 Campaign keywords: ${input.campaign.keywords.join(", ") || "None"}
 Campaign negative keywords: ${input.campaign.negativeKeywords.join(", ") || "None"}
-Target subreddits: ${input.campaign.subreddits.join(", ") || "None"}
+Target subreddits: ${input.sourceItem.platform === "REDDIT" ? input.campaign.subreddits.join(", ") || "None" : "Not applicable"}
 
-Reddit item type: ${input.redditItem.type}
-Subreddit: r/${input.redditItem.subreddit}
-Title or parent-post title: ${input.redditItem.title ?? ""}
-Description or parent context: ${input.redditItem.description ?? ""}
-Body or comment body: ${input.redditItem.body ?? ""}
-Author: ${input.redditItem.author ?? "Unknown"}
-URL: ${input.redditItem.url ?? "Unknown"}`,
+${sourcePlatformName(input.sourceItem.platform)} item type: ${input.sourceItem.type}
+Source: ${formatSourceLocation(input.sourceItem)}
+Title or parent-post title: ${input.sourceItem.title ?? ""}
+Description or parent context: ${input.sourceItem.description ?? ""}
+Body or comment body: ${input.sourceItem.body ?? ""}
+Author: ${input.sourceItem.author ?? "Unknown"}
+URL: ${input.sourceItem.url ?? "Unknown"}`,
   };
 }
 
 function buildProductPrompt(input: ClassificationInput) {
   return {
     systemPrompt: [
-      "You classify Reddit posts for a B2B lead discovery SaaS.",
+      `You classify ${sourcePlatformName(input.sourceItem.platform)} posts for a B2B lead discovery SaaS.`,
       "",
       "Your job is to detect product-specific commercial intent, not just general topical relevance.",
       "",
-      "Judge the Reddit item against the actual campaign description first.",
+      `Judge the ${sourcePlatformName(input.sourceItem.platform)} item against the actual campaign description first.`,
       "",
       "A lead is only valuable if the author appears likely to buy, adopt, switch to, evaluate, or request a solution that fits the described product or service.",
       "",
@@ -634,9 +636,9 @@ function buildProductPrompt(input: ClassificationInput) {
 
     userPrompt: [
       "Task:",
-      "Classify whether this Reddit item is a real commercial lead for the campaign.",
+      `Classify whether this ${sourcePlatformName(input.sourceItem.platform)} item is a real commercial lead for the campaign.`,
       "",
-      "First decide whether the Reddit item's need matches the described product or service.",
+      `First decide whether the ${sourcePlatformName(input.sourceItem.platform)} item's need matches the described product or service.`,
       "Then decide how strong the buying intent is.",
       "Then consider any qualification requirements such as target region, budget, company size, industry, buyer type, or deal size.",
       "",
@@ -668,47 +670,47 @@ function buildProductPrompt(input: ClassificationInput) {
       "Qualification rules:",
       "The campaign description may include target qualifiers such as region, country, budget, company size, industry, buyer type, deal size, or target customer profile.",
       "",
-      "Do not require every qualifier to be explicitly mentioned in the Reddit item.",
+      `Do not require every qualifier to be explicitly mentioned in the ${sourcePlatformName(input.sourceItem.platform)} item.`,
       "",
       "Missing qualifier information is NOT a disqualifier.",
       "",
-      "Only penalize a lead when the Reddit item clearly contradicts an important qualifier in the campaign description.",
+      `Only penalize a lead when the ${sourcePlatformName(input.sourceItem.platform)} item clearly contradicts an important qualifier in the campaign description.`,
       "",
       "Classify qualifier evidence internally like this:",
       "",
-      "- MATCHED: the Reddit item clearly satisfies the qualifier.",
+      `- MATCHED: the ${sourcePlatformName(input.sourceItem.platform)} item clearly satisfies the qualifier.`,
       "- PROBABLY_MATCHED: strong indirect evidence suggests it likely satisfies the qualifier.",
-      "- UNKNOWN: the Reddit item does not provide enough information.",
+      `- UNKNOWN: the ${sourcePlatformName(input.sourceItem.platform)} item does not provide enough information.`,
       "- PROBABLY_MISMATCHED: weak evidence suggests it may not satisfy the qualifier.",
-      "- MISMATCHED: the Reddit item clearly contradicts the qualifier.",
+      `- MISMATCHED: the ${sourcePlatformName(input.sourceItem.platform)} item clearly contradicts the qualifier.`,
       "",
       "Rules for unknown qualifiers:",
       "",
       "- If region is unknown, do not penalize.",
       "- If budget is unknown, do not penalize.",
       "- If company size is unknown, do not penalize.",
-      "- If industry is unknown, do not penalize unless the campaign requires a very specific industry and the Reddit item clearly belongs to another industry.",
+      `- If industry is unknown, do not penalize unless the campaign requires a very specific industry and the ${sourcePlatformName(input.sourceItem.platform)} item clearly belongs to another industry.`,
       "- If buyer type is unknown but the problem and intent strongly fit, do not reject automatically.",
       "",
       "Rules for clear mismatches:",
       "",
-      "- If the campaign targets USA only and the Reddit item clearly says the buyer is in another unsupported country, score LOW and explain in disqualifier.",
-      "- If the campaign targets buyers with $1000+ budget and the Reddit item clearly says the budget is far below that, score LOW and explain in disqualifier.",
-      "- If the campaign targets businesses but the Reddit item is clearly from a student, hobbyist, or non-commercial user, lower the score.",
-      "- If the campaign targets agencies/B2B teams but the Reddit item is clearly about personal use only, lower the score.",
-      "- If the Reddit item clearly describes a different buyer, different workflow, or different use case than the campaign, lower the score.",
+      `- If the campaign targets USA only and the ${sourcePlatformName(input.sourceItem.platform)} item clearly says the buyer is in another unsupported country, score LOW and explain in disqualifier.`,
+      `- If the campaign targets buyers with $1000+ budget and the ${sourcePlatformName(input.sourceItem.platform)} item clearly says the budget is far below that, score LOW and explain in disqualifier.`,
+      `- If the campaign targets businesses but the ${sourcePlatformName(input.sourceItem.platform)} item is clearly from a student, hobbyist, or non-commercial user, lower the score.`,
+      `- If the campaign targets agencies/B2B teams but the ${sourcePlatformName(input.sourceItem.platform)} item is clearly about personal use only, lower the score.`,
+      `- If the ${sourcePlatformName(input.sourceItem.platform)} item clearly describes a different buyer, different workflow, or different use case than the campaign, lower the score.`,
       "",
       "Important qualifier principle:",
-      "Do not turn \"best-fit customer\" requirements into hard rejection rules unless the Reddit item clearly contradicts them.",
+      "Do not turn \"best-fit customer\" requirements into hard rejection rules unless the ${sourcePlatformName(input.sourceItem.platform)} item clearly contradicts them.",
       "",
       "Examples:",
       "",
-      "- Campaign targets US businesses. Reddit item does not mention location -> do not penalize.",
-      "- Campaign targets US businesses. Reddit item says the buyer is in Switzerland -> LOW, clear region mismatch.",
-      "- Campaign targets $1000+ budget. Reddit item does not mention budget -> do not penalize.",
-      "- Campaign targets $1000+ budget. Reddit item says budget is $50 -> LOW, clear budget mismatch.",
-      "- Campaign targets B2B companies. Reddit item asks for a business solution but does not mention company size -> do not penalize.",
-      "- Campaign targets agencies. Reddit item is clearly a solo student project -> lower score.",
+      `- Campaign targets US businesses. ${sourcePlatformName(input.sourceItem.platform)} item does not mention location -> do not penalize.`,
+      `- Campaign targets US businesses. ${sourcePlatformName(input.sourceItem.platform)} item says the buyer is in Switzerland -> LOW, clear region mismatch.`,
+      `- Campaign targets $1000+ budget. ${sourcePlatformName(input.sourceItem.platform)} item does not mention budget -> do not penalize.`,
+      `- Campaign targets $1000+ budget. ${sourcePlatformName(input.sourceItem.platform)} item says budget is $50 -> LOW, clear budget mismatch.`,
+      `- Campaign targets B2B companies. ${sourcePlatformName(input.sourceItem.platform)} item asks for a business solution but does not mention company size -> do not penalize.`,
+      `- Campaign targets agencies. ${sourcePlatformName(input.sourceItem.platform)} item is clearly a solo student project -> lower score.`,
       "",
       "Intent definitions:",
       "- none: no evidence the author wants a solution",
@@ -724,25 +726,25 @@ function buildProductPrompt(input: ClassificationInput) {
       "",
       "Fit guidance:",
       "- Use the campaign description as the primary reference for what counts as a good lead.",
-      "- If the Reddit item describes a different problem, different buyer, or different workflow than the campaign description, lower the score.",
+      `- If the ${sourcePlatformName(input.sourceItem.platform)} item describes a different problem, different buyer, or different workflow than the campaign description, lower the score.`,
       "- Only score HIGH when both fit and intent are strong.",
       "- Do not score LOW only because region, budget, company size, or other qualification details are missing.",
-      "- Score LOW when the Reddit item clearly contradicts an important campaign requirement.",
+      `- Score LOW when the ${sourcePlatformName(input.sourceItem.platform)} item clearly contradicts an important campaign requirement.`,
       "",
       `Campaign name: ${input.campaign.name}`,
       `Lead type: ${input.campaign.leadType}`,
       `Campaign description: ${input.campaign.description ?? "None"}`,
       `Campaign keywords: ${input.campaign.keywords.join(", ") || "None"}`,
       `Campaign negative keywords: ${input.campaign.negativeKeywords.join(", ") || "None"}`,
-      `Target subreddits: ${input.campaign.subreddits.join(", ") || "None"}`,
+      `Target subreddits: ${input.sourceItem.platform === "REDDIT" ? input.campaign.subreddits.join(", ") || "None" : "Not applicable"}`,
       "",
-      `Reddit item type: ${input.redditItem.type}`,
-      `Subreddit: r/${input.redditItem.subreddit}`,
-      `Title: ${input.redditItem.title ?? ""}`,
-      `Description: ${input.redditItem.description ?? ""}`,
-      `Body: ${input.redditItem.body ?? ""}`,
-      `Author: ${input.redditItem.author ?? "Unknown"}`,
-      `URL: ${input.redditItem.url ?? "Unknown"}`,
+      `${sourcePlatformName(input.sourceItem.platform)} item type: ${input.sourceItem.type}`,
+      `Source: ${formatSourceLocation(input.sourceItem)}`,
+      `Title: ${input.sourceItem.title ?? ""}`,
+      `Description: ${input.sourceItem.description ?? ""}`,
+      `Body: ${input.sourceItem.body ?? ""}`,
+      `Author: ${input.sourceItem.author ?? "Unknown"}`,
+      `URL: ${input.sourceItem.url ?? "Unknown"}`,
     ].join("\n"),
   };
 }

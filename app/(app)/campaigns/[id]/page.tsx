@@ -139,7 +139,7 @@ export default async function CampaignDetailPage({
               painPoints: true,
             },
           },
-          redditItem: true,
+          sourceItem: true,
         },
       },
       semanticQueries: {

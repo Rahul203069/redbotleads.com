@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { useTransition } from "react";
 
 import { getCampaignLeads } from "@/actions/campaigns";
@@ -39,7 +41,8 @@ function buildCsv(leads: ExportLead[]) {
   const headers = [
     "Lead ID",
     "Type",
-    "Subreddit",
+    "Platform",
+    "Source",
     "Title",
     "Post Content",
     "Summary",
@@ -55,10 +58,11 @@ function buildCsv(leads: ExportLead[]) {
 
   const rows = leads.map((lead) => [
     lead.id,
-    lead.redditItem.type,
-    lead.redditItem.subreddit,
-    lead.redditItem.title ?? "",
-    lead.redditItem.body?.trim() || lead.redditItem.description?.trim() || "",
+    lead.sourceItem.type,
+    lead.sourceItem.platform,
+    formatSourceLocation(lead.sourceItem),
+    lead.sourceItem.title ?? "",
+    lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim() || "",
     lead.ai?.summary?.trim() || "",
     lead.ai?.category ?? "",
     lead.ai?.painPoints.join(" | ") ?? "",
@@ -67,7 +71,7 @@ function buildCsv(leads: ExportLead[]) {
     lead.label,
     lead.status,
     lead.createdAt,
-    lead.redditItem.url ?? "",
+    lead.sourceItem.url ?? "",
   ]);
 
   return [headers, ...rows]
@@ -75,7 +79,7 @@ function buildCsv(leads: ExportLead[]) {
     .join("\r\n");
 }
 
-function escapeCsvCell(value: string) {
+function escapeCsvCell(value: string | null) {
   const normalized = String(value ?? "");
   return `"${normalized.replace(/"/g, "\"\"")}"`;
 }

@@ -34,7 +34,7 @@ export async function POST(request: Request, context: { params: Promise<{ runId:
 
   const run = await prisma.outreachRun.findFirst({
     where: { id: runId, userId: admin.userId },
-    include: { posts: { where: { id: parsed.data.runPostId }, select: { id: true, redditItemId: true } } },
+    include: { posts: { where: { id: parsed.data.runPostId }, select: { id: true, sourceItemId: true } } },
   });
   if (!run || !run.posts[0]) return NextResponse.json({ error: "Run post not found." }, { status: 404 });
   if (run.status !== "RUNNING") return NextResponse.json({ error: `Run is ${run.status.toLowerCase()}.` }, { status: 409 });
@@ -73,7 +73,7 @@ export async function POST(request: Request, context: { params: Promise<{ runId:
           runPostId: run.posts[0].id,
           campaignId: run.campaignId,
           contactId: contact.id,
-          sourceRedditItemId: run.posts[0].redditItemId,
+          sourceItemId: run.posts[0].sourceItemId,
           sourceCommentId: draft.sourceCommentId,
           sourceCommentUrl: draft.sourceCommentUrl,
           stage: draft.stage,
@@ -86,7 +86,7 @@ export async function POST(request: Request, context: { params: Promise<{ runId:
           runId: run.id,
           runPostId: run.posts[0].id,
           campaignId: run.campaignId,
-          sourceRedditItemId: run.posts[0].redditItemId,
+          sourceItemId: run.posts[0].sourceItemId,
           sourceCommentId: draft.sourceCommentId,
           sourceCommentUrl: draft.sourceCommentUrl,
           status: "AWAITING_APPROVAL",

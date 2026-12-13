@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { useMemo, useState } from "react";
 import { Check, Clock3, Copy, LoaderCircle } from "lucide-react";
 
@@ -245,16 +247,16 @@ export function ClassifiedLeadsPanel({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone="neutral">{lead.redditItem.type}</Badge>
+                        <Badge tone="neutral">{lead.sourceItem.type}</Badge>
                         <Badge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>{lead.label}</Badge>
                         <Badge tone="muted">{lead.status}</Badge>
                         {lead.ai?.category ? <Badge tone="neutral">{lead.ai.category}</Badge> : null}
                       </div>
                       <p className="mt-3 text-[16px] font-semibold leading-6 text-[#fdfdfd]">
-                        {lead.redditItem.title || lead.redditItem.body || "Untitled Reddit item"}
+                        {lead.sourceItem.title || lead.sourceItem.body || "Untitled post"}
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
-                        <span>r/{lead.redditItem.subreddit}</span>
+                        <span>{formatSourceLocation(lead.sourceItem)}</span>
                         <span>Scored {formatDate(lead.createdAt)}</span>
                         {lead.ai?.intentType ? <span>{formatEnumLabel(lead.ai.intentType)}</span> : null}
                         {lead.ai?.buyerStage ? <span>{formatEnumLabel(lead.ai.buyerStage)}</span> : null}
@@ -272,17 +274,17 @@ export function ClassifiedLeadsPanel({
                     </p>
                   </div>
 
-                  {getContentPreview(lead.redditItem.body, lead.redditItem.description) ? (
+                  {getContentPreview(lead.sourceItem.body, lead.sourceItem.description) ? (
                     <div className="border-t border-white/8 pt-4">
                       <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">Source text</div>
                       <p className="mt-2 text-[14px] leading-6 text-[#bdbdbd]">
                         {getContentPreview(
-                          lead.redditItem.body,
-                          lead.redditItem.description,
+                          lead.sourceItem.body,
+                          lead.sourceItem.description,
                           expandedLeadIds.includes(lead.id),
                         )}
                       </p>
-                      {hasLongContent(lead.redditItem.body, lead.redditItem.description) ? (
+                      {hasLongContent(lead.sourceItem.body, lead.sourceItem.description) ? (
                         <button
                           className="mt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#fdfdfd] transition-colors hover:text-[#cbcbcb]"
                           onClick={() => {
@@ -317,18 +319,20 @@ export function ClassifiedLeadsPanel({
                         lead={{
                           id: lead.id,
                           score: lead.score,
-                          subreddit: lead.redditItem.subreddit,
-                          title: lead.redditItem.title,
+                          subreddit: lead.sourceItem.subreddit,
+                          platform: lead.sourceItem.platform,
+                          author: lead.sourceItem.author,
+                          title: lead.sourceItem.title,
                         }}
                         onDeleted={onLeadDeleted}
                       />
                     ) : null}
-                    {lead.redditItem.url ? (
+                    {lead.sourceItem.url ? (
                       <a
                         className="inline-flex w-full items-center justify-center rounded-full bg-[#1ed760] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#121212] transition-colors hover:bg-[#3be477] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffffff] sm:w-auto"
-                        href={lead.redditItem.url}
+                        href={lead.sourceItem.url}
                         onClick={() => {
-                          if (trackClientActivity) {
+                          if (trackClientActivity && lead.sourceItem.platform === "REDDIT") {
                             sendCampaignClientActivity({
                               campaignId,
                               eventType: "REDDIT_LINK_CLICKED",
@@ -339,7 +343,7 @@ export function ClassifiedLeadsPanel({
                         rel="noreferrer"
                         target="_blank"
                       >
-                        View on Reddit
+                        View source
                       </a>
                     ) : null}
                   </div>
@@ -553,14 +557,16 @@ function formatLeadForJson(lead: ClassifiedLead) {
           disqualifier: lead.ai.disqualifier,
         }
       : null,
-    redditItem: {
-      type: lead.redditItem.type,
-      subreddit: lead.redditItem.subreddit,
-      title: lead.redditItem.title,
-      description: lead.redditItem.description,
-      body: lead.redditItem.body,
-      url: lead.redditItem.url,
-      createdUtc: lead.redditItem.createdUtc,
+    sourceItem: {
+      platform: lead.sourceItem.platform,
+      author: lead.sourceItem.author,
+      type: lead.sourceItem.type,
+      subreddit: lead.sourceItem.subreddit,
+      title: lead.sourceItem.title,
+      description: lead.sourceItem.description,
+      body: lead.sourceItem.body,
+      url: lead.sourceItem.url,
+      createdUtc: lead.sourceItem.createdUtc,
     },
   };
 }

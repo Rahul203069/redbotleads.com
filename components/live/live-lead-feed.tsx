@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { CheckCircle2, ChevronDown, ChevronUp, ExternalLink, LoaderCircle, MessageSquareText, RotateCcw, Star, XCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -133,16 +135,16 @@ export function LiveLeadFeed({
                     <StatusBadge status={lead.status} />
                     {lead.isDemo ? <span className="rounded-full bg-[#1ed760]/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[#73f5a0]">Demo</span> : null}
                     <span className="rounded-full bg-[#1f1f1f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#d4d4d4]">{lead.campaign.name}</span>
-                    <span className="rounded-full bg-[#1f1f1f] px-2.5 py-1 text-[10px] font-semibold text-[#a7a7a7]">r/{lead.redditItem.subreddit}</span>
+                    <span className="rounded-full bg-[#1f1f1f] px-2.5 py-1 text-[10px] font-semibold text-[#a7a7a7]">{formatSourceLocation(lead.sourceItem)}</span>
                   </div>
-                  <h3 className="mt-3 text-[16px] font-bold leading-6 text-white [overflow-wrap:anywhere] sm:text-[17px]">{lead.redditItem.title || lead.redditItem.body || "Untitled Reddit item"}</h3>
+                  <h3 className="mt-3 text-[16px] font-bold leading-6 text-white [overflow-wrap:anywhere] sm:text-[17px]">{lead.sourceItem.title || lead.sourceItem.body || "Untitled post"}</h3>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
-                    <time className="font-bold text-[#55e982]" dateTime={lead.redditItem.createdUtc} title={formatExact(lead.redditItem.createdUtc, timeZone)}>Posted {formatRelative(lead.redditItem.createdUtc, now)}</time>
+                    <time className="font-bold text-[#55e982]" dateTime={lead.sourceItem.createdUtc} title={formatExact(lead.sourceItem.createdUtc, timeZone)}>Posted {formatRelative(lead.sourceItem.createdUtc, now)}</time>
                     <time className="text-[#8f8f8f]" dateTime={lead.createdAt} title={formatExact(lead.createdAt, timeZone)}>Found {formatRelative(lead.createdAt, now)}</time>
                     <span className="font-semibold text-[#d4d4d4]">{lead.score}% match</span>
                     {lead.semanticScore !== null ? <span className="text-[#8f8f8f]">Semantic {Math.round(lead.semanticScore * 100)}%</span> : null}
                   </div>
-                  <p className={`${expanded ? "" : "line-clamp-2"} mt-3 max-w-3xl text-[13px] leading-5 text-[#b8b8b8]`}>{lead.ai?.summary?.trim() || lead.redditItem.description || lead.redditItem.body || "No AI match explanation is available."}</p>
+                  <p className={`${expanded ? "" : "line-clamp-2"} mt-3 max-w-3xl text-[13px] leading-5 text-[#b8b8b8]`}>{lead.ai?.summary?.trim() || lead.sourceItem.description || lead.sourceItem.body || "No AI match explanation is available."}</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
                   {pending ? <LoaderCircle aria-label="Saving lead" className="h-4 w-4 animate-spin text-[#55e982]" /> : null}
@@ -166,8 +168,8 @@ export function LiveLeadFeed({
                     <ActionButton disabled={pending} icon={CheckCircle2} label="Contacted" onClick={() => void changeStatus(lead, "CONTACTED")} selected={lead.status === "CONTACTED"} />
                     <ActionButton disabled={pending} icon={XCircle} label="Dismiss" onClick={() => void changeStatus(lead, "DISMISSED")} selected={lead.status === "DISMISSED"} />
                     {lead.status !== "NEW" && lead.status !== "REVIEWED" ? <ActionButton disabled={pending} icon={RotateCcw} label="Reviewed" onClick={() => void changeStatus(lead, "REVIEWED")} /> : null}
-                    {lead.redditItem.url ? (
-                      <a className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#1ed760] px-4 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0d160f] transition-colors hover:bg-[#3be477] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1ed760]/70" href={lead.redditItem.url} onClick={() => void markReviewed(lead)} rel="noreferrer" target="_blank">
+                    {lead.sourceItem.url ? (
+                      <a className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#1ed760] px-4 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0d160f] transition-colors hover:bg-[#3be477] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1ed760]/70" href={lead.sourceItem.url} onClick={() => void markReviewed(lead)} rel="noreferrer" target="_blank">
                         <ExternalLink className="h-4 w-4" /> View Reddit
                       </a>
                     ) : null}

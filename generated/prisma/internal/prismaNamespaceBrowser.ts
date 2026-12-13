@@ -75,8 +75,8 @@ export const ModelName = {
   CampaignSemanticPlaygroundResult: 'CampaignSemanticPlaygroundResult',
   CampaignDailySemanticScan: 'CampaignDailySemanticScan',
   CampaignSync: 'CampaignSync',
-  RedditItem: 'RedditItem',
-  RedditItemEmbedding: 'RedditItemEmbedding',
+  SourceItem: 'SourceItem',
+  SourceItemEmbedding: 'SourceItemEmbedding',
   Lead: 'Lead',
   LeadAI: 'LeadAI',
   Notification: 'Notification',
@@ -219,6 +219,8 @@ export type RedditAccountScalarFieldEnum = (typeof RedditAccountScalarFieldEnum)
 
 
 export const CampaignScalarFieldEnum = {
+  enabledPlatforms: 'enabledPlatforms',
+  xRepliesEnabled: 'xRepliesEnabled',
   id: 'id',
   userId: 'userId',
   name: 'name',
@@ -484,7 +486,7 @@ export type CampaignSemanticPlaygroundQueryScalarFieldEnum = (typeof CampaignSem
 export const CampaignSemanticPlaygroundResultScalarFieldEnum = {
   id: 'id',
   runId: 'runId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   bestScore: 'bestScore',
   bestQueryId: 'bestQueryId',
   bestQueryText: 'bestQueryText',
@@ -511,7 +513,7 @@ export type CampaignSemanticPlaygroundResultScalarFieldEnum = (typeof CampaignSe
 export const CampaignDailySemanticScanScalarFieldEnum = {
   id: 'id',
   campaignId: 'campaignId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   campaignRunId: 'campaignRunId',
   status: 'status',
   bestScore: 'bestScore',
@@ -544,9 +546,11 @@ export const CampaignSyncScalarFieldEnum = {
 export type CampaignSyncScalarFieldEnum = (typeof CampaignSyncScalarFieldEnum)[keyof typeof CampaignSyncScalarFieldEnum]
 
 
-export const RedditItemScalarFieldEnum = {
+export const SourceItemScalarFieldEnum = {
   id: 'id',
-  fullname: 'fullname',
+  externalId: 'externalId',
+  platform: 'platform',
+  collectionProvider: 'collectionProvider',
   type: 'type',
   subreddit: 'subreddit',
   title: 'title',
@@ -557,17 +561,17 @@ export const RedditItemScalarFieldEnum = {
   createdUtc: 'createdUtc',
   fetchedAt: 'fetchedAt',
   sourceMode: 'sourceMode',
-  postFullname: 'postFullname',
-  parentFullname: 'parentFullname',
+  conversationExternalId: 'conversationExternalId',
+  parentExternalId: 'parentExternalId',
   rawJson: 'rawJson'
 } as const
 
-export type RedditItemScalarFieldEnum = (typeof RedditItemScalarFieldEnum)[keyof typeof RedditItemScalarFieldEnum]
+export type SourceItemScalarFieldEnum = (typeof SourceItemScalarFieldEnum)[keyof typeof SourceItemScalarFieldEnum]
 
 
-export const RedditItemEmbeddingScalarFieldEnum = {
+export const SourceItemEmbeddingScalarFieldEnum = {
   id: 'id',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   provider: 'provider',
   model: 'model',
   sourceText: 'sourceText',
@@ -576,14 +580,14 @@ export const RedditItemEmbeddingScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type RedditItemEmbeddingScalarFieldEnum = (typeof RedditItemEmbeddingScalarFieldEnum)[keyof typeof RedditItemEmbeddingScalarFieldEnum]
+export type SourceItemEmbeddingScalarFieldEnum = (typeof SourceItemEmbeddingScalarFieldEnum)[keyof typeof SourceItemEmbeddingScalarFieldEnum]
 
 
 export const LeadScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   campaignId: 'campaignId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   score: 'score',
   label: 'label',
   status: 'status',
@@ -675,7 +679,7 @@ export type OutreachRunScalarFieldEnum = (typeof OutreachRunScalarFieldEnum)[key
 export const OutreachRunPostScalarFieldEnum = {
   id: 'id',
   runId: 'runId',
-  redditItemId: 'redditItemId',
+  sourceItemId: 'sourceItemId',
   leadId: 'leadId',
   status: 'status',
   commentCount: 'commentCount',
@@ -712,7 +716,7 @@ export const OutreachAttemptScalarFieldEnum = {
   runPostId: 'runPostId',
   campaignId: 'campaignId',
   contactId: 'contactId',
-  sourceRedditItemId: 'sourceRedditItemId',
+  sourceItemId: 'sourceItemId',
   sourceCommentId: 'sourceCommentId',
   sourceCommentUrl: 'sourceCommentUrl',
   stage: 'stage',

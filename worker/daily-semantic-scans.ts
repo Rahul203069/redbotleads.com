@@ -7,7 +7,7 @@ export type DailySemanticScanStatus = "MATCHED" | "NO_MATCH";
 
 export type DailySemanticScanInput = {
   campaignId: string;
-  redditItemId: string;
+  sourceItemId: string;
   campaignRunId?: string | null;
   status: DailySemanticScanStatus;
   bestScore?: number | null;
@@ -41,7 +41,7 @@ export async function upsertDailySemanticScans(inputs: DailySemanticScanInput[])
       VALUES ${Prisma.join(inputs.map((input) => Prisma.sql`(
         ${randomUUID()},
         ${input.campaignId},
-        ${input.redditItemId},
+        ${input.sourceItemId},
         ${input.campaignRunId ?? null},
         CAST(${input.status} AS "CampaignDailySemanticScanStatus"),
         ${input.bestScore ?? null},

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { useState } from "react";
 import {
   BrainCircuit,
@@ -178,15 +180,15 @@ export function AdminClassifiedLeadsDialog({
 }
 
 function ClassifiedLeadCard({ lead }: { lead: AdminClassifiedLead }) {
-  const sourceText = lead.redditItem.body?.trim() || lead.redditItem.description?.trim() || "";
-  const title = lead.redditItem.title?.trim() || getSourceTitle(sourceText) || "Untitled Reddit item";
+  const sourceText = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim() || "";
+  const title = lead.sourceItem.title?.trim() || getSourceTitle(sourceText) || "Untitled post";
 
   return (
     <article className="rounded-[22px] border border-[#27272a] bg-[linear-gradient(180deg,#18181b_0%,#111113_100%)] p-4 sm:p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <LeadPill>{lead.redditItem.type}</LeadPill>
+            <LeadPill>{lead.sourceItem.type}</LeadPill>
             <LeadPill tone={lead.label === "HIGH" ? "good" : "neutral"}>{lead.label}</LeadPill>
             <LeadPill>{lead.status}</LeadPill>
             {lead.ai.category ? <LeadPill>{lead.ai.category}</LeadPill> : null}
@@ -194,7 +196,7 @@ function ClassifiedLeadCard({ lead }: { lead: AdminClassifiedLead }) {
 
           <h3 className="mt-3 break-words text-base font-semibold leading-6 text-[#fafafa]">{title}</h3>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a1a1aa]">
-            <span>r/{lead.redditItem.subreddit}</span>
+            <span>{formatSourceLocation(lead.sourceItem)}</span>
             <span>Ingested {formatLeadDate(lead.createdAt)}</span>
             {lead.ai.intentType ? <span>{formatEnumLabel(lead.ai.intentType)}</span> : null}
             {lead.ai.buyerStage ? <span>{formatEnumLabel(lead.ai.buyerStage)}</span> : null}
@@ -234,14 +236,14 @@ function ClassifiedLeadCard({ lead }: { lead: AdminClassifiedLead }) {
           <p className="text-sm leading-6 text-[#71717a]">No source text was stored for this item.</p>
         )}
 
-        {lead.redditItem.url ? (
+        {lead.sourceItem.url ? (
           <a
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#27272a] bg-[#111113] px-4 text-sm font-medium text-[#fafafa] transition-colors hover:border-[#3f3f46] hover:bg-[#18181b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/35"
-            href={lead.redditItem.url}
+            href={lead.sourceItem.url}
             rel="noreferrer"
             target="_blank"
           >
-            View on Reddit
+            View source
             <ExternalLink aria-hidden="true" className="h-4 w-4" />
           </a>
         ) : null}

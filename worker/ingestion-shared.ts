@@ -1,3 +1,4 @@
+import { requireRedditSubreddit } from "@/lib/source-item";
 import { Prisma } from "../generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
@@ -12,6 +13,7 @@ import {
 export async function getCampaignIngestionTarget(campaignId: string) {
   return prisma.campaign.findFirst({
     where: {
+      enabledPlatforms: { has: "REDDIT" },
       id: campaignId,
     },
     select: {
@@ -27,9 +29,10 @@ export async function getCampaignIngestionTarget(campaignId: string) {
 }
 
 export async function upsertRedditPost(post: Awaited<ReturnType<typeof fetchSubredditPosts>>[number]) {
-  return prisma.redditItem.upsert({
+  requireRedditSubreddit({ platform: "REDDIT", subreddit: post.subreddit });
+  return prisma.sourceItem.upsert({
     where: {
-      fullname: post.fullname,
+      platform_externalId: { platform: "REDDIT", externalId: post.fullname },
     },
     update: {
       subreddit: post.subreddit,
@@ -42,7 +45,9 @@ export async function upsertRedditPost(post: Awaited<ReturnType<typeof fetchSubr
       rawJson: post.rawJson as Prisma.InputJsonValue,
     },
     create: {
-      fullname: post.fullname,
+      externalId: post.fullname,
+      platform: "REDDIT",
+      collectionProvider: "reddit-rss",
       type: "POST",
       subreddit: post.subreddit,
       title: post.title || null,
@@ -55,7 +60,7 @@ export async function upsertRedditPost(post: Awaited<ReturnType<typeof fetchSubr
     },
     select: {
       id: true,
-      fullname: true,
+      externalId: true,
     },
   });
 }
@@ -63,18 +68,18 @@ export async function upsertRedditPost(post: Awaited<ReturnType<typeof fetchSubr
 export async function ensureLeadForEmbedding({
   campaignId,
   userId,
-  redditItemId,
+  sourceItemId,
 }: {
   campaignId: string;
   userId: string;
-  redditItemId: string;
+  sourceItemId: string;
 }): Promise<LeadEmbeddingBatchItem | null> {
   try {
     const lead = await prisma.lead.create({
       data: {
         campaignId,
         userId,
-        redditItemId,
+        sourceItemId,
       },
       select: {
         id: true,
@@ -83,7 +88,7 @@ export async function ensureLeadForEmbedding({
 
     return {
       leadId: lead.id,
-      redditItemId,
+      sourceItemId,
     };
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -98,17 +103,17 @@ export async function ensureLeadAndEnqueueEmbedding({
   campaignId,
   campaignRunId,
   userId,
-  redditItemId,
+  sourceItemId,
 }: {
   campaignId: string;
   campaignRunId?: string;
   userId: string;
-  redditItemId: string;
+  sourceItemId: string;
 }) {
   const item = await ensureLeadForEmbedding({
     campaignId,
     userId,
-    redditItemId,
+    sourceItemId,
   });
 
   if (!item) {
@@ -119,7 +124,7 @@ export async function ensureLeadAndEnqueueEmbedding({
     leadId: item.leadId,
     campaignId,
     campaignRunId,
-    redditItemId: item.redditItemId,
+    sourceItemId: item.sourceItemId,
   });
 
   return 1;

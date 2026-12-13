@@ -90,9 +90,9 @@ export default async function AdminDailyLeadsPage({
     rows: analytics.rows.map((row) => ({
       ...row,
       scannedAt: row.scannedAt.toISOString(),
-      redditItem: {
-        ...row.redditItem,
-        createdUtc: row.redditItem.createdUtc.toISOString(),
+      sourceItem: {
+        ...row.sourceItem,
+        createdUtc: row.sourceItem.createdUtc.toISOString(),
       },
       notification: row.notification
         ? {

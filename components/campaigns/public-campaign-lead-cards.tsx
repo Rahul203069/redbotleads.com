@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import { useState, type ReactNode } from "react";
 
 import type { CampaignLeadView } from "@/lib/campaign-leads";
@@ -36,24 +38,24 @@ function PublicLeadCard({
   lead: CampaignLeadView;
   onToggleExpanded: () => void;
 }) {
-  const sourceText = getContentPreview(lead.redditItem.body, lead.redditItem.description, expanded);
-  const hasExpandableSourceText = hasLongContent(lead.redditItem.body, lead.redditItem.description);
+  const sourceText = getContentPreview(lead.sourceItem.body, lead.sourceItem.description, expanded);
+  const hasExpandableSourceText = hasLongContent(lead.sourceItem.body, lead.sourceItem.description);
 
   return (
     <article className="rounded-[18px] bg-[linear-gradient(180deg,#1f1f1f_0%,#1a1a1a_100%)] p-4 shadow-[rgba(0,0,0,0.3)_0px_8px_8px] sm:rounded-[22px] sm:p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="neutral">{lead.redditItem.type}</Badge>
+            <Badge tone="neutral">{lead.sourceItem.type}</Badge>
             <Badge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>{lead.label}</Badge>
             {lead.ai?.category ? <Badge tone="neutral">{lead.ai.category}</Badge> : null}
           </div>
           <div>
             <h3 className="text-[16px] font-semibold leading-6 text-[#fdfdfd] [overflow-wrap:anywhere] sm:text-[17px]">
-              {lead.redditItem.title || sourceText || "Untitled Reddit item"}
+              {lead.sourceItem.title || sourceText || "Untitled post"}
             </h3>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b3b3b3] sm:gap-3 sm:tracking-[0.18em]">
-              <span>r/{lead.redditItem.subreddit}</span>
+              <span>{formatSourceLocation(lead.sourceItem)}</span>
               <span>Scored {formatDate(lead.createdAt)}</span>
               {lead.ai?.intentType ? <span>{formatEnumLabel(lead.ai.intentType)}</span> : null}
               {lead.ai?.buyerStage ? <span>{formatEnumLabel(lead.ai.buyerStage)}</span> : null}
@@ -82,15 +84,15 @@ function PublicLeadCard({
             </div>
           ) : null}
 
-          {lead.redditItem.url ? (
+          {lead.sourceItem.url ? (
             <div className="flex pt-1 sm:justify-end">
               <a
                 className="inline-flex w-full items-center justify-center rounded-full bg-[#1ed760] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#121212] transition-colors hover:bg-[#3be477] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffffff] sm:w-auto"
-                href={lead.redditItem.url}
+                href={lead.sourceItem.url}
                 rel="noreferrer"
                 target="_blank"
               >
-                View on Reddit
+                View source
               </a>
             </div>
           ) : null}

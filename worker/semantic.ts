@@ -1,3 +1,4 @@
+import { normalizeSourceItemJobData } from "@/lib/source-job-payload";
 import "dotenv/config";
 
 import { Prisma } from "../generated/prisma/client";
@@ -20,6 +21,7 @@ const SEMANTIC_RECENCY_SUMMARY = "Filtered out because the Reddit post is older 
 const worker = new Worker<SemanticJobData>(
   semanticQueueName,
   async (job) => {
+    job.data = normalizeSourceItemJobData(job.data);
     if (job.name === "SEMANTIC_MATCH_LEAD") {
       if (!("leadId" in job.data) || !("campaignId" in job.data)) {
         workerLogger.warn({ jobId: job.id, name: job.name, data: job.data }, "Semantic lead job payload is missing lead identifiers");
@@ -29,13 +31,13 @@ const worker = new Worker<SemanticJobData>(
       return runSemanticMatch(job.data, job.id ?? "unknown");
     }
 
-    if (job.name === "SEMANTIC_MATCH_REDDIT_ITEM") {
-      if (!("redditItemId" in job.data) || !("campaignId" in job.data)) {
+    if ((job.name === "SEMANTIC_MATCH_SOURCE_ITEM" || job.name === "SEMANTIC_MATCH_REDDIT_ITEM")) {
+      if (!("sourceItemId" in job.data) || !("campaignId" in job.data)) {
         workerLogger.warn({ jobId: job.id, name: job.name, data: job.data }, "Semantic Reddit item job payload is missing identifiers");
         return;
       }
 
-      return runRssPollSemanticMatch(job.data, job.id ?? "unknown");
+      return runSourceItemSemanticMatch(job.data, job.id ?? "unknown");
     }
 
     workerLogger.warn({ jobId: job.id, name: job.name }, "Ignoring unsupported semantic job");
@@ -57,8 +59,8 @@ worker.on("failed", (job, error) => {
 
 workerLogger.info("Semantic worker started");
 
-async function runRssPollSemanticMatch(
-  data: Extract<SemanticJobData, { redditItemId: string }>,
+async function runSourceItemSemanticMatch(
+  data: Extract<SemanticJobData, { sourceItemId: string }>,
   jobId: string,
 ) {
   if (!data.campaignId) {
@@ -66,28 +68,37 @@ async function runRssPollSemanticMatch(
     return { skipped: true, reason: "campaign_id_missing" };
   }
 
-  const candidate = await prisma.redditItem.findUnique({
+  const candidate = await prisma.sourceItem.findUnique({
     where: {
-      id: data.redditItemId,
+      id: data.sourceItemId,
     },
     select: {
       id: true,
+      platform: true,
       subreddit: true,
       createdUtc: true,
       embedding: {
         select: {
-          redditItemId: true,
+          sourceItemId: true,
         },
       },
     },
   });
 
-  if (candidate && isRedditPostOutsideRecencyWindow(candidate.createdUtc)) {
+  if (!candidate) return { skipped: true, reason: "source_item_missing" };
+  if (data.trigger === "rss_poll" && candidate.platform !== "REDDIT") {
+    return { skipped: true, reason: "rss_requires_reddit" };
+  }
+  if (candidate.platform === "REDDIT" && !candidate.subreddit) {
+    return { skipped: true, reason: "reddit_subreddit_required" };
+  }
+
+  if (candidate.platform === "REDDIT" && isRedditPostOutsideRecencyWindow(candidate.createdUtc)) {
     workerLogger.info(
       {
         jobId,
         campaignId: data.campaignId,
-        redditItemId: candidate.id,
+        sourceItemId: candidate.id,
         createdUtc: candidate.createdUtc,
       },
       "Skipping RSS semantic match because the Reddit post is older than 3 days",
@@ -97,7 +108,7 @@ async function runRssPollSemanticMatch(
 
   if (!candidate?.embedding) {
     workerLogger.warn(
-      { jobId, campaignId: data.campaignId, redditItemId: data.redditItemId },
+      { jobId, campaignId: data.campaignId, sourceItemId: data.sourceItemId },
       "Skipping RSS semantic match because Reddit item embedding is missing",
     );
     return { skipped: true, reason: "embedding_missing" };
@@ -107,9 +118,8 @@ async function runRssPollSemanticMatch(
     where: {
       id: data.campaignId,
       isActive: true,
-      subreddits: {
-        has: candidate.subreddit,
-      },
+      enabledPlatforms: { has: candidate.platform },
+      ...(candidate.platform === "REDDIT" ? { subreddits: { has: candidate.subreddit } } : {}),
     },
     select: {
       id: true,
@@ -119,7 +129,7 @@ async function runRssPollSemanticMatch(
 
   if (!campaign) {
     workerLogger.info(
-      { jobId, campaignId: data.campaignId, redditItemId: data.redditItemId },
+      { jobId, campaignId: data.campaignId, sourceItemId: data.sourceItemId },
       "Skipping RSS semantic match because campaign is inactive, missing, or no longer tracks subreddit",
     );
     return { skipped: true, reason: "campaign_not_eligible" };
@@ -133,7 +143,7 @@ async function runRssPollSemanticMatch(
 
   if (campaignQueryCount === 0) {
     workerLogger.info(
-      { jobId, campaignId: campaign.id, redditItemId: candidate.id },
+      { jobId, campaignId: campaign.id, sourceItemId: candidate.id },
       "Skipping RSS semantic match because campaign has no semantic query embeddings",
     );
     return { skipped: true, reason: "no_campaign_semantic_queries" };
@@ -141,12 +151,12 @@ async function runRssPollSemanticMatch(
 
   const bestMatch = await findBestSemanticMatch({
     campaignId: campaign.id,
-    redditItemId: candidate.id,
+    sourceItemId: candidate.id,
   });
 
   if (!bestMatch) {
     workerLogger.info(
-      { jobId, campaignId: campaign.id, redditItemId: candidate.id },
+      { jobId, campaignId: campaign.id, sourceItemId: candidate.id },
       "Skipping RSS semantic match because usable campaign query embeddings were not found",
     );
     return { skipped: true, reason: "no_usable_campaign_semantic_embeddings" };
@@ -155,7 +165,7 @@ async function runRssPollSemanticMatch(
   if (bestMatch.similarity < semanticMatchThreshold) {
     await upsertDailySemanticScan({
       campaignId: campaign.id,
-      redditItemId: candidate.id,
+      sourceItemId: candidate.id,
       status: "NO_MATCH",
       bestScore: bestMatch.similarity,
       bestQueryId: bestMatch.queryId,
@@ -166,14 +176,14 @@ async function runRssPollSemanticMatch(
       {
         jobId,
         campaignId: campaign.id,
-        redditItemId: candidate.id,
+        sourceItemId: candidate.id,
         similarity: bestMatch.similarity,
       },
       "RSS candidate failed semantic threshold and no lead was created",
     );
 
     return {
-      redditItemId: candidate.id,
+      sourceItemId: candidate.id,
       similarity: bestMatch.similarity,
       matchedQuery: bestMatch.queryText,
       passed: false,
@@ -183,12 +193,12 @@ async function runRssPollSemanticMatch(
   const lead = await ensureLead({
     campaignId: campaign.id,
     userId: campaign.userId,
-    redditItemId: candidate.id,
+    sourceItemId: candidate.id,
   });
 
   await upsertDailySemanticScan({
     campaignId: campaign.id,
-    redditItemId: candidate.id,
+    sourceItemId: candidate.id,
     status: "MATCHED",
     bestScore: bestMatch.similarity,
     bestQueryId: bestMatch.queryId,
@@ -207,7 +217,7 @@ async function runRssPollSemanticMatch(
       jobId,
       leadId: lead.id,
       campaignId: campaign.id,
-      redditItemId: candidate.id,
+      sourceItemId: candidate.id,
       bestQueryId: bestMatch.queryId,
       bestQueryText: bestMatch.queryText,
       similarity: bestMatch.similarity,
@@ -218,7 +228,7 @@ async function runRssPollSemanticMatch(
 
   return {
     leadId: lead.id,
-    redditItemId: candidate.id,
+    sourceItemId: candidate.id,
     similarity: bestMatch.similarity,
     matchedQuery: bestMatch.queryText,
     passed: true,
@@ -231,19 +241,20 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
     where: {
       id: data.leadId,
       campaignId: data.campaignId,
-      redditItemId: data.redditItemId,
+      sourceItemId: data.sourceItemId,
     },
     select: {
       id: true,
       campaignId: true,
-      redditItemId: true,
+      sourceItemId: true,
       ai: {
         select: {
           id: true,
         },
       },
-      redditItem: {
+      sourceItem: {
         select: {
+          platform: true,
           createdUtc: true,
         },
       },
@@ -255,7 +266,7 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
     return { skipped: true, reason: "lead_not_found" };
   }
 
-  if (isRedditPostOutsideRecencyWindow(lead.redditItem.createdUtc)) {
+  if (lead.sourceItem.platform === "REDDIT" && isRedditPostOutsideRecencyWindow(lead.sourceItem.createdUtc)) {
     if (lead.ai) {
       const semanticCounts = await countSemanticProgress(lead.campaignId);
 
@@ -275,8 +286,8 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
           jobId,
           leadId: lead.id,
           campaignId: lead.campaignId,
-          redditItemId: lead.redditItemId,
-          createdUtc: lead.redditItem.createdUtc,
+          sourceItemId: lead.sourceItemId,
+          createdUtc: lead.sourceItem.createdUtc,
         },
         "Skipping stale semantic lead because it already has an AI result",
       );
@@ -291,10 +302,10 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
     await recordRecencyFilteredLead({
       campaignId: lead.campaignId,
       campaignRunId: data.campaignRunId,
-      createdUtc: lead.redditItem.createdUtc,
+      createdUtc: lead.sourceItem.createdUtc,
       jobId,
       leadId: lead.id,
-      redditItemId: lead.redditItemId,
+      sourceItemId: lead.sourceItemId,
     });
 
     return {
@@ -312,6 +323,9 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
   });
 
   if (campaignQueryCount === 0) {
+    if (lead.sourceItem.platform === "X") {
+      throw new Error("X candidates require campaign semantic query embeddings before classification.");
+    }
     await enqueueLeadClassification({
       leadId: lead.id,
       campaignId: lead.campaignId,
@@ -328,7 +342,7 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
 
   const bestMatch = await findBestSemanticMatch({
     campaignId: lead.campaignId,
-    redditItemId: lead.redditItemId,
+    sourceItemId: lead.sourceItemId,
   });
 
   if (!bestMatch) {
@@ -338,7 +352,7 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
   if (bestMatch.similarity >= semanticMatchThreshold) {
     await upsertDailySemanticScan({
       campaignId: lead.campaignId,
-      redditItemId: lead.redditItemId,
+      sourceItemId: lead.sourceItemId,
       status: "MATCHED",
       bestScore: bestMatch.similarity,
       bestQueryId: bestMatch.queryId,
@@ -394,7 +408,7 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
 
   await upsertDailySemanticScan({
     campaignId: lead.campaignId,
-    redditItemId: lead.redditItemId,
+    sourceItemId: lead.sourceItemId,
     status: "NO_MATCH",
     bestScore: bestMatch.similarity,
     bestQueryId: bestMatch.queryId,
@@ -440,14 +454,14 @@ async function recordRecencyFilteredLead({
   createdUtc,
   jobId,
   leadId,
-  redditItemId,
+  sourceItemId,
 }: {
   campaignId: string;
   campaignRunId?: string;
   createdUtc: Date;
   jobId: string;
   leadId: string;
-  redditItemId: string;
+  sourceItemId: string;
 }) {
   await prisma.leadAI.upsert({
     where: {
@@ -473,7 +487,7 @@ async function recordRecencyFilteredLead({
   await upsertDailySemanticScan({
     campaignId,
     campaignRunId,
-    redditItemId,
+    sourceItemId,
     status: "NO_MATCH",
   });
 
@@ -495,7 +509,7 @@ async function recordRecencyFilteredLead({
       jobId,
       leadId,
       campaignId,
-      redditItemId,
+      sourceItemId,
       createdUtc,
     },
     "Lead was filtered before semantic matching because the Reddit post is older than 3 days",
@@ -504,10 +518,10 @@ async function recordRecencyFilteredLead({
 
 async function findBestSemanticMatch({
   campaignId,
-  redditItemId,
+  sourceItemId,
 }: {
   campaignId: string;
-  redditItemId: string;
+  sourceItemId: string;
 }) {
   const [bestMatch] = await prisma.$queryRaw<Array<{
     queryId: string;
@@ -523,7 +537,7 @@ async function findBestSemanticMatch({
         1 - ("rie"."embedding" <=> "csq"."embedding") AS "similarity"
       FROM "CampaignSemanticQuery" "csq"
       JOIN "RedditItemEmbedding" "rie"
-        ON "rie"."redditItemId" = ${redditItemId}
+        ON "rie"."redditItemId" = ${sourceItemId}
       WHERE "csq"."campaignId" = ${campaignId}
         AND "csq"."embedding" IS NOT NULL
         AND "rie"."embedding" IS NOT NULL
@@ -538,18 +552,18 @@ async function findBestSemanticMatch({
 async function ensureLead({
   campaignId,
   userId,
-  redditItemId,
+  sourceItemId,
 }: {
   campaignId: string;
   userId: string;
-  redditItemId: string;
+  sourceItemId: string;
 }) {
   try {
     const lead = await prisma.lead.create({
       data: {
         campaignId,
         userId,
-        redditItemId,
+        sourceItemId,
       },
       select: {
         id: true,
@@ -566,7 +580,7 @@ async function ensureLead({
         where: {
           campaignId,
           userId,
-          redditItemId,
+          sourceItemId,
         },
         select: {
           id: true,
@@ -589,7 +603,7 @@ async function countSemanticProgress(campaignId: string) {
   const embedded = await prisma.lead.count({
     where: {
       campaignId,
-      redditItem: {
+      sourceItem: {
         embedding: {
           isNot: null,
         },

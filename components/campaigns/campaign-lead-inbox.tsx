@@ -1,5 +1,7 @@
 "use client";
 
+import { formatSourceLocation } from "@/lib/source-item";
+
 import {
   AlertCircle,
   ArrowDown,
@@ -337,8 +339,8 @@ export function CampaignLeadInbox({
                             });
                           }
                         }}
-                        onOpenReddit={() => {
-                          if (trackClientActivity && !lead.isDemo) {
+                        onOpenSource={() => {
+                          if (trackClientActivity && !lead.isDemo && lead.sourceItem.platform === "REDDIT") {
                             sendCampaignClientActivity({
                               campaignId,
                               eventType: "REDDIT_LINK_CLICKED",
@@ -374,7 +376,7 @@ function InboxLeadCard({
   nowMs,
   onDelete,
   onToggleExpanded,
-  onOpenReddit,
+  onOpenSource,
   pending,
   selected,
   timeZone,
@@ -389,7 +391,7 @@ function InboxLeadCard({
   nowMs: number;
   onDelete?: (leadId: string) => void;
   onToggleExpanded: () => void;
-  onOpenReddit: () => void;
+  onOpenSource: () => void;
   pending: boolean;
   selected: boolean;
   timeZone: string;
@@ -427,7 +429,7 @@ function InboxLeadCard({
                 ) : isNewSinceVisit ? (
                   <FreshnessBadge icon={Clock3} label={isFirstVisit ? "New post" : "New post since last visit"} />
                 ) : null}
-                <LeadCardBadge tone="neutral">{lead.redditItem.type}</LeadCardBadge>
+                <LeadCardBadge tone="neutral">{lead.sourceItem.type}</LeadCardBadge>
                 <LeadCardBadge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>
                   {lead.label}
                 </LeadCardBadge>
@@ -435,12 +437,12 @@ function InboxLeadCard({
                 {lead.ai?.category ? <LeadCardBadge tone="neutral">{lead.ai.category}</LeadCardBadge> : null}
               </div>
               <h4 className="mt-3 text-[16px] font-semibold leading-6 text-[#fdfdfd] [overflow-wrap:anywhere]">
-                {lead.redditItem.title || lead.redditItem.body || "Untitled Reddit item"}
+                {lead.sourceItem.title || lead.sourceItem.body || "Untitled post"}
               </h4>
               <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
-                <span>r/{lead.redditItem.subreddit}</span>
-                <time className="text-[#55e982]" dateTime={lead.redditItem.createdUtc} title={formatExactDateTimeInTimeZone(lead.redditItem.createdUtc, timeZone)}>
-                  Posted {formatLeadRelativeTime(lead.redditItem.createdUtc, nowMs)}
+                <span>{formatSourceLocation(lead.sourceItem)}</span>
+                <time className="text-[#55e982]" dateTime={lead.sourceItem.createdUtc} title={formatExactDateTimeInTimeZone(lead.sourceItem.createdUtc, timeZone)}>
+                  Posted {formatLeadRelativeTime(lead.sourceItem.createdUtc, nowMs)}
                 </time>
                 <time dateTime={lead.createdAt} title={formatExactDateTimeInTimeZone(lead.createdAt, timeZone)}>
                   Found {formatLeadRelativeTime(lead.createdAt, nowMs)}
@@ -491,22 +493,24 @@ function InboxLeadCard({
               lead={{
                 id: lead.id,
                 score: lead.score,
-                subreddit: lead.redditItem.subreddit,
-                title: lead.redditItem.title,
+                subreddit: lead.sourceItem.subreddit,
+                platform: lead.sourceItem.platform,
+                author: lead.sourceItem.author,
+                title: lead.sourceItem.title,
               }}
               onDeleted={onDelete}
             />
           ) : null}
 
-          {lead.redditItem.url ? (
+          {lead.sourceItem.url ? (
             <a
               className="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1ed760] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#121212] transition-colors hover:bg-[#3be477] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffffff] sm:w-auto"
-              href={lead.redditItem.url}
-              onClick={onOpenReddit}
+              href={lead.sourceItem.url}
+              onClick={onOpenSource}
               rel="noreferrer"
               target="_blank"
             >
-              View on Reddit
+              View source
             </a>
           ) : null}
           </div>
@@ -589,7 +593,7 @@ function InboxLoadingSkeleton() {
 }
 
 function getSourceText(lead: CampaignLeadView) {
-  return (lead.redditItem.body?.trim() || lead.redditItem.description?.trim() || "").trim();
+  return (lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim() || "").trim();
 }
 
 function getSourceTextPreview(sourceText: string, expanded: boolean) {

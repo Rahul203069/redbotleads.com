@@ -5,7 +5,7 @@ export type PlaygroundComparisonResultInput = {
   bestScore: number;
   classificationStatus: string;
   label: string | null;
-  redditItemId: string;
+  sourceItemId: string;
   score: number | null;
 };
 
@@ -39,13 +39,13 @@ export type PlaygroundComparisonPairwiseOverlap = {
 
 export type PlaygroundComparisonMembership = {
   qualifiedRunIds: string[];
-  redditItemId: string;
+  sourceItemId: string;
   semanticRunIds: string[];
   strongRunIds: string[];
 };
 
 export type PlaygroundComparisonMembershipGroup = {
-  redditItemIds: string[];
+  sourceItemIds: string[];
   runIds: string[];
 };
 
@@ -69,7 +69,7 @@ export function analyzePlaygroundRunComparison(
   const strongSets = new Map<string, Set<string>>();
   const classifiedCounts = new Map<string, number>();
   const qualifiedScoreTotals = new Map<string, number>();
-  const allRedditItemIds = new Set<string>();
+  const allSourceItemIds = new Set<string>();
 
   for (const run of runs) {
     const semantic = new Set<string>();
@@ -79,8 +79,8 @@ export function analyzePlaygroundRunComparison(
     let qualifiedScoreTotal = 0;
 
     for (const result of run.results) {
-      semantic.add(result.redditItemId);
-      allRedditItemIds.add(result.redditItemId);
+      semantic.add(result.sourceItemId);
+      allSourceItemIds.add(result.sourceItemId);
 
       if (result.classificationStatus !== "CLASSIFIED" || result.score === null) {
         continue;
@@ -92,11 +92,11 @@ export function analyzePlaygroundRunComparison(
         continue;
       }
 
-      qualified.add(result.redditItemId);
+      qualified.add(result.sourceItemId);
       qualifiedScoreTotal += result.score;
 
       if (result.score >= PLAYGROUND_STRONG_LEAD_SCORE) {
-        strong.add(result.redditItemId);
+        strong.add(result.sourceItemId);
       }
     }
 
@@ -107,23 +107,23 @@ export function analyzePlaygroundRunComparison(
     qualifiedScoreTotals.set(run.id, qualifiedScoreTotal);
   }
 
-  const memberships = [...allRedditItemIds]
+  const memberships = [...allSourceItemIds]
     .sort()
-    .map((redditItemId) => ({
-      qualifiedRunIds: runIds.filter((runId) => qualifiedSets.get(runId)?.has(redditItemId)),
-      redditItemId,
-      semanticRunIds: runIds.filter((runId) => semanticSets.get(runId)?.has(redditItemId)),
-      strongRunIds: runIds.filter((runId) => strongSets.get(runId)?.has(redditItemId)),
+    .map((sourceItemId) => ({
+      qualifiedRunIds: runIds.filter((runId) => qualifiedSets.get(runId)?.has(sourceItemId)),
+      sourceItemId,
+      semanticRunIds: runIds.filter((runId) => semanticSets.get(runId)?.has(sourceItemId)),
+      strongRunIds: runIds.filter((runId) => strongSets.get(runId)?.has(sourceItemId)),
     }));
   const commonToAllQualifiedIds = memberships
     .filter((membership) => runIds.length > 0 && membership.qualifiedRunIds.length === runIds.length)
-    .map((membership) => membership.redditItemId);
+    .map((membership) => membership.sourceItemId);
   const uniqueQualifiedIdsByRunId = Object.fromEntries(
     runIds.map((runId) => [
       runId,
       memberships
         .filter((membership) => membership.qualifiedRunIds.length === 1 && membership.qualifiedRunIds[0] === runId)
-        .map((membership) => membership.redditItemId),
+        .map((membership) => membership.sourceItemId),
     ]),
   );
   const partialGroupMap = new Map<string, PlaygroundComparisonMembershipGroup>();
@@ -137,17 +137,17 @@ export function analyzePlaygroundRunComparison(
     const existing = partialGroupMap.get(key);
 
     if (existing) {
-      existing.redditItemIds.push(membership.redditItemId);
+      existing.sourceItemIds.push(membership.sourceItemId);
     } else {
       partialGroupMap.set(key, {
-        redditItemIds: [membership.redditItemId],
+        sourceItemIds: [membership.sourceItemId],
         runIds: membership.qualifiedRunIds,
       });
     }
   }
 
   const partialQualifiedGroups = [...partialGroupMap.values()].sort((left, right) =>
-    right.redditItemIds.length - left.redditItemIds.length
+    right.sourceItemIds.length - left.sourceItemIds.length
     || right.runIds.length - left.runIds.length
     || left.runIds.join("|").localeCompare(right.runIds.join("|")),
   );

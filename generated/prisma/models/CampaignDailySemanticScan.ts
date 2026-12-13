@@ -37,7 +37,7 @@ export type CampaignDailySemanticScanSumAggregateOutputType = {
 export type CampaignDailySemanticScanMinAggregateOutputType = {
   id: string | null
   campaignId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   campaignRunId: string | null
   status: $Enums.CampaignDailySemanticScanStatus | null
   bestScore: number | null
@@ -50,7 +50,7 @@ export type CampaignDailySemanticScanMinAggregateOutputType = {
 export type CampaignDailySemanticScanMaxAggregateOutputType = {
   id: string | null
   campaignId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   campaignRunId: string | null
   status: $Enums.CampaignDailySemanticScanStatus | null
   bestScore: number | null
@@ -63,7 +63,7 @@ export type CampaignDailySemanticScanMaxAggregateOutputType = {
 export type CampaignDailySemanticScanCountAggregateOutputType = {
   id: number
   campaignId: number
-  redditItemId: number
+  sourceItemId: number
   campaignRunId: number
   status: number
   bestScore: number
@@ -86,7 +86,7 @@ export type CampaignDailySemanticScanSumAggregateInputType = {
 export type CampaignDailySemanticScanMinAggregateInputType = {
   id?: true
   campaignId?: true
-  redditItemId?: true
+  sourceItemId?: true
   campaignRunId?: true
   status?: true
   bestScore?: true
@@ -99,7 +99,7 @@ export type CampaignDailySemanticScanMinAggregateInputType = {
 export type CampaignDailySemanticScanMaxAggregateInputType = {
   id?: true
   campaignId?: true
-  redditItemId?: true
+  sourceItemId?: true
   campaignRunId?: true
   status?: true
   bestScore?: true
@@ -112,7 +112,7 @@ export type CampaignDailySemanticScanMaxAggregateInputType = {
 export type CampaignDailySemanticScanCountAggregateInputType = {
   id?: true
   campaignId?: true
-  redditItemId?: true
+  sourceItemId?: true
   campaignRunId?: true
   status?: true
   bestScore?: true
@@ -212,7 +212,7 @@ export type CampaignDailySemanticScanGroupByArgs<ExtArgs extends runtime.Types.E
 export type CampaignDailySemanticScanGroupByOutputType = {
   id: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   campaignRunId: string | null
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore: number | null
@@ -248,7 +248,7 @@ export type CampaignDailySemanticScanWhereInput = {
   NOT?: Prisma.CampaignDailySemanticScanWhereInput | Prisma.CampaignDailySemanticScanWhereInput[]
   id?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
   campaignId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
-  redditItemId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
+  sourceItemId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
   campaignRunId?: Prisma.StringNullableFilter<"CampaignDailySemanticScan"> | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFilter<"CampaignDailySemanticScan"> | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.FloatNullableFilter<"CampaignDailySemanticScan"> | number | null
@@ -257,14 +257,14 @@ export type CampaignDailySemanticScanWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CampaignDailySemanticScan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignDailySemanticScan"> | Date | string
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
   campaignRun?: Prisma.XOR<Prisma.CampaignRunNullableScalarRelationFilter, Prisma.CampaignRunWhereInput> | null
 }
 
 export type CampaignDailySemanticScanOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   campaignRunId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   bestScore?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -273,18 +273,18 @@ export type CampaignDailySemanticScanOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   campaign?: Prisma.CampaignOrderByWithRelationInput
-  redditItem?: Prisma.RedditItemOrderByWithRelationInput
+  sourceItem?: Prisma.SourceItemOrderByWithRelationInput
   campaignRun?: Prisma.CampaignRunOrderByWithRelationInput
 }
 
 export type CampaignDailySemanticScanWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  campaignId_redditItemId?: Prisma.CampaignDailySemanticScanCampaignIdRedditItemIdCompoundUniqueInput
+  campaignId_sourceItemId?: Prisma.CampaignDailySemanticScanCampaignIdSourceItemIdCompoundUniqueInput
   AND?: Prisma.CampaignDailySemanticScanWhereInput | Prisma.CampaignDailySemanticScanWhereInput[]
   OR?: Prisma.CampaignDailySemanticScanWhereInput[]
   NOT?: Prisma.CampaignDailySemanticScanWhereInput | Prisma.CampaignDailySemanticScanWhereInput[]
   campaignId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
-  redditItemId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
+  sourceItemId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
   campaignRunId?: Prisma.StringNullableFilter<"CampaignDailySemanticScan"> | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFilter<"CampaignDailySemanticScan"> | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.FloatNullableFilter<"CampaignDailySemanticScan"> | number | null
@@ -293,14 +293,14 @@ export type CampaignDailySemanticScanWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"CampaignDailySemanticScan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignDailySemanticScan"> | Date | string
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
   campaignRun?: Prisma.XOR<Prisma.CampaignRunNullableScalarRelationFilter, Prisma.CampaignRunWhereInput> | null
-}, "id" | "campaignId_redditItemId">
+}, "id" | "campaignId_sourceItemId">
 
 export type CampaignDailySemanticScanOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   campaignRunId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   bestScore?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -321,7 +321,7 @@ export type CampaignDailySemanticScanScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CampaignDailySemanticScanScalarWhereWithAggregatesInput | Prisma.CampaignDailySemanticScanScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"CampaignDailySemanticScan"> | string
   campaignId?: Prisma.StringWithAggregatesFilter<"CampaignDailySemanticScan"> | string
-  redditItemId?: Prisma.StringWithAggregatesFilter<"CampaignDailySemanticScan"> | string
+  sourceItemId?: Prisma.StringWithAggregatesFilter<"CampaignDailySemanticScan"> | string
   campaignRunId?: Prisma.StringNullableWithAggregatesFilter<"CampaignDailySemanticScan"> | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusWithAggregatesFilter<"CampaignDailySemanticScan"> | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.FloatNullableWithAggregatesFilter<"CampaignDailySemanticScan"> | number | null
@@ -340,14 +340,14 @@ export type CampaignDailySemanticScanCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   campaign: Prisma.CampaignCreateNestedOneWithoutDailySemanticScansInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutDailySemanticScansInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutDailySemanticScansInput
   campaignRun?: Prisma.CampaignRunCreateNestedOneWithoutDailySemanticScansInput
 }
 
 export type CampaignDailySemanticScanUncheckedCreateInput = {
   id?: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   campaignRunId?: string | null
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
@@ -366,14 +366,14 @@ export type CampaignDailySemanticScanUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutDailySemanticScansNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutDailySemanticScansNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutDailySemanticScansNestedInput
   campaignRun?: Prisma.CampaignRunUpdateOneWithoutDailySemanticScansNestedInput
 }
 
 export type CampaignDailySemanticScanUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -386,7 +386,7 @@ export type CampaignDailySemanticScanUncheckedUpdateInput = {
 export type CampaignDailySemanticScanCreateManyInput = {
   id?: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   campaignRunId?: string | null
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
@@ -409,7 +409,7 @@ export type CampaignDailySemanticScanUpdateManyMutationInput = {
 export type CampaignDailySemanticScanUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -429,15 +429,15 @@ export type CampaignDailySemanticScanOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type CampaignDailySemanticScanCampaignIdRedditItemIdCompoundUniqueInput = {
+export type CampaignDailySemanticScanCampaignIdSourceItemIdCompoundUniqueInput = {
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
 }
 
 export type CampaignDailySemanticScanCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   campaignRunId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
@@ -454,7 +454,7 @@ export type CampaignDailySemanticScanAvgOrderByAggregateInput = {
 export type CampaignDailySemanticScanMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   campaignRunId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
@@ -467,7 +467,7 @@ export type CampaignDailySemanticScanMaxOrderByAggregateInput = {
 export type CampaignDailySemanticScanMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   campaignRunId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   bestScore?: Prisma.SortOrder
@@ -577,45 +577,45 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type CampaignDailySemanticScanCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignDailySemanticScanCreateManyRedditItemInputEnvelope
+export type CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignDailySemanticScanCreateManySourceItemInputEnvelope
   connect?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
 }
 
-export type CampaignDailySemanticScanUncheckedCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignDailySemanticScanCreateManyRedditItemInputEnvelope
+export type CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignDailySemanticScanCreateManySourceItemInputEnvelope
   connect?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
 }
 
-export type CampaignDailySemanticScanUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignDailySemanticScanCreateManyRedditItemInputEnvelope
+export type CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignDailySemanticScanCreateManySourceItemInputEnvelope
   set?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
   disconnect?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
   delete?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
   connect?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
-  update?: Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutRedditItemInput | Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutSourceItemInput | Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.CampaignDailySemanticScanScalarWhereInput | Prisma.CampaignDailySemanticScanScalarWhereInput[]
 }
 
-export type CampaignDailySemanticScanUncheckedUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.CampaignDailySemanticScanCreateManyRedditItemInputEnvelope
+export type CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignDailySemanticScanUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.CampaignDailySemanticScanCreateManySourceItemInputEnvelope
   set?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
   disconnect?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
   delete?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
   connect?: Prisma.CampaignDailySemanticScanWhereUniqueInput | Prisma.CampaignDailySemanticScanWhereUniqueInput[]
-  update?: Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutRedditItemInput | Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.CampaignDailySemanticScanUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutSourceItemInput | Prisma.CampaignDailySemanticScanUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.CampaignDailySemanticScanScalarWhereInput | Prisma.CampaignDailySemanticScanScalarWhereInput[]
 }
 
@@ -627,13 +627,13 @@ export type CampaignDailySemanticScanCreateWithoutCampaignInput = {
   bestQueryText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutDailySemanticScansInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutDailySemanticScansInput
   campaignRun?: Prisma.CampaignRunCreateNestedOneWithoutDailySemanticScansInput
 }
 
 export type CampaignDailySemanticScanUncheckedCreateWithoutCampaignInput = {
   id?: string
-  redditItemId: string
+  sourceItemId: string
   campaignRunId?: string | null
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
@@ -675,7 +675,7 @@ export type CampaignDailySemanticScanScalarWhereInput = {
   NOT?: Prisma.CampaignDailySemanticScanScalarWhereInput | Prisma.CampaignDailySemanticScanScalarWhereInput[]
   id?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
   campaignId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
-  redditItemId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
+  sourceItemId?: Prisma.StringFilter<"CampaignDailySemanticScan"> | string
   campaignRunId?: Prisma.StringNullableFilter<"CampaignDailySemanticScan"> | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFilter<"CampaignDailySemanticScan"> | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.FloatNullableFilter<"CampaignDailySemanticScan"> | number | null
@@ -694,13 +694,13 @@ export type CampaignDailySemanticScanCreateWithoutCampaignRunInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   campaign: Prisma.CampaignCreateNestedOneWithoutDailySemanticScansInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutDailySemanticScansInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutDailySemanticScansInput
 }
 
 export type CampaignDailySemanticScanUncheckedCreateWithoutCampaignRunInput = {
   id?: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
   bestQueryId?: string | null
@@ -735,7 +735,7 @@ export type CampaignDailySemanticScanUpdateManyWithWhereWithoutCampaignRunInput 
   data: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateManyMutationInput, Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignRunInput>
 }
 
-export type CampaignDailySemanticScanCreateWithoutRedditItemInput = {
+export type CampaignDailySemanticScanCreateWithoutSourceItemInput = {
   id?: string
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
@@ -747,7 +747,7 @@ export type CampaignDailySemanticScanCreateWithoutRedditItemInput = {
   campaignRun?: Prisma.CampaignRunCreateNestedOneWithoutDailySemanticScansInput
 }
 
-export type CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput = {
   id?: string
   campaignId: string
   campaignRunId?: string | null
@@ -759,35 +759,35 @@ export type CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput = {
   updatedAt?: Date | string
 }
 
-export type CampaignDailySemanticScanCreateOrConnectWithoutRedditItemInput = {
+export type CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput = {
   where: Prisma.CampaignDailySemanticScanWhereUniqueInput
-  create: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput>
+  create: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput>
 }
 
-export type CampaignDailySemanticScanCreateManyRedditItemInputEnvelope = {
-  data: Prisma.CampaignDailySemanticScanCreateManyRedditItemInput | Prisma.CampaignDailySemanticScanCreateManyRedditItemInput[]
+export type CampaignDailySemanticScanCreateManySourceItemInputEnvelope = {
+  data: Prisma.CampaignDailySemanticScanCreateManySourceItemInput | Prisma.CampaignDailySemanticScanCreateManySourceItemInput[]
   skipDuplicates?: boolean
 }
 
-export type CampaignDailySemanticScanUpsertWithWhereUniqueWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUpsertWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.CampaignDailySemanticScanWhereUniqueInput
-  update: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedUpdateWithoutRedditItemInput>
-  create: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutRedditItemInput>
+  update: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedUpdateWithoutSourceItemInput>
+  create: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput>
 }
 
-export type CampaignDailySemanticScanUpdateWithWhereUniqueWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUpdateWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.CampaignDailySemanticScanWhereUniqueInput
-  data: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateWithoutRedditItemInput, Prisma.CampaignDailySemanticScanUncheckedUpdateWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedUpdateWithoutSourceItemInput>
 }
 
-export type CampaignDailySemanticScanUpdateManyWithWhereWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUpdateManyWithWhereWithoutSourceItemInput = {
   where: Prisma.CampaignDailySemanticScanScalarWhereInput
-  data: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateManyMutationInput, Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.CampaignDailySemanticScanUpdateManyMutationInput, Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemInput>
 }
 
 export type CampaignDailySemanticScanCreateManyCampaignInput = {
   id?: string
-  redditItemId: string
+  sourceItemId: string
   campaignRunId?: string | null
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
@@ -805,13 +805,13 @@ export type CampaignDailySemanticScanUpdateWithoutCampaignInput = {
   bestQueryText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutDailySemanticScansNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutDailySemanticScansNestedInput
   campaignRun?: Prisma.CampaignRunUpdateOneWithoutDailySemanticScansNestedInput
 }
 
 export type CampaignDailySemanticScanUncheckedUpdateWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -823,7 +823,7 @@ export type CampaignDailySemanticScanUncheckedUpdateWithoutCampaignInput = {
 
 export type CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -836,7 +836,7 @@ export type CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignInput = {
 export type CampaignDailySemanticScanCreateManyCampaignRunInput = {
   id?: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   status: $Enums.CampaignDailySemanticScanStatus
   bestScore?: number | null
   bestQueryId?: string | null
@@ -854,13 +854,13 @@ export type CampaignDailySemanticScanUpdateWithoutCampaignRunInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutDailySemanticScansNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutDailySemanticScansNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutDailySemanticScansNestedInput
 }
 
 export type CampaignDailySemanticScanUncheckedUpdateWithoutCampaignRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -872,7 +872,7 @@ export type CampaignDailySemanticScanUncheckedUpdateWithoutCampaignRunInput = {
 export type CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bestQueryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -881,7 +881,7 @@ export type CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignRunInput 
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CampaignDailySemanticScanCreateManyRedditItemInput = {
+export type CampaignDailySemanticScanCreateManySourceItemInput = {
   id?: string
   campaignId: string
   campaignRunId?: string | null
@@ -893,7 +893,7 @@ export type CampaignDailySemanticScanCreateManyRedditItemInput = {
   updatedAt?: Date | string
 }
 
-export type CampaignDailySemanticScanUpdateWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput | $Enums.CampaignDailySemanticScanStatus
   bestScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -905,7 +905,7 @@ export type CampaignDailySemanticScanUpdateWithoutRedditItemInput = {
   campaignRun?: Prisma.CampaignRunUpdateOneWithoutDailySemanticScansNestedInput
 }
 
-export type CampaignDailySemanticScanUncheckedUpdateWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUncheckedUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -917,7 +917,7 @@ export type CampaignDailySemanticScanUncheckedUpdateWithoutRedditItemInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CampaignDailySemanticScanUncheckedUpdateManyWithoutRedditItemInput = {
+export type CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -934,7 +934,7 @@ export type CampaignDailySemanticScanUncheckedUpdateManyWithoutRedditItemInput =
 export type CampaignDailySemanticScanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   campaignRunId?: boolean
   status?: boolean
   bestScore?: boolean
@@ -943,14 +943,14 @@ export type CampaignDailySemanticScanSelect<ExtArgs extends runtime.Types.Extens
   createdAt?: boolean
   updatedAt?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   campaignRun?: boolean | Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>
 }, ExtArgs["result"]["campaignDailySemanticScan"]>
 
 export type CampaignDailySemanticScanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   campaignRunId?: boolean
   status?: boolean
   bestScore?: boolean
@@ -959,14 +959,14 @@ export type CampaignDailySemanticScanSelectCreateManyAndReturn<ExtArgs extends r
   createdAt?: boolean
   updatedAt?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   campaignRun?: boolean | Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>
 }, ExtArgs["result"]["campaignDailySemanticScan"]>
 
 export type CampaignDailySemanticScanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   campaignRunId?: boolean
   status?: boolean
   bestScore?: boolean
@@ -975,14 +975,14 @@ export type CampaignDailySemanticScanSelectUpdateManyAndReturn<ExtArgs extends r
   createdAt?: boolean
   updatedAt?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   campaignRun?: boolean | Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>
 }, ExtArgs["result"]["campaignDailySemanticScan"]>
 
 export type CampaignDailySemanticScanSelectScalar = {
   id?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   campaignRunId?: boolean
   status?: boolean
   bestScore?: boolean
@@ -992,20 +992,20 @@ export type CampaignDailySemanticScanSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CampaignDailySemanticScanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaignId" | "redditItemId" | "campaignRunId" | "status" | "bestScore" | "bestQueryId" | "bestQueryText" | "createdAt" | "updatedAt", ExtArgs["result"]["campaignDailySemanticScan"]>
+export type CampaignDailySemanticScanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaignId" | "sourceItemId" | "campaignRunId" | "status" | "bestScore" | "bestQueryId" | "bestQueryText" | "createdAt" | "updatedAt", ExtArgs["result"]["campaignDailySemanticScan"]>
 export type CampaignDailySemanticScanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   campaignRun?: boolean | Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>
 }
 export type CampaignDailySemanticScanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   campaignRun?: boolean | Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>
 }
 export type CampaignDailySemanticScanIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   campaignRun?: boolean | Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>
 }
 
@@ -1013,13 +1013,13 @@ export type $CampaignDailySemanticScanPayload<ExtArgs extends runtime.Types.Exte
   name: "CampaignDailySemanticScan"
   objects: {
     campaign: Prisma.$CampaignPayload<ExtArgs>
-    redditItem: Prisma.$RedditItemPayload<ExtArgs>
+    sourceItem: Prisma.$SourceItemPayload<ExtArgs>
     campaignRun: Prisma.$CampaignRunPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     campaignId: string
-    redditItemId: string
+    sourceItemId: string
     campaignRunId: string | null
     status: $Enums.CampaignDailySemanticScanStatus
     bestScore: number | null
@@ -1422,7 +1422,7 @@ readonly fields: CampaignDailySemanticScanFieldRefs;
 export interface Prisma__CampaignDailySemanticScanClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   campaign<T extends Prisma.CampaignDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignDefaultArgs<ExtArgs>>): Prisma.Prisma__CampaignClient<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  redditItem<T extends Prisma.RedditItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RedditItemDefaultArgs<ExtArgs>>): Prisma.Prisma__RedditItemClient<runtime.Types.Result.GetResult<Prisma.$RedditItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sourceItem<T extends Prisma.SourceItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItemDefaultArgs<ExtArgs>>): Prisma.Prisma__SourceItemClient<runtime.Types.Result.GetResult<Prisma.$SourceItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   campaignRun<T extends Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignDailySemanticScan$campaignRunArgs<ExtArgs>>): Prisma.Prisma__CampaignRunClient<runtime.Types.Result.GetResult<Prisma.$CampaignRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1455,7 +1455,7 @@ export interface Prisma__CampaignDailySemanticScanClient<T, Null = never, ExtArg
 export interface CampaignDailySemanticScanFieldRefs {
   readonly id: Prisma.FieldRef<"CampaignDailySemanticScan", 'String'>
   readonly campaignId: Prisma.FieldRef<"CampaignDailySemanticScan", 'String'>
-  readonly redditItemId: Prisma.FieldRef<"CampaignDailySemanticScan", 'String'>
+  readonly sourceItemId: Prisma.FieldRef<"CampaignDailySemanticScan", 'String'>
   readonly campaignRunId: Prisma.FieldRef<"CampaignDailySemanticScan", 'String'>
   readonly status: Prisma.FieldRef<"CampaignDailySemanticScan", 'CampaignDailySemanticScanStatus'>
   readonly bestScore: Prisma.FieldRef<"CampaignDailySemanticScan", 'Float'>

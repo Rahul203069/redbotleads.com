@@ -6,8 +6,9 @@ export type SubredditAnalyticsLead = {
   score: number;
   label: "HIGH" | "MED" | "LOW";
   createdAt: Date;
-  redditItem: {
-    subreddit: string;
+  sourceItem: {
+    platform: "REDDIT" | "X";
+    subreddit: string | null;
   };
 };
 
@@ -53,7 +54,8 @@ export function buildSubredditRows(
   }
 
   for (const lead of leads) {
-    const subreddit = normalizeSubreddit(lead.redditItem.subreddit);
+    if (lead.sourceItem.platform !== "REDDIT" || !lead.sourceItem.subreddit) continue;
+    const subreddit = normalizeSubreddit(lead.sourceItem.subreddit);
 
     if (!subreddit) {
       continue;

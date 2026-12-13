@@ -67,7 +67,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ attem
       }
       if (parsed.data.status === "SENT") {
         await tx.lead.updateMany({
-          where: { campaignId: attempt.campaignId, redditItemId: attempt.sourceRedditItemId },
+          where: { campaignId: attempt.campaignId, sourceItemId: attempt.sourceItemId },
           data: { status: "CONTACTED" },
         });
       }

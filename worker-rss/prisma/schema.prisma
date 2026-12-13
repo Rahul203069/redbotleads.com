@@ -17,9 +17,16 @@ enum LeadType {
   SERVICE
 }
 
-enum RedditItemType {
+enum SourcePlatform {
+  REDDIT
+  X
+}
+
+enum SourceItemType {
   POST
   COMMENT
+
+  @@map("RedditItemType")
 }
 
 enum LeadLabel {
@@ -261,6 +268,8 @@ model RedditAccount {
 }
 
 model Campaign {
+  enabledPlatforms SourcePlatform[] @default([REDDIT])
+  xRepliesEnabled Boolean @default(false)
   id          String   @id @default(cuid())
   userId      String
   name        String
@@ -500,7 +509,7 @@ model CampaignSemanticQuery {
 model CampaignDailySemanticScan {
   id           String @id @default(cuid())
   campaignId   String
-  redditItemId String
+  sourceItemId String @map("redditItemId")
   campaignRunId String?
 
   status        CampaignDailySemanticScanStatus
@@ -512,12 +521,12 @@ model CampaignDailySemanticScan {
   updatedAt DateTime @updatedAt
 
   campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  redditItem RedditItem @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
   campaignRun CampaignRun? @relation(fields: [campaignRunId], references: [id], onDelete: SetNull)
 
-  @@unique([campaignId, redditItemId])
+  @@unique([campaignId, sourceItemId])
   @@index([campaignId, status, updatedAt(sort: Desc)])
-  @@index([redditItemId])
+  @@index([sourceItemId])
   @@index([campaignRunId])
 }
 
@@ -545,11 +554,13 @@ model CampaignSync {
   @@index([status, updatedAt(sort: Desc)])
 }
 
-model RedditItem {
+model SourceItem {
   id         String         @id @default(cuid())
-  fullname   String         @unique // t3_xxx or t1_xxx
-  type       RedditItemType
-  subreddit  String
+  externalId String @map("fullname")
+  platform SourcePlatform @default(REDDIT)
+  collectionProvider String?
+  type       SourceItemType
+  subreddit String?
   title      String?
   description String?
   body       String?
@@ -560,23 +571,26 @@ model RedditItem {
   sourceMode SourceMode     @default(PUBLIC)
 
   // For comments
-  postFullname   String? // parent post fullname (t3_xxx)
-  parentFullname String? // parent comment fullname (t1_xxx) if any
+  conversationExternalId String? @map("postFullname")
+  parentExternalId String? @map("parentFullname")
 
   rawJson Json?
 
   leads Lead[]
-  embedding RedditItemEmbedding?
+  embedding SourceItemEmbedding?
   dailySemanticScans CampaignDailySemanticScan[]
 
   @@index([subreddit, createdUtc(sort: Desc)])
   @@index([createdUtc(sort: Desc)])
-  @@index([postFullname])
+  @@index([conversationExternalId])
+  @@unique([platform, externalId], map: "RedditItem_platform_fullname_key")
+  @@index([platform, createdUtc(sort: Desc)], map: "RedditItem_platform_createdUtc_idx")
+  @@map("RedditItem")
 }
 
-model RedditItemEmbedding {
+model SourceItemEmbedding {
   id           String @id @default(cuid())
-  redditItemId String @unique
+  sourceItemId String @unique @map("redditItemId")
 
   provider   String?
   model      String?
@@ -588,16 +602,17 @@ model RedditItemEmbedding {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  redditItem RedditItem @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
 
   @@index([model])
+  @@map("RedditItemEmbedding")
 }
 
 model Lead {
   id           String     @id @default(cuid())
   userId       String
   campaignId   String
-  redditItemId String
+  sourceItemId String @map("redditItemId")
 
   // Scoring
   score Int       @default(0) // 0-100
@@ -612,12 +627,12 @@ model Lead {
 
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  redditItem RedditItem @relation(fields: [redditItemId], references: [id], onDelete: Cascade)
+  sourceItem SourceItem @relation(fields: [sourceItemId], references: [id], onDelete: Cascade)
 
   ai            LeadAI?
   notifications Notification[]
 
-  @@unique([userId, redditItemId, campaignId]) // dedupe per campaign
+  @@unique([userId, sourceItemId, campaignId]) // dedupe per campaign
   @@index([userId, createdAt(sort: Desc)])
   @@index([campaignId, createdAt(sort: Desc)])
   @@index([userId, status, score(sort: Desc)])

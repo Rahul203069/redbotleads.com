@@ -31,7 +31,7 @@ export async function POST(request: Request, context: { params: Promise<{ runId:
       redditAccount: { select: { redditUser: true } },
       posts: {
         where: { id: parsed.data.runPostId },
-        select: { id: true, redditItem: { select: { author: true } } },
+        select: { id: true, sourceItem: { select: { platform: true, author: true } } },
       },
     },
   });
@@ -47,7 +47,7 @@ export async function POST(request: Request, context: { params: Promise<{ runId:
 
   const excluded = new Set([
     normalizeRedditUsername(run.redditAccount.redditUser),
-    normalizeRedditUsername(run.posts[0].redditItem.author ?? ""),
+    normalizeRedditUsername(run.posts[0].sourceItem.author ?? ""),
     "automoderator",
     "deleted",
   ]);

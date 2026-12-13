@@ -25,7 +25,8 @@
     "db:verify-vector": "node scripts/verify-pgvector.mjs",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "test:source-migration": "node --test scripts/multi-source-migration.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.44.0",
@@ -58,6 +59,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

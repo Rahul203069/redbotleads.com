@@ -38,7 +38,7 @@ export type LeadMinAggregateOutputType = {
   id: string | null
   userId: string | null
   campaignId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   score: number | null
   label: $Enums.LeadLabel | null
   status: $Enums.LeadStatus | null
@@ -51,7 +51,7 @@ export type LeadMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   campaignId: string | null
-  redditItemId: string | null
+  sourceItemId: string | null
   score: number | null
   label: $Enums.LeadLabel | null
   status: $Enums.LeadStatus | null
@@ -64,7 +64,7 @@ export type LeadCountAggregateOutputType = {
   id: number
   userId: number
   campaignId: number
-  redditItemId: number
+  sourceItemId: number
   score: number
   label: number
   status: number
@@ -87,7 +87,7 @@ export type LeadMinAggregateInputType = {
   id?: true
   userId?: true
   campaignId?: true
-  redditItemId?: true
+  sourceItemId?: true
   score?: true
   label?: true
   status?: true
@@ -100,7 +100,7 @@ export type LeadMaxAggregateInputType = {
   id?: true
   userId?: true
   campaignId?: true
-  redditItemId?: true
+  sourceItemId?: true
   score?: true
   label?: true
   status?: true
@@ -113,7 +113,7 @@ export type LeadCountAggregateInputType = {
   id?: true
   userId?: true
   campaignId?: true
-  redditItemId?: true
+  sourceItemId?: true
   score?: true
   label?: true
   status?: true
@@ -213,7 +213,7 @@ export type LeadGroupByOutputType = {
   id: string
   userId: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score: number
   label: $Enums.LeadLabel
   status: $Enums.LeadStatus
@@ -249,7 +249,7 @@ export type LeadWhereInput = {
   id?: Prisma.StringFilter<"Lead"> | string
   userId?: Prisma.StringFilter<"Lead"> | string
   campaignId?: Prisma.StringFilter<"Lead"> | string
-  redditItemId?: Prisma.StringFilter<"Lead"> | string
+  sourceItemId?: Prisma.StringFilter<"Lead"> | string
   score?: Prisma.IntFilter<"Lead"> | number
   label?: Prisma.EnumLeadLabelFilter<"Lead"> | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
@@ -258,7 +258,7 @@ export type LeadWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
   ai?: Prisma.XOR<Prisma.LeadAINullableScalarRelationFilter, Prisma.LeadAIWhereInput> | null
   notifications?: Prisma.NotificationListRelationFilter
   clientActivityEvents?: Prisma.CampaignClientActivityEventListRelationFilter
@@ -268,7 +268,7 @@ export type LeadOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -277,7 +277,7 @@ export type LeadOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   campaign?: Prisma.CampaignOrderByWithRelationInput
-  redditItem?: Prisma.RedditItemOrderByWithRelationInput
+  sourceItem?: Prisma.SourceItemOrderByWithRelationInput
   ai?: Prisma.LeadAIOrderByWithRelationInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventOrderByRelationAggregateInput
@@ -285,13 +285,13 @@ export type LeadOrderByWithRelationInput = {
 
 export type LeadWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  userId_redditItemId_campaignId?: Prisma.LeadUserIdRedditItemIdCampaignIdCompoundUniqueInput
+  userId_sourceItemId_campaignId?: Prisma.LeadUserIdSourceItemIdCampaignIdCompoundUniqueInput
   AND?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
   OR?: Prisma.LeadWhereInput[]
   NOT?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
   userId?: Prisma.StringFilter<"Lead"> | string
   campaignId?: Prisma.StringFilter<"Lead"> | string
-  redditItemId?: Prisma.StringFilter<"Lead"> | string
+  sourceItemId?: Prisma.StringFilter<"Lead"> | string
   score?: Prisma.IntFilter<"Lead"> | number
   label?: Prisma.EnumLeadLabelFilter<"Lead"> | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
@@ -300,17 +300,17 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
-  redditItem?: Prisma.XOR<Prisma.RedditItemScalarRelationFilter, Prisma.RedditItemWhereInput>
+  sourceItem?: Prisma.XOR<Prisma.SourceItemScalarRelationFilter, Prisma.SourceItemWhereInput>
   ai?: Prisma.XOR<Prisma.LeadAINullableScalarRelationFilter, Prisma.LeadAIWhereInput> | null
   notifications?: Prisma.NotificationListRelationFilter
   clientActivityEvents?: Prisma.CampaignClientActivityEventListRelationFilter
-}, "id" | "userId_redditItemId_campaignId">
+}, "id" | "userId_sourceItemId_campaignId">
 
 export type LeadOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -331,7 +331,7 @@ export type LeadScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   campaignId?: Prisma.StringWithAggregatesFilter<"Lead"> | string
-  redditItemId?: Prisma.StringWithAggregatesFilter<"Lead"> | string
+  sourceItemId?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   score?: Prisma.IntWithAggregatesFilter<"Lead"> | number
   label?: Prisma.EnumLeadLabelWithAggregatesFilter<"Lead"> | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusWithAggregatesFilter<"Lead"> | $Enums.LeadStatus
@@ -350,7 +350,7 @@ export type LeadCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLeadsInput
   campaign: Prisma.CampaignCreateNestedOneWithoutLeadsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutLeadsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutLeadsInput
   ai?: Prisma.LeadAICreateNestedOneWithoutLeadInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutLeadInput
@@ -360,7 +360,7 @@ export type LeadUncheckedCreateInput = {
   id?: string
   userId: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -382,7 +382,7 @@ export type LeadUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLeadsNestedInput
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutLeadsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutLeadsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutLeadsNestedInput
   ai?: Prisma.LeadAIUpdateOneWithoutLeadNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutLeadNestedInput
@@ -392,7 +392,7 @@ export type LeadUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -408,7 +408,7 @@ export type LeadCreateManyInput = {
   id?: string
   userId: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -431,7 +431,7 @@ export type LeadUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -455,9 +455,9 @@ export type LeadNullableScalarRelationFilter = {
   isNot?: Prisma.LeadWhereInput | null
 }
 
-export type LeadUserIdRedditItemIdCampaignIdCompoundUniqueInput = {
+export type LeadUserIdSourceItemIdCampaignIdCompoundUniqueInput = {
   userId: string
-  redditItemId: string
+  sourceItemId: string
   campaignId: string
 }
 
@@ -465,7 +465,7 @@ export type LeadCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -482,7 +482,7 @@ export type LeadMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -495,7 +495,7 @@ export type LeadMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  redditItemId?: Prisma.SortOrder
+  sourceItemId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -613,45 +613,45 @@ export type LeadUpdateOneWithoutClientActivityEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutClientActivityEventsInput, Prisma.LeadUpdateWithoutClientActivityEventsInput>, Prisma.LeadUncheckedUpdateWithoutClientActivityEventsInput>
 }
 
-export type LeadCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutRedditItemInput, Prisma.LeadUncheckedCreateWithoutRedditItemInput> | Prisma.LeadCreateWithoutRedditItemInput[] | Prisma.LeadUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutRedditItemInput | Prisma.LeadCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.LeadCreateManyRedditItemInputEnvelope
+export type LeadCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSourceItemInput, Prisma.LeadUncheckedCreateWithoutSourceItemInput> | Prisma.LeadCreateWithoutSourceItemInput[] | Prisma.LeadUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSourceItemInput | Prisma.LeadCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.LeadCreateManySourceItemInputEnvelope
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
 }
 
-export type LeadUncheckedCreateNestedManyWithoutRedditItemInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutRedditItemInput, Prisma.LeadUncheckedCreateWithoutRedditItemInput> | Prisma.LeadCreateWithoutRedditItemInput[] | Prisma.LeadUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutRedditItemInput | Prisma.LeadCreateOrConnectWithoutRedditItemInput[]
-  createMany?: Prisma.LeadCreateManyRedditItemInputEnvelope
+export type LeadUncheckedCreateNestedManyWithoutSourceItemInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSourceItemInput, Prisma.LeadUncheckedCreateWithoutSourceItemInput> | Prisma.LeadCreateWithoutSourceItemInput[] | Prisma.LeadUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSourceItemInput | Prisma.LeadCreateOrConnectWithoutSourceItemInput[]
+  createMany?: Prisma.LeadCreateManySourceItemInputEnvelope
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
 }
 
-export type LeadUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutRedditItemInput, Prisma.LeadUncheckedCreateWithoutRedditItemInput> | Prisma.LeadCreateWithoutRedditItemInput[] | Prisma.LeadUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutRedditItemInput | Prisma.LeadCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.LeadUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.LeadCreateManyRedditItemInputEnvelope
+export type LeadUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSourceItemInput, Prisma.LeadUncheckedCreateWithoutSourceItemInput> | Prisma.LeadCreateWithoutSourceItemInput[] | Prisma.LeadUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSourceItemInput | Prisma.LeadCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.LeadUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.LeadCreateManySourceItemInputEnvelope
   set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
-  update?: Prisma.LeadUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.LeadUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutRedditItemInput | Prisma.LeadUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.LeadUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutSourceItemInput | Prisma.LeadUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
 }
 
-export type LeadUncheckedUpdateManyWithoutRedditItemNestedInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutRedditItemInput, Prisma.LeadUncheckedCreateWithoutRedditItemInput> | Prisma.LeadCreateWithoutRedditItemInput[] | Prisma.LeadUncheckedCreateWithoutRedditItemInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutRedditItemInput | Prisma.LeadCreateOrConnectWithoutRedditItemInput[]
-  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutRedditItemInput | Prisma.LeadUpsertWithWhereUniqueWithoutRedditItemInput[]
-  createMany?: Prisma.LeadCreateManyRedditItemInputEnvelope
+export type LeadUncheckedUpdateManyWithoutSourceItemNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSourceItemInput, Prisma.LeadUncheckedCreateWithoutSourceItemInput> | Prisma.LeadCreateWithoutSourceItemInput[] | Prisma.LeadUncheckedCreateWithoutSourceItemInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSourceItemInput | Prisma.LeadCreateOrConnectWithoutSourceItemInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutSourceItemInput | Prisma.LeadUpsertWithWhereUniqueWithoutSourceItemInput[]
+  createMany?: Prisma.LeadCreateManySourceItemInputEnvelope
   set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
-  update?: Prisma.LeadUpdateWithWhereUniqueWithoutRedditItemInput | Prisma.LeadUpdateWithWhereUniqueWithoutRedditItemInput[]
-  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutRedditItemInput | Prisma.LeadUpdateManyWithWhereWithoutRedditItemInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutSourceItemInput | Prisma.LeadUpdateWithWhereUniqueWithoutSourceItemInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutSourceItemInput | Prisma.LeadUpdateManyWithWhereWithoutSourceItemInput[]
   deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
 }
 
@@ -700,7 +700,7 @@ export type LeadCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   campaign: Prisma.CampaignCreateNestedOneWithoutLeadsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutLeadsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutLeadsInput
   ai?: Prisma.LeadAICreateNestedOneWithoutLeadInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutLeadInput
@@ -709,7 +709,7 @@ export type LeadCreateWithoutUserInput = {
 export type LeadUncheckedCreateWithoutUserInput = {
   id?: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -754,7 +754,7 @@ export type LeadScalarWhereInput = {
   id?: Prisma.StringFilter<"Lead"> | string
   userId?: Prisma.StringFilter<"Lead"> | string
   campaignId?: Prisma.StringFilter<"Lead"> | string
-  redditItemId?: Prisma.StringFilter<"Lead"> | string
+  sourceItemId?: Prisma.StringFilter<"Lead"> | string
   score?: Prisma.IntFilter<"Lead"> | number
   label?: Prisma.EnumLeadLabelFilter<"Lead"> | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
@@ -772,7 +772,7 @@ export type LeadCreateWithoutCampaignInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLeadsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutLeadsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutLeadsInput
   ai?: Prisma.LeadAICreateNestedOneWithoutLeadInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutLeadInput
@@ -781,7 +781,7 @@ export type LeadCreateWithoutCampaignInput = {
 export type LeadUncheckedCreateWithoutCampaignInput = {
   id?: string
   userId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -829,7 +829,7 @@ export type LeadCreateWithoutClientActivityEventsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLeadsInput
   campaign: Prisma.CampaignCreateNestedOneWithoutLeadsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutLeadsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutLeadsInput
   ai?: Prisma.LeadAICreateNestedOneWithoutLeadInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
 }
@@ -838,7 +838,7 @@ export type LeadUncheckedCreateWithoutClientActivityEventsInput = {
   id?: string
   userId: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -875,7 +875,7 @@ export type LeadUpdateWithoutClientActivityEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLeadsNestedInput
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutLeadsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutLeadsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutLeadsNestedInput
   ai?: Prisma.LeadAIUpdateOneWithoutLeadNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
 }
@@ -884,7 +884,7 @@ export type LeadUncheckedUpdateWithoutClientActivityEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -895,7 +895,7 @@ export type LeadUncheckedUpdateWithoutClientActivityEventsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLeadNestedInput
 }
 
-export type LeadCreateWithoutRedditItemInput = {
+export type LeadCreateWithoutSourceItemInput = {
   id?: string
   score?: number
   label?: $Enums.LeadLabel
@@ -910,7 +910,7 @@ export type LeadCreateWithoutRedditItemInput = {
   clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutLeadInput
 }
 
-export type LeadUncheckedCreateWithoutRedditItemInput = {
+export type LeadUncheckedCreateWithoutSourceItemInput = {
   id?: string
   userId: string
   campaignId: string
@@ -925,30 +925,30 @@ export type LeadUncheckedCreateWithoutRedditItemInput = {
   clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedCreateNestedManyWithoutLeadInput
 }
 
-export type LeadCreateOrConnectWithoutRedditItemInput = {
+export type LeadCreateOrConnectWithoutSourceItemInput = {
   where: Prisma.LeadWhereUniqueInput
-  create: Prisma.XOR<Prisma.LeadCreateWithoutRedditItemInput, Prisma.LeadUncheckedCreateWithoutRedditItemInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSourceItemInput, Prisma.LeadUncheckedCreateWithoutSourceItemInput>
 }
 
-export type LeadCreateManyRedditItemInputEnvelope = {
-  data: Prisma.LeadCreateManyRedditItemInput | Prisma.LeadCreateManyRedditItemInput[]
+export type LeadCreateManySourceItemInputEnvelope = {
+  data: Prisma.LeadCreateManySourceItemInput | Prisma.LeadCreateManySourceItemInput[]
   skipDuplicates?: boolean
 }
 
-export type LeadUpsertWithWhereUniqueWithoutRedditItemInput = {
+export type LeadUpsertWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.LeadWhereUniqueInput
-  update: Prisma.XOR<Prisma.LeadUpdateWithoutRedditItemInput, Prisma.LeadUncheckedUpdateWithoutRedditItemInput>
-  create: Prisma.XOR<Prisma.LeadCreateWithoutRedditItemInput, Prisma.LeadUncheckedCreateWithoutRedditItemInput>
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutSourceItemInput, Prisma.LeadUncheckedUpdateWithoutSourceItemInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSourceItemInput, Prisma.LeadUncheckedCreateWithoutSourceItemInput>
 }
 
-export type LeadUpdateWithWhereUniqueWithoutRedditItemInput = {
+export type LeadUpdateWithWhereUniqueWithoutSourceItemInput = {
   where: Prisma.LeadWhereUniqueInput
-  data: Prisma.XOR<Prisma.LeadUpdateWithoutRedditItemInput, Prisma.LeadUncheckedUpdateWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutSourceItemInput, Prisma.LeadUncheckedUpdateWithoutSourceItemInput>
 }
 
-export type LeadUpdateManyWithWhereWithoutRedditItemInput = {
+export type LeadUpdateManyWithWhereWithoutSourceItemInput = {
   where: Prisma.LeadScalarWhereInput
-  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutRedditItemInput>
+  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutSourceItemInput>
 }
 
 export type LeadCreateWithoutAiInput = {
@@ -961,7 +961,7 @@ export type LeadCreateWithoutAiInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLeadsInput
   campaign: Prisma.CampaignCreateNestedOneWithoutLeadsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutLeadsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutLeadsInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutLeadInput
 }
@@ -970,7 +970,7 @@ export type LeadUncheckedCreateWithoutAiInput = {
   id?: string
   userId: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -1007,7 +1007,7 @@ export type LeadUpdateWithoutAiInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLeadsNestedInput
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutLeadsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutLeadsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutLeadsNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutLeadNestedInput
 }
@@ -1016,7 +1016,7 @@ export type LeadUncheckedUpdateWithoutAiInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -1037,7 +1037,7 @@ export type LeadCreateWithoutNotificationsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLeadsInput
   campaign: Prisma.CampaignCreateNestedOneWithoutLeadsInput
-  redditItem: Prisma.RedditItemCreateNestedOneWithoutLeadsInput
+  sourceItem: Prisma.SourceItemCreateNestedOneWithoutLeadsInput
   ai?: Prisma.LeadAICreateNestedOneWithoutLeadInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutLeadInput
 }
@@ -1046,7 +1046,7 @@ export type LeadUncheckedCreateWithoutNotificationsInput = {
   id?: string
   userId: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -1083,7 +1083,7 @@ export type LeadUpdateWithoutNotificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLeadsNestedInput
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutLeadsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutLeadsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutLeadsNestedInput
   ai?: Prisma.LeadAIUpdateOneWithoutLeadNestedInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutLeadNestedInput
 }
@@ -1092,7 +1092,7 @@ export type LeadUncheckedUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -1106,7 +1106,7 @@ export type LeadUncheckedUpdateWithoutNotificationsInput = {
 export type LeadCreateManyUserInput = {
   id?: string
   campaignId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -1124,7 +1124,7 @@ export type LeadUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutLeadsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutLeadsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutLeadsNestedInput
   ai?: Prisma.LeadAIUpdateOneWithoutLeadNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutLeadNestedInput
@@ -1133,7 +1133,7 @@ export type LeadUpdateWithoutUserInput = {
 export type LeadUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -1148,7 +1148,7 @@ export type LeadUncheckedUpdateWithoutUserInput = {
 export type LeadUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -1160,7 +1160,7 @@ export type LeadUncheckedUpdateManyWithoutUserInput = {
 export type LeadCreateManyCampaignInput = {
   id?: string
   userId: string
-  redditItemId: string
+  sourceItemId: string
   score?: number
   label?: $Enums.LeadLabel
   status?: $Enums.LeadStatus
@@ -1178,7 +1178,7 @@ export type LeadUpdateWithoutCampaignInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLeadsNestedInput
-  redditItem?: Prisma.RedditItemUpdateOneRequiredWithoutLeadsNestedInput
+  sourceItem?: Prisma.SourceItemUpdateOneRequiredWithoutLeadsNestedInput
   ai?: Prisma.LeadAIUpdateOneWithoutLeadNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
   clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutLeadNestedInput
@@ -1187,7 +1187,7 @@ export type LeadUpdateWithoutCampaignInput = {
 export type LeadUncheckedUpdateWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -1202,7 +1202,7 @@ export type LeadUncheckedUpdateWithoutCampaignInput = {
 export type LeadUncheckedUpdateManyWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  redditItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
@@ -1211,7 +1211,7 @@ export type LeadUncheckedUpdateManyWithoutCampaignInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type LeadCreateManyRedditItemInput = {
+export type LeadCreateManySourceItemInput = {
   id?: string
   userId: string
   campaignId: string
@@ -1223,7 +1223,7 @@ export type LeadCreateManyRedditItemInput = {
   updatedAt?: Date | string
 }
 
-export type LeadUpdateWithoutRedditItemInput = {
+export type LeadUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.EnumLeadLabelFieldUpdateOperationsInput | $Enums.LeadLabel
@@ -1238,7 +1238,7 @@ export type LeadUpdateWithoutRedditItemInput = {
   clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutLeadNestedInput
 }
 
-export type LeadUncheckedUpdateWithoutRedditItemInput = {
+export type LeadUncheckedUpdateWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1253,7 +1253,7 @@ export type LeadUncheckedUpdateWithoutRedditItemInput = {
   clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedUpdateManyWithoutLeadNestedInput
 }
 
-export type LeadUncheckedUpdateManyWithoutRedditItemInput = {
+export type LeadUncheckedUpdateManyWithoutSourceItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1309,7 +1309,7 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   userId?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   score?: boolean
   label?: boolean
   status?: boolean
@@ -1318,7 +1318,7 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   ai?: boolean | Prisma.Lead$aiArgs<ExtArgs>
   notifications?: boolean | Prisma.Lead$notificationsArgs<ExtArgs>
   clientActivityEvents?: boolean | Prisma.Lead$clientActivityEventsArgs<ExtArgs>
@@ -1329,7 +1329,7 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   userId?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   score?: boolean
   label?: boolean
   status?: boolean
@@ -1338,14 +1338,14 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lead"]>
 
 export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   score?: boolean
   label?: boolean
   status?: boolean
@@ -1354,14 +1354,14 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lead"]>
 
 export type LeadSelectScalar = {
   id?: boolean
   userId?: boolean
   campaignId?: boolean
-  redditItemId?: boolean
+  sourceItemId?: boolean
   score?: boolean
   label?: boolean
   status?: boolean
@@ -1370,11 +1370,11 @@ export type LeadSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "campaignId" | "redditItemId" | "score" | "label" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "campaignId" | "sourceItemId" | "score" | "label" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
   ai?: boolean | Prisma.Lead$aiArgs<ExtArgs>
   notifications?: boolean | Prisma.Lead$notificationsArgs<ExtArgs>
   clientActivityEvents?: boolean | Prisma.Lead$clientActivityEventsArgs<ExtArgs>
@@ -1383,12 +1383,12 @@ export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type LeadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 export type LeadIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
-  redditItem?: boolean | Prisma.RedditItemDefaultArgs<ExtArgs>
+  sourceItem?: boolean | Prisma.SourceItemDefaultArgs<ExtArgs>
 }
 
 export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1396,7 +1396,7 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     campaign: Prisma.$CampaignPayload<ExtArgs>
-    redditItem: Prisma.$RedditItemPayload<ExtArgs>
+    sourceItem: Prisma.$SourceItemPayload<ExtArgs>
     ai: Prisma.$LeadAIPayload<ExtArgs> | null
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     clientActivityEvents: Prisma.$CampaignClientActivityEventPayload<ExtArgs>[]
@@ -1405,7 +1405,7 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     userId: string
     campaignId: string
-    redditItemId: string
+    sourceItemId: string
     score: number
     label: $Enums.LeadLabel
     status: $Enums.LeadStatus
@@ -1808,7 +1808,7 @@ export interface Prisma__LeadClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   campaign<T extends Prisma.CampaignDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignDefaultArgs<ExtArgs>>): Prisma.Prisma__CampaignClient<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  redditItem<T extends Prisma.RedditItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RedditItemDefaultArgs<ExtArgs>>): Prisma.Prisma__RedditItemClient<runtime.Types.Result.GetResult<Prisma.$RedditItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sourceItem<T extends Prisma.SourceItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItemDefaultArgs<ExtArgs>>): Prisma.Prisma__SourceItemClient<runtime.Types.Result.GetResult<Prisma.$SourceItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   ai<T extends Prisma.Lead$aiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$aiArgs<ExtArgs>>): Prisma.Prisma__LeadAIClient<runtime.Types.Result.GetResult<Prisma.$LeadAIPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notifications<T extends Prisma.Lead$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientActivityEvents<T extends Prisma.Lead$clientActivityEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$clientActivityEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignClientActivityEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1844,7 +1844,7 @@ export interface LeadFieldRefs {
   readonly id: Prisma.FieldRef<"Lead", 'String'>
   readonly userId: Prisma.FieldRef<"Lead", 'String'>
   readonly campaignId: Prisma.FieldRef<"Lead", 'String'>
-  readonly redditItemId: Prisma.FieldRef<"Lead", 'String'>
+  readonly sourceItemId: Prisma.FieldRef<"Lead", 'String'>
   readonly score: Prisma.FieldRef<"Lead", 'Int'>
   readonly label: Prisma.FieldRef<"Lead", 'LeadLabel'>
   readonly status: Prisma.FieldRef<"Lead", 'LeadStatus'>

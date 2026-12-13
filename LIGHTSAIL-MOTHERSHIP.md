@@ -7,7 +7,7 @@ Lightsail default key. The checkout is `/home/ubuntu/redbotleads.com`.
 ## Services and data
 
 `compose.vm.yaml` runs PostgreSQL 17 with pgvector, TLS PgBouncer on port 6432,
-Redis on port 6379, the combined application worker, and database maintenance.
+Redis behind the TLS proxy on port 6380, the combined application worker, and database maintenance.
 The one-off `migrate` service applies Prisma migrations. The Next app remains on
 Vercel. The combined worker also refills and consumes the generic `rss-polling`
 queue, so generic polling works without the separate RSS VMs, at lower capacity.
@@ -29,12 +29,13 @@ VM containers use private Docker URLs. Vercel and external RSS workers use:
 
 ```text
 DATABASE_URL=postgresql://reddit_leads_app:<password>@63.32.87.20:6432/reddit_leads?sslmode=verify-full
-REDIS_URL=redis://:<password>@63.32.87.20:6379
+REDIS_URL=rediss://:<password>@63.32.87.20:6380
 ```
 
-Use the actual new passwords from `.env.vm`; do not commit them. The Redis
-connection is password protected but does not use TLS. The Lightsail networking
-firewall must allow inbound TCP 80 for certificate renewal and 6432 and 6379 for
+Use the actual new passwords from `.env.vm`; do not commit them. The external Redis
+connection uses the verified TLS proxy on port 6380. Plain Redis port 6379 stays
+internal to Docker. The Lightsail networking
+firewall must allow inbound TCP 80 for certificate renewal and 6432 and 6380 for
 Vercel. Do not open PostgreSQL port 5432. Restrict SSH port 22 where practical.
 
 Certbot 5.8 issues the short-lived IP certificate. Its deploy hook is

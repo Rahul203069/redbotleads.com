@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { auth } from "@/lib/auth";
 import { normalizeEmail } from "@/lib/auth-input";
+import { SHOPHUNTER_ADMIN_EMAIL } from "@/lib/beta-access";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 
@@ -84,6 +85,14 @@ export async function signUpWithPassword(
   }
 
   const { email, password } = parsed.data;
+  if (email === SHOPHUNTER_ADMIN_EMAIL) {
+    return {
+      status: "error",
+      message: "Continue with Google for this email.",
+      fieldErrors: { email: "Use the Google sign-in button." },
+    };
+  }
+
 
   try {
     const existingUser = await prisma.user.findUnique({

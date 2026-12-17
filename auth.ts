@@ -1,4 +1,4 @@
-import NextAuth, { type NextAuthOptions } from "next-auth";
+import NextAuth, { type NextAuthOptions, type Profile } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
@@ -6,12 +6,20 @@ import { lookup as dnsLookup } from "node:dns";
 import type { LookupFunction } from "node:net";
 
 import { normalizeEmail } from "@/lib/auth-input";
+import { SHOPHUNTER_ADMIN_EMAIL } from "@/lib/beta-access";
 import { verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 
 const googleOauthDnsFallbackHost =
   process.env.NODE_ENV === "development" ? process.env.GOOGLE_OAUTH_DNS_FALLBACK_HOST?.trim() : undefined;
 const googleOauthDnsFallbackTargets = new Set(["accounts.google.com", "oauth2.googleapis.com"]);
+
+function isVerifiedShopHunterProfile(profile: Profile | undefined) {
+  return profile !== undefined
+    && normalizeEmail(profile.email) === SHOPHUNTER_ADMIN_EMAIL
+    && "email_verified" in profile
+    && profile.email_verified === true;
+}
 
 const googleOauthLookup: LookupFunction = (hostname, options, callback) => {
   const lookupHostname =
@@ -95,18 +103,28 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    jwt: async ({ token, user }) => {
+    signIn: async ({ user, account, profile }) => {
+      if (normalizeEmail(user.email) !== SHOPHUNTER_ADMIN_EMAIL) return true;
+      return account?.provider === "google" && isVerifiedShopHunterProfile(profile);
+    },
+    jwt: async ({ token, user, account, profile }) => {
       if (user) {
         token.id = user.id;
         token.plan = user.plan;
         token.emailAlertsEnabled = user.emailAlertsEnabled;
         token.slackWebhookUrl = user.slackWebhookUrl;
+        if (normalizeEmail(user.email) === SHOPHUNTER_ADMIN_EMAIL) {
+          token.shopHunterGoogleVerified = account?.provider === "google" && isVerifiedShopHunterProfile(profile);
+        }
       }
 
       return token;
     },
     session: async ({ session, token }) => {
       if (session.user) {
+        if (normalizeEmail(session.user.email) === SHOPHUNTER_ADMIN_EMAIL && token.shopHunterGoogleVerified !== true) {
+          session.user.email = null;
+        }
         session.user.id = token.id ?? "";
         session.user.plan = token.plan ?? "free";
         session.user.emailAlertsEnabled = token.emailAlertsEnabled ?? true;

@@ -1,6 +1,10 @@
 import type { Prisma } from "../generated/prisma/client";
+import { canViewAnalytics } from "./beta-access";
 
-export type CampaignAccessRole = "OWNER" | "CLIENT";
+// The original RedLeads portfolio is shared with platform admins.
+const SHARED_ADMIN_PORTFOLIO_OWNER_ID = "cmmme08ty00003ojdfdy0xdv2";
+
+export type CampaignAccessRole = "OWNER" | "ADMIN" | "CLIENT";
 
 export type CampaignAccess = {
   campaignId: string;
@@ -38,6 +42,10 @@ export function buildAccessibleCampaignWhere({
     });
   }
 
+  if (userId && userId !== SHARED_ADMIN_PORTFOLIO_OWNER_ID && canViewAnalytics(email)) {
+    accessOr.push({ userId: SHARED_ADMIN_PORTFOLIO_OWNER_ID });
+  }
+
   return {
     ...(campaignId ? { id: campaignId } : {}),
     OR: accessOr,
@@ -66,6 +74,14 @@ export function getCampaignAccessFromRecord({
       campaignId: campaign.id,
       displayName: campaign.name,
       role: "OWNER",
+    };
+  }
+
+  if (userId && canViewAnalytics(email) && campaign.userId === SHARED_ADMIN_PORTFOLIO_OWNER_ID) {
+    return {
+      campaignId: campaign.id,
+      displayName: campaign.name,
+      role: "ADMIN",
     };
   }
 

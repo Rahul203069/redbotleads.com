@@ -3,8 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 
+import type { CampaignAccessRole } from "@/lib/campaign-access";
+
 type CampaignListItem = {
-  accessRole?: "OWNER" | "CLIENT";
+  accessRole?: CampaignAccessRole;
   id: string;
   name: string;
   leadType: "PRODUCT" | "SERVICE";
@@ -61,6 +63,7 @@ export function CampaignList({ campaigns }: { campaigns: CampaignListItem[] }) {
                 <h3 className="text-[18px] font-semibold text-[#fdfdfd]">{campaign.name}</h3>
                 <Badge>{campaign.leadType.toLowerCase()}</Badge>
                 {campaign.accessRole === "CLIENT" ? <Badge tone="shared">Shared</Badge> : null}
+                {campaign.accessRole === "ADMIN" ? <Badge tone="shared">Admin access</Badge> : null}
                 <Badge tone={campaign.isActive ? "active" : "muted"}>
                   {campaign.isActive ? "Active" : "Paused"}
                 </Badge>

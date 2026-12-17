@@ -97,7 +97,7 @@ export default async function NotificationSettingsPage({
       userId: session.user.id,
     });
 
-    if (!campaignAccess) {
+    if (!campaignAccess || campaignAccess.role === "ADMIN") {
       return [];
     }
 

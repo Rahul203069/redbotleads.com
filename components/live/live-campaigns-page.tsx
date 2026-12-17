@@ -44,7 +44,7 @@ export async function LiveCampaignsPage({ canCreate, email, isAdmin, userId }: {
             <article className="group rounded-[22px] border border-white/[0.07] bg-[#181818] p-5 transition-colors duration-200 hover:border-white/[0.14] hover:bg-[#1c1c1c]" key={campaign.id}>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] ${campaign.isActive ? "bg-[#1ed760]/15 text-[#73f5a0]" : "bg-[#3b2d10] text-[#ffd66e]"}`}>{campaign.isActive ? "Active" : "Paused"}</span><span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#777]">{campaign.role === "OWNER" ? "Owner" : "Assigned"}</span></div>
+                  <div className="flex flex-wrap items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] ${campaign.isActive ? "bg-[#1ed760]/15 text-[#73f5a0]" : "bg-[#3b2d10] text-[#ffd66e]"}`}>{campaign.isActive ? "Active" : "Paused"}</span><span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#777]">{campaign.role === "OWNER" ? "Owner" : campaign.role === "ADMIN" ? "Admin access" : "Assigned"}</span></div>
                   <h2 className="mt-3 truncate text-[19px] font-bold text-white">{campaign.name}</h2>
                   <p className="mt-2 line-clamp-2 text-[13px] leading-5 text-[#a7a7a7]">{campaign.description || "No campaign description added."}</p>
                 </div>

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { auth } from "@/lib/auth";
-import { buildAccessibleCampaignWhere } from "@/lib/campaign-access";
+import { buildAccessibleCampaignWhere, buildManageableCampaignWhere } from "@/lib/campaign-access";
 import { CAMPAIGN_LEAD_STATUSES, type CampaignLeadStatus } from "@/lib/campaign-lead-status";
 import { getLiveNotificationHealth, type LiveNotificationHealth } from "@/lib/live-leads";
 import { prisma } from "@/lib/prisma";
@@ -185,11 +185,10 @@ export async function updateLiveCampaignSettings(_previous: LiveActionResult, fo
     minScoreToAlert: formData.get("minScoreToAlert"),
   });
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Review the campaign settings." };
-  const campaign = await prisma.campaign.findFirst({ where: { id: parsed.data.campaignId, userId: session.user.id }, select: { id: true } });
-  if (!campaign) return { status: "error", message: "Only the campaign owner can edit this configuration." };
+  const { campaignId } = parsed.data;
   try {
-    await prisma.campaign.update({
-      where: { id: campaign.id },
+    const updated = await prisma.campaign.updateMany({
+      where: buildManageableCampaignWhere({ campaignId, email: session.user.email, userId: session.user.id }),
       data: {
         description: parsed.data.description || null,
         regions: parsed.data.regions,
@@ -199,9 +198,10 @@ export async function updateLiveCampaignSettings(_previous: LiveActionResult, fo
         minScoreToAlert: parsed.data.minScoreToAlert,
       },
     });
+    if (updated.count === 0) return { status: "error", message: "Campaign not found." };
     revalidatePath("/campaigns");
-    revalidatePath(`/campaigns/${campaign.id}`);
-    revalidatePath(`/campaigns/${campaign.id}/settings`);
+    revalidatePath(`/campaigns/${campaignId}`);
+    revalidatePath(`/campaigns/${campaignId}/settings`);
     return { status: "success", message: "Campaign settings saved." };
   } catch (error) {
     console.error("Live campaign settings save failed", error);
@@ -213,8 +213,12 @@ export async function setLiveCampaignActiveState(campaignId: string, isActive: b
   const session = await auth();
   if (!session?.user?.id) return { status: "error", message: "You must be signed in." };
   const id = String(campaignId ?? "").trim();
-  const result = await prisma.campaign.updateMany({ where: { id, userId: session.user.id }, data: { isActive } });
-  if (!result.count) return { status: "error", message: "Only the campaign owner can change monitoring state." };
+  if (!id) return { status: "error", message: "Campaign ID is missing." };
+  const result = await prisma.campaign.updateMany({
+    where: buildManageableCampaignWhere({ campaignId: id, email: session.user.email, userId: session.user.id }),
+    data: { isActive },
+  });
+  if (!result.count) return { status: "error", message: "Campaign not found." };
   revalidatePath("/inbox");
   revalidatePath("/campaigns");
   revalidatePath(`/campaigns/${id}`);

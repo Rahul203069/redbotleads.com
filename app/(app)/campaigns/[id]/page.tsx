@@ -219,6 +219,7 @@ export default async function CampaignDetailPage({
     isAdminAccount
       ? getManualCampaignSemanticState({
           campaignId: campaign.id,
+          email: session.user.email,
           userId: session.user.id,
         })
       : Promise.resolve(null),

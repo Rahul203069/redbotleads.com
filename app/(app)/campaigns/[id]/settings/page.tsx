@@ -9,7 +9,7 @@ import { PersonalAlertThresholdForm } from "@/components/live/personal-alert-thr
 import { auth } from "@/lib/auth";
 import { resolveViewerAppMode } from "@/lib/app-mode";
 import { canViewAnalytics } from "@/lib/beta-access";
-import { buildAccessibleCampaignWhere, getCampaignAccessFromRecord, getCampaignDisplayName, normalizeAccessEmail } from "@/lib/campaign-access";
+import { buildAccessibleCampaignWhere, canManageCampaign, getCampaignAccessFromRecord, getCampaignDisplayName, normalizeAccessEmail } from "@/lib/campaign-access";
 import { prisma } from "@/lib/prisma";
 import { getSaasConfig } from "@/lib/saas-config";
 
@@ -36,15 +36,15 @@ export default async function CampaignSettingsPage({ params }: { params: Promise
   if (!campaign) notFound();
   const access = getCampaignAccessFromRecord({ campaign, email: session.user.email, userId: session.user.id });
   if (!access) notFound();
-  const owner = access.role === "OWNER";
+  const canManage = canManageCampaign(access);
   const clientThreshold = campaign.clientAccesses[0]?.minScoreToAlert ?? campaign.minScoreToAlert;
   const displayName = getCampaignDisplayName(campaign, access);
   const notificationReady = user?.preferredAlertChannel === "TELEGRAM" ? Boolean(user.telegramConnectedAt) : user?.preferredAlertChannel === "SLACK" ? Boolean(user.slackWebhookUrl) : true;
 
   return <div className="space-y-5">
-    <section className="rounded-[28px] border border-white/[0.06] bg-[#181818] p-6 lg:p-8"><div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between"><div><div className="flex items-center gap-2 text-[#55e982]"><Settings2 className="h-4 w-4" /><p className="text-[10px] font-bold uppercase tracking-[0.2em]">Campaign configuration</p></div><h1 className="mt-3 text-[2rem] font-bold tracking-[-0.04em] text-white lg:text-[2.5rem]">{displayName}</h1><p className="mt-2 text-[14px] leading-6 text-[#a7a7a7]">Manage targeting context and alert preferences without changing the worker pipeline.</p></div>{owner ? <CampaignMonitoringToggle campaignId={id} initialActive={campaign.isActive} /> : null}</div><div className="mt-6"><LiveCampaignTabs active="SETTINGS" campaignId={id} /></div></section>
+    <section className="rounded-[28px] border border-white/[0.06] bg-[#181818] p-6 lg:p-8"><div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between"><div><div className="flex items-center gap-2 text-[#55e982]"><Settings2 className="h-4 w-4" /><p className="text-[10px] font-bold uppercase tracking-[0.2em]">Campaign configuration</p></div><h1 className="mt-3 text-[2rem] font-bold tracking-[-0.04em] text-white lg:text-[2.5rem]">{displayName}</h1><p className="mt-2 text-[14px] leading-6 text-[#a7a7a7]">Manage targeting context and alert preferences without changing the worker pipeline.</p></div>{canManage ? <CampaignMonitoringToggle campaignId={id} initialActive={campaign.isActive} /> : null}</div><div className="mt-6"><LiveCampaignTabs active="SETTINGS" campaignId={id} /></div></section>
 
-    <section className="rounded-[24px] border border-white/[0.06] bg-[#181818] p-5 lg:p-6"><div className="mb-5 border-b border-white/[0.07] pb-4"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#777]">Targeting</p><h2 className="mt-2 text-[21px] font-bold text-white">Campaign details</h2></div><LiveCampaignSettingsForm campaign={campaign} readOnly={!owner} /></section>
+    <section className="rounded-[24px] border border-white/[0.06] bg-[#181818] p-5 lg:p-6"><div className="mb-5 border-b border-white/[0.07] pb-4"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#777]">Targeting</p><h2 className="mt-2 text-[21px] font-bold text-white">Campaign details</h2></div><LiveCampaignSettingsForm campaign={campaign} readOnly={!canManage} /></section>
 
     <section className="rounded-[24px] border border-white/[0.06] bg-[#181818] p-5 lg:p-6"><div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#777]">Semantic queries</p><h2 className="mt-2 text-[21px] font-bold text-white">{campaign._count.semanticQueries.toLocaleString()} monitoring queries</h2><p className="mt-2 text-[13px] leading-5 text-[#a7a7a7]">Showing the first {Math.min(20, campaign._count.semanticQueries)} so very large query sets stay fast and readable.</p></div>{isAdminAccount ? <Link className="inline-flex min-h-10 cursor-pointer items-center rounded-full bg-[#1f1f1f] px-4 text-[10px] font-bold uppercase tracking-[0.12em] text-white hover:bg-[#292929] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1ed760]/70" href={`/admin/analytics/semantic-queries?campaignId=${id}`}>Manage query set</Link> : null}</div><div className="mt-5 grid max-h-[360px] gap-2 overflow-y-auto pr-1">{campaign.semanticQueries.length ? campaign.semanticQueries.map((query, index) => <div className="rounded-[15px] bg-[#111111] p-4" key={query.id}><div className="flex flex-wrap gap-2"><span className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#55e982]">Query {index + 1}</span>{query.category ? <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#777]">{query.category}</span> : null}</div><p className="mt-2 text-[12px] leading-5 text-[#c7c7c7]">{query.queryText}</p></div>) : <div className="rounded-[16px] border border-dashed border-white/[0.12] bg-[#111111] p-5 text-[13px] text-[#a7a7a7]">No semantic queries are configured.</div>}</div></section>
 

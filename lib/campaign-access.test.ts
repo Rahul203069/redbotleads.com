@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { SHOPHUNTER_ADMIN_EMAIL } from "./beta-access";
-import { buildAccessibleCampaignWhere, canManageCampaign, getCampaignAccessFromRecord } from "./campaign-access";
+import { buildAccessibleCampaignWhere, buildManageableCampaignWhere, canEditCampaignDescription, canManageCampaign, getCampaignAccessFromRecord } from "./campaign-access";
 
 const portfolio = {
   id: "nuveca",
@@ -12,21 +12,30 @@ const portfolio = {
 const admin = { email: SHOPHUNTER_ADMIN_EMAIL, userId: "shophunter" };
 const customer = { email: "customer@example.com", userId: "customer" };
 
-test("platform admins can list and open the original portfolio as admins", () => {
-  const where = buildAccessibleCampaignWhere({ ...admin, campaignId: portfolio.id });
-  assert.equal(where.id, portfolio.id);
-  assert.ok(where.OR?.some((rule) => rule.userId === portfolio.userId));
-
-  const access = getCampaignAccessFromRecord({ ...admin, campaign: portfolio });
-  assert.equal(access?.role, "ADMIN");
-  assert.equal(canManageCampaign(access), false);
+test("platform admins can list and manage campaigns from any owner", () => {
+  assert.deepEqual(buildAccessibleCampaignWhere(admin), {});
+  for (const campaign of [portfolio, { ...portfolio, id: "another", userId: "another-owner" }]) {
+    const where = { id: campaign.id };
+    assert.deepEqual(buildAccessibleCampaignWhere({ ...admin, campaignId: campaign.id }), where);
+    assert.deepEqual(buildManageableCampaignWhere({ ...admin, campaignId: campaign.id }), where);
+    const access = getCampaignAccessFromRecord({ ...admin, campaign });
+    assert.equal(access?.role, "ADMIN");
+    assert.equal(canManageCampaign(access), true);
+    assert.equal(canEditCampaignDescription(access), true);
+  }
 });
 
-test("the portfolio grant does not extend to ordinary users or unrelated campaigns", () => {
-  const where = buildAccessibleCampaignWhere(customer);
-  assert.ok(where.OR?.every((rule) => rule.userId !== portfolio.userId));
+test("ordinary users and missing identities do not get admin permissions", () => {
+  assert.deepEqual(buildManageableCampaignWhere({ ...customer, campaignId: portfolio.id }), {
+    id: portfolio.id,
+    userId: customer.userId,
+  });
+  assert.deepEqual(buildManageableCampaignWhere({ ...admin, userId: "", campaignId: portfolio.id }), {
+    id: portfolio.id,
+    userId: "",
+  });
   assert.equal(getCampaignAccessFromRecord({ ...customer, campaign: portfolio }), null);
-  assert.equal(getCampaignAccessFromRecord({ ...admin, campaign: { ...portfolio, userId: "unrelated" } }), null);
+  assert.equal(getCampaignAccessFromRecord({ ...admin, userId: "", campaign: portfolio }), null);
 });
 
 test("owner and explicit client assignments still work", () => {
@@ -43,4 +52,6 @@ test("owner and explicit client assignments still work", () => {
   });
   assert.equal(shared?.role, "CLIENT");
   assert.equal(shared?.displayName, "Client view");
+  assert.equal(canManageCampaign(shared), false);
+  assert.equal(canEditCampaignDescription(shared), true);
 });

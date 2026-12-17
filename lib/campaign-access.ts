@@ -1,9 +1,6 @@
 import type { Prisma } from "../generated/prisma/client";
 import { canViewAnalytics } from "./beta-access";
 
-// The original RedLeads portfolio is shared with platform admins.
-const SHARED_ADMIN_PORTFOLIO_OWNER_ID = "cmmme08ty00003ojdfdy0xdv2";
-
 export type CampaignAccessRole = "OWNER" | "ADMIN" | "CLIENT";
 
 export type CampaignAccess = {
@@ -16,6 +13,22 @@ export function normalizeAccessEmail(email: string | null | undefined) {
   return String(email ?? "").trim().toLowerCase();
 }
 
+function isCampaignAdmin(userId: string, email: string | null | undefined) {
+  return Boolean(userId) && canViewAnalytics(email);
+}
+
+export function buildManageableCampaignWhere({
+  campaignId,
+  email,
+  userId,
+}: {
+  campaignId: string;
+  email?: string | null;
+  userId: string;
+}) {
+  return { id: campaignId, ...(isCampaignAdmin(userId, email) ? {} : { userId }) };
+}
+
 export function buildAccessibleCampaignWhere({
   campaignId,
   email,
@@ -25,6 +38,10 @@ export function buildAccessibleCampaignWhere({
   email: string | null | undefined;
   userId: string;
 }): Prisma.CampaignWhereInput {
+  if (isCampaignAdmin(userId, email)) {
+    return campaignId ? { id: campaignId } : {};
+  }
+
   const normalizedEmail = normalizeAccessEmail(email);
   const accessOr: Prisma.CampaignWhereInput[] = [
     {
@@ -40,10 +57,6 @@ export function buildAccessibleCampaignWhere({
         },
       },
     });
-  }
-
-  if (userId && userId !== SHARED_ADMIN_PORTFOLIO_OWNER_ID && canViewAnalytics(email)) {
-    accessOr.push({ userId: SHARED_ADMIN_PORTFOLIO_OWNER_ID });
   }
 
   return {
@@ -77,7 +90,7 @@ export function getCampaignAccessFromRecord({
     };
   }
 
-  if (userId && canViewAnalytics(email) && campaign.userId === SHARED_ADMIN_PORTFOLIO_OWNER_ID) {
+  if (isCampaignAdmin(userId, email)) {
     return {
       campaignId: campaign.id,
       displayName: campaign.name,
@@ -109,9 +122,9 @@ export function getCampaignDisplayName<T extends { name: string }>(
 }
 
 export function canEditCampaignDescription(access: Pick<CampaignAccess, "role"> | null) {
-  return access?.role === "OWNER" || access?.role === "CLIENT";
+  return canManageCampaign(access) || access?.role === "CLIENT";
 }
 
 export function canManageCampaign(access: Pick<CampaignAccess, "role"> | null) {
-  return access?.role === "OWNER";
+  return access?.role === "OWNER" || access?.role === "ADMIN";
 }

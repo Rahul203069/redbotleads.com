@@ -27,6 +27,7 @@ import {
 import { persistCampaignSemanticQueries } from "@/lib/campaign-semantic-queries";
 import {
   buildAccessibleCampaignWhere,
+  buildManageableCampaignWhere,
   canEditCampaignDescription,
   getCampaignAccessFromRecord,
 } from "@/lib/campaign-access";
@@ -573,23 +574,8 @@ export async function updateCampaign(formData: FormData): Promise<CampaignAction
   }
 
   try {
-    const existing = await prisma.campaign.findFirst({
-      where: {
-        id: campaignId,
-        userId: session.user.id,
-      },
-      select: { id: true },
-    });
-
-    if (!existing) {
-      return {
-        status: "error",
-        message: "Campaign not found.",
-      };
-    }
-
-    await prisma.campaign.update({
-      where: { id: campaignId },
+    const updated = await prisma.campaign.updateMany({
+      where: buildManageableCampaignWhere({ campaignId, email: session.user.email, userId: session.user.id }),
       data: {
         name: parsed.data.name,
         leadType: parsed.data.leadType,
@@ -603,6 +589,7 @@ export async function updateCampaign(formData: FormData): Promise<CampaignAction
         ...(semanticSearchScope ? { semanticSearchScope } : {}),
       },
     });
+    if (updated.count === 0) return { status: "error", message: "Campaign not found." };
   } catch (error) {
     console.error("Campaign update failed", error);
 
@@ -649,12 +636,13 @@ export async function manualSyncCampaign(formData: FormData): Promise<CampaignAc
 export async function getCampaignManualSemanticStatus(campaignId: string): Promise<ManualCampaignSemanticState> {
   const session = await auth();
 
-  if (!session?.user?.id || !isOwnerEmail(session.user.email)) {
+  if (!session?.user?.id || !canViewAnalytics(session.user.email)) {
     return unavailableManualSemanticState("You do not have permission to run this lead search.");
   }
 
   return getManualCampaignSemanticState({
     campaignId: String(campaignId ?? "").trim(),
+    email: session.user.email,
     userId: session.user.id,
   });
 }
@@ -662,7 +650,7 @@ export async function getCampaignManualSemanticStatus(campaignId: string): Promi
 export async function runNewCampaignSemanticOverride(campaignId: string): Promise<ManualCampaignSemanticActionResult> {
   const session = await auth();
 
-  if (!session?.user?.id || !isOwnerEmail(session.user.email)) {
+  if (!session?.user?.id || !canViewAnalytics(session.user.email)) {
     const state = unavailableManualSemanticState("You do not have permission to run this lead search.");
     return {
       status: "error",
@@ -672,10 +660,12 @@ export async function runNewCampaignSemanticOverride(campaignId: string): Promis
   }
 
   const normalizedCampaignId = String(campaignId ?? "").trim();
-  const currentState = await getManualCampaignSemanticState({
+  const access = {
     campaignId: normalizedCampaignId,
+    email: session.user.email,
     userId: session.user.id,
-  });
+  };
+  const currentState = await getManualCampaignSemanticState(access);
 
   if (currentState.status === "QUEUED" || currentState.status === "PROCESSING") {
     return {
@@ -699,10 +689,7 @@ export async function runNewCampaignSemanticOverride(campaignId: string): Promis
       queuedAt: new Date().toISOString(),
     });
 
-    const state = await getManualCampaignSemanticState({
-      campaignId: normalizedCampaignId,
-      userId: session.user.id,
-    });
+    const state = await getManualCampaignSemanticState(access);
 
     revalidatePath("/campaigns");
     revalidatePath(`/campaigns/${normalizedCampaignId}`);
@@ -716,10 +703,7 @@ export async function runNewCampaignSemanticOverride(campaignId: string): Promis
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : "The first semantic lead search could not be queued.";
-    const state = await getManualCampaignSemanticState({
-      campaignId: normalizedCampaignId,
-      userId: session.user.id,
-    });
+    const state = await getManualCampaignSemanticState(access);
 
     return {
       status: "error",
@@ -932,28 +916,10 @@ export async function deleteCampaign(formData: FormData): Promise<CampaignAction
   }
 
   try {
-    const existing = await prisma.campaign.findFirst({
-      where: {
-        id: campaignId,
-        userId: session.user.id,
-      },
-      select: {
-        id: true,
-      },
+    const deleted = await prisma.campaign.deleteMany({
+      where: buildManageableCampaignWhere({ campaignId, email: session.user.email, userId: session.user.id }),
     });
-
-    if (!existing) {
-      return {
-        status: "error",
-        message: "Campaign not found.",
-      };
-    }
-
-    await prisma.campaign.delete({
-      where: {
-        id: campaignId,
-      },
-    });
+    if (deleted.count === 0) return { status: "error", message: "Campaign not found." };
   } catch (error) {
     console.error("Campaign delete failed", error);
 

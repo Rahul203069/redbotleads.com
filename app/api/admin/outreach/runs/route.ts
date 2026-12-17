@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import type { Prisma } from "@/generated/prisma/client";
+import { buildManageableCampaignWhere } from "@/lib/campaign-access";
 import { isValidRedditUsername, normalizeRedditUsername, OUTREACH_MIN_SCORE } from "@/lib/outreach-core";
 import {
   buildOutreachLeadCreatedWhere,
@@ -23,7 +24,7 @@ const createRunSchema = z.object({
 
 export async function POST(request: Request) {
   const admin = await getOutreachAdmin();
-  if (!admin) return NextResponse.json({ error: "Owner access required." }, { status: 403 });
+  if (!admin) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
 
   const input = await parseJson(request);
   const parsed = createRunSchema.safeParse(input);
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
   if (!publicLeadsUrl) return NextResponse.json({ error: "The public leads link is invalid." }, { status: 400 });
 
   const campaign = await prisma.campaign.findFirst({
-    where: { id: parsed.data.campaignId, userId: admin.userId },
+    where: buildManageableCampaignWhere({ campaignId: parsed.data.campaignId, ...admin }),
     select: { id: true, outreachSettings: true },
   });
   if (!campaign) return NextResponse.json({ error: "Campaign not found." }, { status: 404 });
@@ -73,7 +74,10 @@ export async function POST(request: Request) {
   });
 
   const run = await prisma.$transaction(async (tx) => {
-    await tx.campaign.update({ where: { id: campaign.id }, data: { redditAccountId: redditAccount.id } });
+    await tx.campaign.updateMany({
+      where: { id: campaign.id, userId: admin.userId },
+      data: { redditAccountId: redditAccount.id },
+    });
     return tx.outreachRun.create({
       data: {
         userId: admin.userId,

@@ -1,3 +1,5 @@
+import { buildManageableCampaignWhere } from "./campaign-access";
+
 export const CAMPAIGN_SEMANTIC_RUN_TRIGGERS = ["DAILY_SEMANTIC", "HOURLY_SEMANTIC", "MANUAL_SEMANTIC"] as const;
 export const INITIAL_SEMANTIC_LOOKBACK_HOURS = 24;
 export const INITIAL_SEMANTIC_POST_MAX_AGE_HOURS = 24;
@@ -118,17 +120,16 @@ export function resolveManualCampaignSemanticState({
 
 export async function getManualCampaignSemanticState({
   campaignId,
+  email,
   userId,
 }: {
   campaignId: string;
+  email?: string | null;
   userId: string;
 }): Promise<ManualCampaignSemanticState> {
   const { prisma } = await import("@/lib/prisma");
   const campaign = await prisma.campaign.findFirst({
-    where: {
-      id: campaignId,
-      userId,
-    },
+    where: buildManageableCampaignWhere({ campaignId, email, userId }),
     select: {
       isActive: true,
       _count: {

@@ -7,6 +7,7 @@ import { DailyLeadsDateFilter } from "@/components/admin/daily-leads-date-filter
 import { CampaignActiveToggle } from "@/components/admin/campaign-active-toggle";
 import { CampaignNotificationsToggle } from "@/components/admin/campaign-notifications-toggle";
 import { CampaignRssPollingToggle } from "@/components/admin/campaign-rss-polling-toggle";
+import { CampaignTwitterScrapingControl } from "@/components/admin/campaign-twitter-scraping-control";
 import { CampaignDetailLiveSections } from "@/components/campaigns/campaign-detail-live-sections";
 import { CampaignLeadFilterLoadingProvider } from "@/components/campaigns/campaign-lead-filter-loading-provider";
 import { CampaignPublicViewStats } from "@/components/campaigns/campaign-public-view-stats";
@@ -45,6 +46,7 @@ import { getNextSemanticScanAt } from "@/lib/daily-semantic-schedule";
 import { prisma } from "@/lib/prisma";
 import { getPublicShareViewStats } from "@/lib/public-share-analytics";
 import { getSaasConfig } from "@/lib/saas-config";
+import { isTwitterScrapingConfigured } from "@/lib/twitter-query-input";
 import {
   addDaysToDateKey,
   BROWSER_TIME_ZONE_COOKIE,
@@ -340,6 +342,13 @@ export default async function CampaignDetailPage({
                   initialRssPollingEnabled={campaign.rssPollingEnabled}
                   presentation="page"
                   subredditCount={campaign.subreddits.length}
+                />
+                <CampaignTwitterScrapingControl
+                  campaignId={campaign.id}
+                  campaignName={displayName}
+                  initialEnabled={isTwitterScrapingConfigured(campaign)}
+                  isActive={campaign.isActive}
+                  presentation="page"
                 />
                 {sync?.status === "COMPLETED" || latestSemanticRun?.completedAt ? (
                   <Link className="w-full sm:w-auto" href={`/campaigns/${campaign.id}/analytics`}>

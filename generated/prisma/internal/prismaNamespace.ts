@@ -3332,6 +3332,8 @@ export type RedditAccountScalarFieldEnum = (typeof RedditAccountScalarFieldEnum)
 export const CampaignScalarFieldEnum = {
   enabledPlatforms: 'enabledPlatforms',
   xRepliesEnabled: 'xRepliesEnabled',
+  twitter_enabled: 'twitter_enabled',
+  twitter_queries: 'twitter_queries',
   id: 'id',
   userId: 'userId',
   name: 'name',
@@ -3902,19 +3904,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -3952,413 +3954,413 @@ export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof Json
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-
+    
 
 
 /**
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-
+    
 
 
 /**
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-
+    
 
 
 /**
  * Reference to a field of type 'NotifyChannel'
  */
 export type EnumNotifyChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyChannel'>
-
+    
 
 
 /**
  * Reference to a field of type 'NotifyChannel[]'
  */
 export type ListEnumNotifyChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyChannel[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-
+    
 
 
 /**
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'SaasAppMode'
  */
 export type EnumSaasAppModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SaasAppMode'>
-
+    
 
 
 /**
  * Reference to a field of type 'SaasAppMode[]'
  */
 export type ListEnumSaasAppModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SaasAppMode[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'SourcePlatform[]'
  */
 export type ListEnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'SourcePlatform'
  */
 export type EnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform'>
-
-
-
-/**
- * Reference to a field of type 'LeadType'
- */
-export type EnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType'>
-
-
-
-/**
- * Reference to a field of type 'LeadType[]'
- */
-export type ListEnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType[]'>
-
-
-
-/**
- * Reference to a field of type 'SourceMode'
- */
-export type EnumSourceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceMode'>
-
-
-
-/**
- * Reference to a field of type 'SourceMode[]'
- */
-export type ListEnumSourceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceMode[]'>
-
-
-
-/**
- * Reference to a field of type 'CampaignSemanticSearchScope'
- */
-export type EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSemanticSearchScope'>
-
-
-
-/**
- * Reference to a field of type 'CampaignSemanticSearchScope[]'
- */
-export type ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSemanticSearchScope[]'>
-
-
-
-/**
- * Reference to a field of type 'CampaignClientActivityEventType'
- */
-export type EnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType'>
-
-
-
-/**
- * Reference to a field of type 'CampaignClientActivityEventType[]'
- */
-export type ListEnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-
+    
 
 
 /**
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
 
+
+/**
+ * Reference to a field of type 'LeadType'
+ */
+export type EnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadType[]'
+ */
+export type ListEnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SourceMode'
+ */
+export type EnumSourceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceMode'>
+    
+
+
+/**
+ * Reference to a field of type 'SourceMode[]'
+ */
+export type ListEnumSourceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CampaignSemanticSearchScope'
+ */
+export type EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSemanticSearchScope'>
+    
+
+
+/**
+ * Reference to a field of type 'CampaignSemanticSearchScope[]'
+ */
+export type ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSemanticSearchScope[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CampaignClientActivityEventType'
+ */
+export type EnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType'>
+    
+
+
+/**
+ * Reference to a field of type 'CampaignClientActivityEventType[]'
+ */
+export type ListEnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType[]'>
+    
 
 
 /**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-
+    
 
 
 /**
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignInitialRssPollStatus'
  */
 export type EnumCampaignInitialRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignInitialRssPollStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignInitialRssPollStatus[]'
  */
 export type ListEnumCampaignInitialRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignInitialRssPollStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'SubredditRssPollSource'
  */
 export type EnumSubredditRssPollSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollSource'>
-
+    
 
 
 /**
  * Reference to a field of type 'SubredditRssPollSource[]'
  */
 export type ListEnumSubredditRssPollSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollSource[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'SubredditRssPollStatus'
  */
 export type EnumSubredditRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'SubredditRssPollStatus[]'
  */
 export type ListEnumSubredditRssPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubredditRssPollStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'LeadLabel'
  */
 export type EnumLeadLabelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadLabel'>
-
+    
 
 
 /**
  * Reference to a field of type 'LeadLabel[]'
  */
 export type ListEnumLeadLabelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadLabel[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'LeadIntentType'
  */
 export type EnumLeadIntentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadIntentType'>
-
+    
 
 
 /**
  * Reference to a field of type 'LeadIntentType[]'
  */
 export type ListEnumLeadIntentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadIntentType[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'BuyerStage'
  */
 export type EnumBuyerStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuyerStage'>
-
+    
 
 
 /**
  * Reference to a field of type 'BuyerStage[]'
  */
 export type ListEnumBuyerStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuyerStage[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignDailySemanticScanStatus'
  */
 export type EnumCampaignDailySemanticScanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignDailySemanticScanStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignDailySemanticScanStatus[]'
  */
 export type ListEnumCampaignDailySemanticScanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignDailySemanticScanStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignSyncStatus'
  */
 export type EnumCampaignSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignSyncStatus[]'
  */
 export type ListEnumCampaignSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignSyncStage'
  */
 export type EnumCampaignSyncStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStage'>
-
+    
 
 
 /**
  * Reference to a field of type 'CampaignSyncStage[]'
  */
 export type ListEnumCampaignSyncStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignSyncStage[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'SourceItemType'
  */
 export type EnumSourceItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceItemType'>
-
+    
 
 
 /**
  * Reference to a field of type 'SourceItemType[]'
  */
 export type ListEnumSourceItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceItemType[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'LeadStatus'
  */
 export type EnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'LeadStatus[]'
  */
 export type ListEnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'NotificationRecipientRole'
  */
 export type EnumNotificationRecipientRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationRecipientRole'>
-
+    
 
 
 /**
  * Reference to a field of type 'NotificationRecipientRole[]'
  */
 export type ListEnumNotificationRecipientRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationRecipientRole[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'NotifyStatus'
  */
 export type EnumNotifyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'NotifyStatus[]'
  */
 export type ListEnumNotifyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotifyStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachRunStatus'
  */
 export type EnumOutreachRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachRunStatus[]'
  */
 export type ListEnumOutreachRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachRunPostStatus'
  */
 export type EnumOutreachRunPostStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunPostStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachRunPostStatus[]'
  */
 export type ListEnumOutreachRunPostStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachRunPostStatus[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachMessageStage'
  */
 export type EnumOutreachMessageStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachMessageStage'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachMessageStage[]'
  */
 export type ListEnumOutreachMessageStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachMessageStage[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachAttemptStatus'
  */
 export type EnumOutreachAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachAttemptStatus'>
-
+    
 
 
 /**
  * Reference to a field of type 'OutreachAttemptStatus[]'
  */
 export type ListEnumOutreachAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutreachAttemptStatus[]'>
-
+    
 
 /**
  * Batch Payload for updateMany & deleteMany & createMany

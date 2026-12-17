@@ -20,6 +20,7 @@ import {
 import { CampaignActiveToggle } from "@/components/admin/campaign-active-toggle";
 import { ApplicationModeControl } from "@/components/admin/application-mode-control";
 import { CampaignRssPollingToggle } from "@/components/admin/campaign-rss-polling-toggle";
+import { CampaignTwitterScrapingControl } from "@/components/admin/campaign-twitter-scraping-control";
 import { DailySemanticOverrideButton } from "@/components/admin/daily-semantic-override-button";
 import { DailyRssIngestionControl } from "@/components/admin/daily-rss-ingestion-control";
 import { SaasSettingsDialog } from "@/components/admin/saas-settings-dialog";
@@ -35,6 +36,7 @@ import {
 } from "@/lib/openai-models";
 import { prisma } from "@/lib/prisma";
 import { getSaasConfig } from "@/lib/saas-config";
+import { isTwitterScrapingConfigured } from "@/lib/twitter-query-input";
 
 const STRONG_LEAD_SCORE = 80;
 const DAILY_REDDIT_ITEM_EMBEDDING_OPERATION = "daily_reddit_item_embedding";
@@ -113,6 +115,9 @@ export default async function AdminAnalyticsPage({
         leadType: true,
         isActive: true,
         rssPollingEnabled: true,
+        enabledPlatforms: true,
+        twitter_enabled: true,
+        twitter_queries: true,
         subreddits: true,
         createdAt: true,
         updatedAt: true,
@@ -407,6 +412,12 @@ export default async function AdminAnalyticsPage({
                           campaignName={campaign.name}
                           initialRssPollingEnabled={campaign.rssPollingEnabled}
                           subredditCount={campaign.subreddits.length}
+                        />
+                        <CampaignTwitterScrapingControl
+                          campaignId={campaign.id}
+                          campaignName={campaign.name}
+                          initialEnabled={isTwitterScrapingConfigured(campaign)}
+                          isActive={campaign.isActive}
                         />
                       </div>
 

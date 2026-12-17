@@ -221,6 +221,8 @@ export type RedditAccountScalarFieldEnum = (typeof RedditAccountScalarFieldEnum)
 export const CampaignScalarFieldEnum = {
   enabledPlatforms: 'enabledPlatforms',
   xRepliesEnabled: 'xRepliesEnabled',
+  twitter_enabled: 'twitter_enabled',
+  twitter_queries: 'twitter_queries',
   id: 'id',
   userId: 'userId',
   name: 'name',
@@ -791,19 +793,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

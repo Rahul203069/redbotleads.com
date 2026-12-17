@@ -336,6 +336,9 @@ model RedditAccount {
 model Campaign {
   enabledPlatforms SourcePlatform[] @default([REDDIT])
   xRepliesEnabled Boolean @default(false)
+  twitter_enabled Boolean @default(false)
+  // Array of { query: string, last_scraped_at: ISO timestamp string | null }.
+  twitter_queries Json @default("[]")
   id          String   @id @default(cuid())
   userId      String
   name        String

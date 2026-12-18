@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { addDaysToDateKey } from "@/lib/time-zone";
 
-// https://apify.com/xquik/x-tweet-scraper/pricing
-const SCRAPE_COST_PER_TWEET = 0.00015;
+// Estimated result rates for the current Apify Free–Silver tier.
+const SCRAPE_COST_PER_TWEET = { kaito: 0.00014, xquik: 0.00015 };
 
 type DailyCount = { day: string; count: number };
 
 export type TwitterSpendData = {
-  tweets: DailyCount[];
+  tweets: (DailyCount & { provider: string | null })[];
   classifications: (DailyCount & { model: string })[];
   modelCosts: { model: string; averageCostUsd: number | null }[];
 };
@@ -34,12 +34,14 @@ function formatSpend(value: number) {
 
 function summarizeSpend(data: TwitterSpendData, today: string) {
   const modelCosts = new Map(data.modelCosts.map(({ model, averageCostUsd }) => [model, averageCostUsd]));
-  const tweetsByDay = new Map(data.tweets.map(({ day, count }) => [day, count]));
   const days: (Spend & { day: string })[] = [];
 
   for (let day = `${today.slice(0, 7)}-01`; day <= today; day = addDaysToDateKey(day, 1)) {
-    const tweets = tweetsByDay.get(day) ?? 0;
-    const spend = { ...emptySpend, day, tweets, scraping: tweets * SCRAPE_COST_PER_TWEET };
+    const spend = { ...emptySpend, day };
+    for (const entry of data.tweets.filter((entry) => entry.day === day)) {
+      spend.tweets += entry.count;
+      spend.scraping += entry.count * (entry.provider === "kaito" ? SCRAPE_COST_PER_TWEET.kaito : SCRAPE_COST_PER_TWEET.xquik);
+    }
     for (const classification of data.classifications.filter((entry) => entry.day === day)) {
       spend.classified += classification.count;
       const averageCost = modelCosts.get(classification.model);
@@ -163,9 +165,9 @@ export function CampaignTwitterSpendDialog({
               </div>
 
               <div className="space-y-2 rounded-xl border border-[#27272a] p-3 text-xs leading-5 text-[#a1a1aa]">
-                <p>Scraping rate <span className="font-medium text-white">$0.15 / 1,000 tweets</span> · Current classifier <span className="font-medium text-white">{currentModel}</span></p>
+                <p>Scraping rates <span className="font-medium text-white">Kaito $0.14 and Xquik $0.15 / 1,000 tweets</span> · Current classifier <span className="font-medium text-white">{currentModel}</span></p>
                 {classifiedModels.length > 0 ? <p>Models used this month <span className="font-medium text-white">{classifiedModels.join(", ")}</span></p> : null}
-                <p>Based on retained campaign tweets and completed Twitter classifications, using the average recorded classification cost for each model. Estimates may undercount duplicate deliveries, retries and deleted records. Apify platform fees and embeddings are excluded.</p>
+                <p>Based on retained campaign tweets and completed Twitter classifications, using the recorded source provider and average classification cost for each model. Estimates may undercount duplicate deliveries, retries and deleted records. Run fees, platform fees and embeddings are excluded.</p>
               </div>
             </>
           ) : (

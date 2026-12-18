@@ -22,12 +22,14 @@ export async function CampaignTwitterSpend({
     const [tweets, classifications, usage] = await Promise.all([
       // TwitterCandidate already records each campaign's unique scraped tweets.
       prisma.$queryRaw<TwitterSpendData["tweets"]>`
-        SELECT TO_CHAR(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE ${timeZone}, 'YYYY-MM-DD') AS "day",
+        SELECT TO_CHAR(("candidate"."createdAt" AT TIME ZONE 'UTC') AT TIME ZONE ${timeZone}, 'YYYY-MM-DD') AS "day",
+               "item"."collectionProvider" AS "provider",
                COUNT(*)::int AS "count"
-        FROM "TwitterCandidate"
-        WHERE "campaignId" = ${campaignId}
-          AND "createdAt" >= ${from} AND "createdAt" < ${now}
-        GROUP BY "day"
+        FROM "TwitterCandidate" "candidate"
+        JOIN "RedditItem" "item" ON "item"."id" = "candidate"."sourceItemId"
+        WHERE "candidate"."campaignId" = ${campaignId}
+          AND "candidate"."createdAt" >= ${from} AND "candidate"."createdAt" < ${now}
+        GROUP BY "day", "provider"
       `,
       prisma.$queryRaw<TwitterSpendData["classifications"]>`
         SELECT TO_CHAR(("ai"."createdAt" AT TIME ZONE 'UTC') AT TIME ZONE ${timeZone}, 'YYYY-MM-DD') AS "day",

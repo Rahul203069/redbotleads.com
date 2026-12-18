@@ -4,7 +4,7 @@ import { buildScheduledSemanticJobId } from "@/lib/semantic-job-id";
 
 import { markCampaignFailed, markCampaignQueued } from "./campaign-sync";
 import { createCampaignRun, markCampaignRunFailed } from "./campaign-runs";
-import { redisQueueTimeoutMs, workerRedisConnection } from "./config";
+import { redisQueueTimeoutMs, workerEnv, workerRedisConnection } from "./config";
 
 export const ingestionQueueName = "ingestion";
 export const embeddingQueueName = "embedding";
@@ -14,6 +14,7 @@ export const semanticPlaygroundQueueName = "semantic-playground";
 export const classificationQueueName = "classification";
 export const notificationsQueueName = "notifications";
 export const rssPollingQueueName = "rss-polling";
+export const twitterPollingQueueName = "twitter-polling";
 export const nuvecaRssPollingQueueName = "rss-polling-nuveca-first";
 
 export const initialIngestJobName = "INITIAL_INGEST";
@@ -21,6 +22,7 @@ export const dailyIngestJobName = "DAILY_INGEST";
 export const dailySemanticCampaignJobName = "DAILY_SEMANTIC_CAMPAIGN";
 export const semanticPlaygroundRunJobName = "SEMANTIC_PLAYGROUND_RUN";
 export const pollSubredditRssJobName = "POLL_SUBREDDIT_RSS";
+export const pollTwitterQueryJobName = "POLL_TWITTER_QUERY";
 export const matchCampaignRssPollRunJobName = "MATCH_CAMPAIGN_RSS_POLL_RUN";
 
 export type IngestionJobName = typeof initialIngestJobName | typeof dailyIngestJobName;
@@ -164,6 +166,55 @@ export const rssPollingQueue = new Queue(rssPollingQueueName, {
 export const nuvecaRssPollingQueue = new Queue(nuvecaRssPollingQueueName, {
   connection: workerRedisConnection,
 });
+
+export const twitterPollingQueue = new Queue(twitterPollingQueueName, {
+  connection: workerRedisConnection,
+});
+
+export async function enqueueManualTwitterCampaignPoll(campaignId: string) {
+  await withTimeout(
+    twitterPollingQueue.waitUntilReady(),
+    redisQueueTimeoutMs,
+    "Twitter queue readiness check",
+    "QUEUE_TIMEOUT",
+  );
+  const workersCount = await withTimeout(
+    twitterPollingQueue.getWorkersCount(),
+    redisQueueTimeoutMs,
+    "Twitter worker availability check",
+    "QUEUE_TIMEOUT",
+  );
+  if (workersCount < 1) {
+    throw new Error("No Twitter poller is connected right now.");
+  }
+
+  const existingId = await withTimeout(
+    twitterPollingQueue.getDeduplicationJobId(campaignId),
+    redisQueueTimeoutMs,
+    "Twitter job check",
+    "QUEUE_TIMEOUT",
+  );
+  if (existingId) return { status: "already_queued" as const };
+
+  const now = Math.floor(Date.now() / 1000);
+  await withTimeout(
+    twitterPollingQueue.add(pollTwitterQueryJobName, {
+      campaignId,
+      initialSince: Math.max(0, now - 3600),
+    }, {
+      jobId: `twitter-manual-${campaignId}-${Date.now()}`,
+      deduplication: { id: campaignId },
+      attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
+      backoff: { type: "fixed", delay: workerEnv.TWITTER_RETRY_DELAY_MS },
+      removeOnComplete: 500,
+      removeOnFail: 500,
+    }),
+    redisQueueTimeoutMs,
+    "Twitter job enqueue",
+    "QUEUE_TIMEOUT",
+  );
+  return { status: "queued" as const };
+}
 
 const LIVE_JOB_STATES = ["waiting", "active", "delayed", "prioritized"] as const;
 const REMOVABLE_JOB_STATES = ["waiting", "delayed", "prioritized", "paused"] as const;

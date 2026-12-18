@@ -20,7 +20,7 @@ const envSchema = z.object({
   REDDIT_RSS_RETRY_BACKOFF_MS: z.coerce.number().int().nonnegative().optional(),
   REDIS_QUEUE_TIMEOUT_MS: z.coerce.number().int().positive().optional(),
   TWITTER_JOB_ATTEMPTS: z.coerce.number().int().positive().default(3),
-  TWITTER_RETRY_DELAY_MS: z.coerce.number().int().positive().default(30000),
+  TWITTER_POLL_RETRY_DELAY_MS: z.coerce.number().int().positive().default(600000),
   WORKER_INGESTION_CONCURRENCY: z.coerce.number().int().positive().optional(),
   WORKER_EMBEDDING_CONCURRENCY: z.coerce.number().int().positive().optional(),
   WORKER_SEMANTIC_CONCURRENCY: z.coerce.number().int().positive().optional(),

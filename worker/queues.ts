@@ -205,7 +205,7 @@ export async function enqueueManualTwitterCampaignPoll(campaignId: string) {
       jobId: `twitter-manual-${campaignId}-${Date.now()}`,
       deduplication: { id: campaignId },
       attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
-      backoff: { type: "fixed", delay: workerEnv.TWITTER_RETRY_DELAY_MS },
+      backoff: { type: "fixed", delay: workerEnv.TWITTER_POLL_RETRY_DELAY_MS },
       removeOnComplete: 500,
       removeOnFail: 500,
     }),

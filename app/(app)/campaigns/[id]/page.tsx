@@ -108,70 +108,37 @@ export default async function CampaignDetailPage({
       : leadDateSelection.range.to.toISOString(),
   };
   const leadDateFilterKey = getLeadDateFilterKey(leadDateFilter);
-  const applicationConfig = await getSaasConfig();
-  const viewerAppMode = resolveViewerAppMode(applicationConfig.appMode, isAdminAccount);
   const selectedPeriodIsToday = isExactDateSelection(leadDateSelection, todayRange);
-  const isLiveTodayView = viewerAppMode === "LIVE" && selectedPeriodIsToday;
 
-  const campaign = await prisma.campaign.findFirst({
-    where: buildAccessibleCampaignWhere({
-      campaignId: id,
-      email: session.user.email,
-      userId: session.user.id,
-    }),
-    include: {
-      clientAccesses: {
-        where: {
-          normalizedEmail: String(session.user.email ?? "").trim().toLowerCase(),
-        },
-        select: {
-          displayName: true,
-          normalizedEmail: true,
-          createdAt: true,
-        },
-      },
-      leads: {
-        orderBy: {
-          createdAt: "desc",
-        },
-        include: {
-          ai: {
-            select: {
-              category: true,
-              summary: true,
-              painPoints: true,
-            },
+  const [applicationConfig, campaign] = await Promise.all([
+    getSaasConfig(),
+    prisma.campaign.findFirst({
+      where: buildAccessibleCampaignWhere({
+        campaignId: id,
+        email: session.user.email,
+        userId: session.user.id,
+      }),
+      include: {
+        clientAccesses: {
+          where: {
+            normalizedEmail: String(session.user.email ?? "").trim().toLowerCase(),
           },
-          sourceItem: true,
+          select: {
+            displayName: true,
+            normalizedEmail: true,
+            createdAt: true,
+          },
         },
+        semanticQueries: isAdminAccount ? {
+          orderBy: { createdAt: "asc" },
+          select: { id: true, queryText: true, category: true },
+        } : false,
       },
-      semanticQueries: {
-        orderBy: {
-          createdAt: "asc",
-        },
-        select: {
-          id: true,
-          queryText: true,
-          category: true,
-        },
-      },
-      sync: {
-        select: {
-          status: true,
-          stage: true,
-          message: true,
-          lastError: true,
-          queuedAt: true,
-          startedAt: true,
-          completedAt: true,
-          failedAt: true,
-          lastHeartbeat: true,
-          statsJson: true,
-          updatedAt: true,
-        },
-      },
-    },
-  });
+    }),
+  ]);
+
+  const viewerAppMode = resolveViewerAppMode(applicationConfig.appMode, isAdminAccount);
+  const isLiveTodayView = viewerAppMode === "LIVE" && selectedPeriodIsToday;
 
   if (!campaign) {
     notFound();
@@ -198,8 +165,12 @@ export default async function CampaignDetailPage({
     ? isCampaignClientTrialExpired(clientAccess.createdAt, visitStartedAt)
     : false;
 
-  const [sync, latestSemanticRun, manualSemanticState] = await Promise.all([
-    reconcileCampaignSyncState(campaign.id),
+  const syncPromise = reconcileCampaignSyncState(campaign.id);
+  const [
+    sync, latestSemanticRun, manualSemanticState, initialLeads, initialDiagnostics, publicViewStats,
+    initialNotificationHealth, notificationUser, initialLeadViewState, yesterdayStrongLeadCount,
+  ] = await Promise.all([
+    syncPromise,
     prisma.campaignRun.findFirst({
       where: {
         campaignId: campaign.id,
@@ -224,23 +195,9 @@ export default async function CampaignDetailPage({
           userId: session.user.id,
         })
       : Promise.resolve(null),
-  ]);
-  const latestSemanticRunAt = getLatestSemanticRunTimestamp(latestSemanticRun);
-  const semanticNextSyncAt = getNextSemanticScanAt();
-  const shouldWaitForTodaySync = shouldWaitForTodayDailySemanticSync({
-    latestSemanticRunAt,
-    selection: leadDateSelection,
-  });
-  const leadEmptyStateMode = campaign.isActive && !isLiveTodayView && shouldWaitForTodaySync
-    ? "WAITING"
-    : "NO_RESULTS";
-
-  const nextSync = campaign.isActive
-    ? formatDateTimeInTimeZone(semanticNextSyncAt, browserTimeZone)
-    : "Paused";
-  const [initialLeads, initialDiagnostics, publicViewStats, initialNotificationHealth, notificationUser, initialLeadViewState] = await Promise.all([
     getCampaignLeadViewsForUser({
       campaignId: campaign.id,
+      visibleOnly: true,
       ...(leadDateSelection.source === "dates"
         ? {
             dateRanges: leadDateSelection.ranges,
@@ -252,7 +209,7 @@ export default async function CampaignDetailPage({
       userId: session.user.id,
       email: session.user.email,
     }),
-    getCampaignInitialRssDiagnostics(campaign.id),
+    syncPromise.then(() => getCampaignInitialRssDiagnostics(campaign.id)),
     canManage ? getPublicShareViewStats(campaign.id) : Promise.resolve(null),
     isLiveTodayView
       ? getLiveNotificationHealth({
@@ -283,19 +240,33 @@ export default async function CampaignDetailPage({
           },
         })
       : Promise.resolve(null),
+    isAdminAccount
+      ? Promise.resolve(undefined)
+      : prisma.lead.count({
+          where: {
+            campaignId: campaign.id,
+            score: { gte: STRONG_LEAD_SCORE },
+            ai: { isNot: null },
+            createdAt: { gte: yesterdayRange.from, lt: yesterdayRange.to },
+          },
+        }),
   ]);
+  const latestSemanticRunAt = getLatestSemanticRunTimestamp(latestSemanticRun);
+  const semanticNextSyncAt = getNextSemanticScanAt();
+  const shouldWaitForTodaySync = shouldWaitForTodayDailySemanticSync({
+    latestSemanticRunAt,
+    selection: leadDateSelection,
+  });
+  const leadEmptyStateMode = campaign.isActive && !isLiveTodayView && shouldWaitForTodaySync
+    ? "WAITING"
+    : "NO_RESULTS";
+  const nextSync = campaign.isActive
+    ? formatDateTimeInTimeZone(semanticNextSyncAt, browserTimeZone)
+    : "Paused";
   const firstSyncAt = initialDiagnostics?.run.startedAt
     ?? initialDiagnostics?.run.queuedAt
     ?? campaign.createdAt.toISOString();
   const classifiedLeads = initialLeads.filter((lead) => lead.ai !== null && lead.score >= MIN_VISIBLE_LEAD_SCORE);
-  const yesterdayStrongLeadCount = isAdminAccount
-    ? undefined
-    : campaign.leads.filter((lead) =>
-        lead.ai !== null
-        && lead.score >= STRONG_LEAD_SCORE
-        && lead.createdAt >= yesterdayRange.from
-        && lead.createdAt < yesterdayRange.to,
-      ).length;
   const canExportLeads = isAdminAccount || canManage;
   const leadDateLabel = getLeadDateSelectionLabel(leadDateSelection, browserTimeZone);
 

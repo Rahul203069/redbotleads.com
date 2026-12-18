@@ -52,7 +52,7 @@ export async function getDailySubredditAnalytics({
   from: Date;
   to: Date;
 }) {
-  const [fetchedPostGroups, completedEmbeddings, rssEvents] = await Promise.all([
+  const [fetchedPostGroups, completedEmbeddings, rssEventGroups] = await Promise.all([
     prisma.sourceItem.groupBy({
       by: ["subreddit"],
       where: {
@@ -71,40 +71,26 @@ export async function getDailySubredditAnalytics({
         fetchedAt: true,
       },
     }),
-    prisma.sourceItemEmbedding.findMany({
-      where: {
-        createdAt: {
-          gte: from,
-          lt: to,
-        },
-        sourceItem: {
-          platform: "REDDIT",
-    type: "POST",
-        },
-      },
-      select: {
-        createdAt: true,
-        sourceItem: {
-          select: {
-            platform: true,
-            subreddit: true,
-          },
-        },
-      },
-    }),
-    prisma.subredditRssPollEvent.findMany({
+    prisma.$queryRaw<{ subreddit: string; count: number; latestEmbeddingAt: Date }[]>`
+      SELECT "item"."subreddit", COUNT(*)::int AS "count",
+        MAX("embedding"."createdAt") AS "latestEmbeddingAt"
+      FROM "RedditItemEmbedding" "embedding"
+      JOIN "RedditItem" "item" ON "item"."id" = "embedding"."redditItemId"
+      WHERE "embedding"."createdAt" >= ${from} AND "embedding"."createdAt" < ${to}
+        AND "item"."platform" = 'REDDIT' AND "item"."type" = 'POST'
+        AND "item"."subreddit" IS NOT NULL
+      GROUP BY "item"."subreddit"
+    `,
+    prisma.subredditRssPollEvent.groupBy({
+      by: ["subreddit", "status"],
       where: {
         requestedAt: {
           gte: from,
           lt: to,
         },
       },
-      select: {
-        subreddit: true,
-        status: true,
-        requestedAt: true,
-        queuedEmbeddings: true,
-      },
+      _count: { _all: true },
+      _sum: { queuedEmbeddings: true },
     }),
   ]);
 
@@ -120,27 +106,27 @@ export async function getDailySubredditAnalytics({
   }
 
   for (const embedding of completedEmbeddings) {
-    if (!embedding.sourceItem.subreddit) continue;
-    const subreddit = normalizeSubredditName(embedding.sourceItem.subreddit);
+    if (!embedding.subreddit) continue;
+    const subreddit = normalizeSubredditName(embedding.subreddit);
     const row = getOrCreateRow(rowsBySubreddit, subreddit);
 
-    row.embeddingsCompleted += 1;
-    row.latestEmbeddingAt = maxDate(row.latestEmbeddingAt, embedding.createdAt);
+    row.embeddingsCompleted += embedding.count;
+    row.latestEmbeddingAt = maxDate(row.latestEmbeddingAt, embedding.latestEmbeddingAt);
   }
 
-  for (const event of rssEvents) {
+  for (const event of rssEventGroups) {
     const subreddit = normalizeSubredditName(event.subreddit);
     const row = getOrCreateRow(rowsBySubreddit, subreddit);
 
     if (event.status !== "BACKOFF_SKIPPED") {
-      row.rssRequests += 1;
+      row.rssRequests += event._count._all;
     }
 
     if (event.status === "RATE_LIMIT_RETRYING" || event.status === "RATE_LIMITED" || event.status === "HTTP_ERROR" || event.status === "NETWORK_ERROR" || event.status === "NOT_FOUND") {
-      row.errorsAndRateLimits += 1;
+      row.errorsAndRateLimits += event._count._all;
     }
 
-    row.embeddingsQueued += event.queuedEmbeddings ?? 0;
+    row.embeddingsQueued += event._sum.queuedEmbeddings ?? 0;
   }
 
   const rows = Array.from(rowsBySubreddit.values()).sort((left, right) => {

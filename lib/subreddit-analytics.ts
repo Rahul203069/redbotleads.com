@@ -1,16 +1,40 @@
 import type { SubredditAnalyticsChartRow } from "@/components/campaigns/campaign-subreddit-analytics-charts";
+import { Prisma } from "@/generated/prisma/client";
+import { prisma } from "@/lib/prisma";
 
 export const MIN_VISIBLE_LEAD_SCORE = 40;
 
-export type SubredditAnalyticsLead = {
-  score: number;
-  label: "HIGH" | "MED" | "LOW";
-  createdAt: Date;
-  sourceItem: {
-    platform: "REDDIT" | "X";
-    subreddit: string | null;
-  };
+type SubredditLeadGroup = {
+  campaignId: string;
+  subreddit: string;
+  totalLeads: number;
+  highLeads: number;
+  medLeads: number;
+  lowLeads: number;
+  scoreTotal: number;
+  latestLeadAt: Date;
 };
+
+export async function getSubredditLeadGroups(campaignIds: string[]) {
+  if (campaignIds.length === 0) return [];
+
+  return prisma.$queryRaw<SubredditLeadGroup[]>`
+    SELECT "lead"."campaignId", "item"."subreddit",
+      COUNT(*)::int AS "totalLeads",
+      COUNT(*) FILTER (WHERE "lead"."score" >= 80)::int AS "highLeads",
+      COUNT(*) FILTER (WHERE "lead"."score" < 80 AND "lead"."label" = 'MED')::int AS "medLeads",
+      COUNT(*) FILTER (WHERE "lead"."label" = 'LOW')::int AS "lowLeads",
+      SUM("lead"."score")::double precision AS "scoreTotal",
+      MAX("lead"."createdAt") AS "latestLeadAt"
+    FROM "Lead" "lead"
+    JOIN "LeadAI" "ai" ON "ai"."leadId" = "lead"."id"
+    JOIN "RedditItem" "item" ON "item"."id" = "lead"."redditItemId"
+    WHERE "lead"."campaignId" IN (${Prisma.join(campaignIds)})
+      AND "lead"."score" >= ${MIN_VISIBLE_LEAD_SCORE}
+      AND "item"."platform" = 'REDDIT' AND "item"."subreddit" IS NOT NULL
+    GROUP BY "lead"."campaignId", "item"."subreddit"
+  `;
+}
 
 export type SubredditAnalyticsRow = SubredditAnalyticsChartRow & {
   averageScore: number | null;
@@ -30,7 +54,7 @@ export type SubredditAnalyticsSummary = {
 
 export function buildSubredditRows(
   subreddits: string[],
-  leads: SubredditAnalyticsLead[],
+  leadGroups: SubredditLeadGroup[],
 ): SubredditAnalyticsRow[] {
   const trackedSubreddits = Array.from(new Set(subreddits.map(normalizeSubreddit).filter(Boolean)));
   const rows = new Map<string, {
@@ -53,9 +77,8 @@ export function buildSubredditRows(
     });
   }
 
-  for (const lead of leads) {
-    if (lead.sourceItem.platform !== "REDDIT" || !lead.sourceItem.subreddit) continue;
-    const subreddit = normalizeSubreddit(lead.sourceItem.subreddit);
+  for (const group of leadGroups) {
+    const subreddit = normalizeSubreddit(group.subreddit);
 
     if (!subreddit) {
       continue;
@@ -70,15 +93,14 @@ export function buildSubredditRows(
       latestLeadAt: null,
     };
 
-    row.totalLeads += 1;
-    row.scoreTotal += lead.score;
-    const strong = lead.score >= 80;
-    row.highLeads += strong ? 1 : 0;
-    row.medLeads += !strong && lead.label === "MED" ? 1 : 0;
-    row.lowLeads += lead.label === "LOW" ? 1 : 0;
+    row.totalLeads += group.totalLeads;
+    row.scoreTotal += group.scoreTotal;
+    row.highLeads += group.highLeads;
+    row.medLeads += group.medLeads;
+    row.lowLeads += group.lowLeads;
     row.latestLeadAt =
-      !row.latestLeadAt || lead.createdAt.getTime() > row.latestLeadAt.getTime()
-        ? lead.createdAt
+      !row.latestLeadAt || group.latestLeadAt.getTime() > row.latestLeadAt.getTime()
+        ? group.latestLeadAt
         : row.latestLeadAt;
 
     rows.set(subreddit, row);

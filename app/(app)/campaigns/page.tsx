@@ -13,6 +13,7 @@ import {
   getCampaignDisplayName,
 } from "@/lib/campaign-access";
 import { prisma } from "@/lib/prisma";
+import { EMPTY_CAMPAIGN_LEAD_COUNTS, getCampaignLeadCountsById } from "@/lib/campaign-lead-counts";
 import { getSaasConfig } from "@/lib/saas-config";
 
 export default async function CampaignsPage() {
@@ -70,17 +71,6 @@ export default async function CampaignsPage() {
           normalizedEmail: true,
         },
       },
-      leads: {
-        select: {
-          label: true,
-          score: true,
-          ai: {
-            select: {
-              leadId: true,
-            },
-          },
-        },
-      },
       sync: {
         select: {
           status: true,
@@ -111,6 +101,7 @@ export default async function CampaignsPage() {
     },
   });
 
+  const leadCounts = await getCampaignLeadCountsById(campaigns.map((campaign) => campaign.id));
   const activeCount = campaigns.filter((campaign) => campaign.isActive).length;
   const subredditCount = new Set(campaigns.flatMap((campaign) => campaign.subreddits)).size;
   const canCreateCampaigns = isOwnerEmail(session.user.email);
@@ -180,7 +171,7 @@ export default async function CampaignsPage() {
           <div className="pt-4">
             <CampaignList
               campaigns={campaigns.map((campaign) => {
-                const classifiedLeads = campaign.leads.filter((lead) => lead.ai !== null);
+                const counts = leadCounts.get(campaign.id) ?? EMPTY_CAMPAIGN_LEAD_COUNTS;
                 const access = getCampaignAccessFromRecord({
                   campaign,
                   email: session.user.email,
@@ -194,8 +185,8 @@ export default async function CampaignsPage() {
                   leadType: campaign.leadType,
                   isActive: campaign.isActive,
                   description: campaign.description,
-                  strongLeads: classifiedLeads.filter((lead) => lead.score >= 80).length,
-                  partialLeads: classifiedLeads.filter((lead) => lead.score < 80).length,
+                  strongLeads: counts.strongLeads,
+                  partialLeads: counts.classifiedLeads - counts.strongLeads,
                   sync: getCampaignListSync(campaign.sync, campaign.runs[0] ?? null),
                 };
               })}

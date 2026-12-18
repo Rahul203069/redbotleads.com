@@ -44,6 +44,7 @@ export async function getCampaignLeadViewsForUser({
   from,
   to,
   userId,
+  visibleOnly = false,
 }: {
   campaignId: string;
   dateRanges?: DailyLeadDateRangeValue[];
@@ -51,6 +52,7 @@ export async function getCampaignLeadViewsForUser({
   from?: Date;
   to?: Date;
   userId: string;
+  visibleOnly?: boolean;
 }): Promise<CampaignLeadView[]> {
   const leadDateWhere = buildLeadDateWhere({ dateRanges, from, to });
   const campaign = await prisma.campaign.findFirst({
@@ -63,11 +65,17 @@ export async function getCampaignLeadViewsForUser({
       leads: {
         where: {
           ...leadDateWhere,
+          ...(visibleOnly ? { score: { gte: PUBLIC_CAMPAIGN_MIN_VISIBLE_LEAD_SCORE }, ai: { isNot: null } } : {}),
         },
         orderBy: {
           createdAt: "desc",
         },
-        include: {
+        select: {
+          id: true,
+          score: true,
+          label: true,
+          status: true,
+          createdAt: true,
           ai: {
             select: {
               intentType: true,
@@ -82,7 +90,7 @@ export async function getCampaignLeadViewsForUser({
             select: {
               platform: true,
               author: true,
-      type: true,
+              type: true,
               subreddit: true,
               title: true,
               description: true,
@@ -134,12 +142,18 @@ export async function getPublicCampaignLeadViews({
           score: {
             gte: PUBLIC_CAMPAIGN_MIN_VISIBLE_LEAD_SCORE,
           },
+          ai: { isNot: null },
           ...leadDateWhere,
         },
         orderBy: {
           createdAt: "desc",
         },
-        include: {
+        select: {
+          id: true,
+          score: true,
+          label: true,
+          status: true,
+          createdAt: true,
           ai: {
             select: {
               intentType: true,
@@ -154,7 +168,7 @@ export async function getPublicCampaignLeadViews({
             select: {
               platform: true,
               author: true,
-      type: true,
+              type: true,
               subreddit: true,
               title: true,
               description: true,

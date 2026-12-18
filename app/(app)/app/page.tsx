@@ -5,7 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
-import { Prisma } from "@/generated/prisma/client";
+import { EMPTY_CAMPAIGN_LEAD_COUNTS, getCampaignLeadCountsById } from "@/lib/campaign-lead-counts";
 import { WorkspaceLeadsTrendChart, type WorkspaceLeadsTrendRow } from "@/components/campaigns/workspace-leads-trend-chart";
 import { auth } from "@/lib/auth";
 import { canViewAnalytics } from "@/lib/beta-access";
@@ -289,13 +289,6 @@ async function AdminWorkspaceDashboard({
             updatedAt: true,
           },
         },
-        leads: {
-          select: {
-            score: true,
-            createdAt: true,
-            ai: { select: { id: true } },
-          },
-        },
       },
       orderBy: { updatedAt: "desc" },
     }),
@@ -338,19 +331,13 @@ async function AdminWorkspaceDashboard({
     }),
   ]);
 
+  const leadCounts = await getCampaignLeadCountsById(campaigns.map((campaign) => campaign.id), dayAgo);
   const activeCampaigns = campaigns.filter((campaign) => campaign.isActive).length;
   const syncsRunning = campaigns.filter(
     (campaign) => campaign.sync?.status === "QUEUED" || campaign.sync?.status === "PROCESSING",
   ).length;
   const failedSyncs = campaigns.filter((campaign) => campaign.sync?.status === "FAILED").length;
-  const newStrongLeads = campaigns.reduce(
-    (count, campaign) =>
-      count +
-      campaign.leads.filter(
-        (lead) => lead.ai && lead.score >= STRONG_LEAD_SCORE && lead.createdAt.getTime() >= dayAgo.getTime(),
-      ).length,
-    0,
-  );
+  const newStrongLeads = Array.from(leadCounts.values()).reduce((count, row) => count + row.newStrongLeads, 0);
 
   const upcomingSyncs = campaigns
     .filter((campaign) => campaign.isActive)
@@ -369,11 +356,12 @@ async function AdminWorkspaceDashboard({
   const topCampaigns = campaigns
     .map((campaign) => {
       const access = getCampaignAccessFromRecord({ campaign, email, userId });
+      const counts = leadCounts.get(campaign.id) ?? EMPTY_CAMPAIGN_LEAD_COUNTS;
       return {
         id: campaign.id,
         name: getCampaignDisplayName(campaign, access),
-        strongLeadCount: campaign.leads.filter((lead) => lead.ai && lead.score >= STRONG_LEAD_SCORE).length,
-        visibleLeadCount: campaign.leads.filter((lead) => lead.ai && lead.score >= MIN_VISIBLE_LEAD_SCORE).length,
+        strongLeadCount: counts.strongLeads,
+        visibleLeadCount: counts.visibleLeads,
       };
     })
     .sort(
@@ -619,29 +607,8 @@ async function getCampaignLeadCounts({
   campaignId: string;
   dayAgo: Date;
 }) {
-  const [counts] = await prisma.$queryRaw<Array<{
-    newStrongLeads: number;
-    visibleLeads: number;
-  }>>(
-    Prisma.sql`
-      SELECT
-        COUNT(*) FILTER (
-          WHERE "lead"."score" >= ${MIN_VISIBLE_LEAD_SCORE}
-            AND "ai"."leadId" IS NOT NULL
-        )::int AS "visibleLeads",
-        COUNT(*) FILTER (
-          WHERE "lead"."score" >= ${STRONG_LEAD_SCORE}
-            AND "lead"."createdAt" >= ${dayAgo}
-            AND "ai"."leadId" IS NOT NULL
-        )::int AS "newStrongLeads"
-      FROM "Lead" "lead"
-      LEFT JOIN "LeadAI" "ai"
-        ON "ai"."leadId" = "lead"."id"
-      WHERE "lead"."campaignId" = ${campaignId}
-    `,
-  );
-
-  return counts ?? { newStrongLeads: 0, visibleLeads: 0 };
+  const counts = await getCampaignLeadCountsById([campaignId], dayAgo);
+  return counts.get(campaignId) ?? EMPTY_CAMPAIGN_LEAD_COUNTS;
 }
 
 async function getCampaignTrendAggregates({

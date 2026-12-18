@@ -1,5 +1,21 @@
 import { Prisma } from "@/generated/prisma/client";
 
+export function buildCampaignLeadCountsQuery(campaignIds: string[], recentSince?: Date) {
+  return Prisma.sql`
+    SELECT "lead"."campaignId",
+      COUNT(*)::int AS "classifiedLeads",
+      COUNT(*) FILTER (WHERE "lead"."score" >= 40)::int AS "visibleLeads",
+      COUNT(*) FILTER (WHERE "lead"."score" >= 80)::int AS "strongLeads",
+      ${recentSince
+        ? Prisma.sql`COUNT(*) FILTER (WHERE "lead"."score" >= 80 AND "lead"."createdAt" >= ${recentSince})::int`
+        : Prisma.sql`0::int`} AS "newStrongLeads"
+    FROM "Lead" "lead"
+    JOIN "LeadAI" "ai" ON "ai"."leadId" = "lead"."id"
+    WHERE "lead"."campaignId" IN (${Prisma.join(campaignIds)})
+    GROUP BY "lead"."campaignId"
+  `;
+}
+
 export type CampaignTrendQueryInput = {
   campaignId: string;
   from: Date;

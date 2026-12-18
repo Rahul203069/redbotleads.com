@@ -212,7 +212,7 @@ export function CampaignDetailLiveSections({
       try {
         const [latestSync, latestLeads, latestDiagnostics, latestNotificationHealth] = await Promise.all([
           getCampaignSyncStatuses([campaignId]),
-          getCampaignLeads(campaignId, leadDateFilter),
+          getCampaignLeads(campaignId, leadDateFilter, true),
           getCampaignInitialRssDiagnostics(campaignId),
           isLiveToday ? getCampaignNotificationHealth(campaignId) : Promise.resolve(null),
         ]);

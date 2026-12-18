@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { summarizeNotificationDeliveries } from "@/lib/notification-delivery-summary";
 import { SEMANTIC_CRON_PATHS } from "@/lib/semantic-cron-paths";
 import { addDaysToDateKey, getDateKeyInTimeZone, normalizeTimeZone } from "@/lib/time-zone";
@@ -35,6 +36,21 @@ export type DailyLeadTrendRow = {
   notStrongLeads: number;
   pendingClassifications: number;
   classificationFailures: number;
+};
+
+type DailyScanCount = {
+  day: string;
+  status: "MATCHED" | "NO_MATCH";
+  count: number;
+};
+
+type MatchedScanForMetrics = { campaignId: string; campaignRunId: string | null; sourceItemId: string; day: string };
+type MetricLead = {
+  campaignId: string;
+  sourceItemId: string;
+  score: number;
+  ai: { model: string | null } | null;
+  notifications: { campaignRunId: string | null; status: string }[];
 };
 
 export function parseDailyLeadsPage(value: string | number | undefined) {
@@ -210,7 +226,13 @@ export async function getDailyLeadAnalytics({
       : {}),
   };
 
-  const [cronRuns, campaignRuns, scanStatusCounts, matchedScansForMetrics, scans, trendScans] = await Promise.all([
+  const safeTimeZone = normalizeTimeZone(timeZone);
+  const scanScope = Prisma.sql`
+    "scan"."updatedAt" >= ${from} AND "scan"."updatedAt" < ${to}
+    ${campaignId ? Prisma.sql`AND "scan"."campaignId" = ${campaignId}` : Prisma.empty}
+    ${userId ? Prisma.sql`AND EXISTS (SELECT 1 FROM "Campaign" WHERE "id" = "scan"."campaignId" AND "userId" = ${userId})` : Prisma.empty}
+  `;
+  const [cronRuns, campaignRuns, dailyScanCounts, matchedScansForMetrics, scans, metricLeads] = await Promise.all([
     prisma.cronRun.findMany({
       where: {
         path: {
@@ -247,24 +269,20 @@ export async function getDailyLeadAnalytics({
       },
       take: 200,
     }),
-    prisma.campaignDailySemanticScan.groupBy({
-      where: scanWhere,
-      by: ["status"],
-      _count: {
-        _all: true,
-      },
-    }),
-    prisma.campaignDailySemanticScan.findMany({
-      where: {
-        ...scanWhere,
-        status: "MATCHED",
-      },
-      select: {
-        campaignId: true,
-        campaignRunId: true,
-        sourceItemId: true,
-      },
-    }),
+    prisma.$queryRaw<DailyScanCount[]>`
+      SELECT TO_CHAR(("scan"."updatedAt" AT TIME ZONE 'UTC') AT TIME ZONE ${safeTimeZone}, 'YYYY-MM-DD') AS "day",
+        "scan"."status", COUNT(*)::int AS "count"
+      FROM "CampaignDailySemanticScan" "scan"
+      WHERE ${scanScope}
+        ${semanticStatus === "ALL" ? Prisma.empty : Prisma.sql`AND "scan"."status"::text = ${semanticStatus}`}
+      GROUP BY "day", "scan"."status"
+    `,
+    prisma.$queryRaw<MatchedScanForMetrics[]>`
+      SELECT "scan"."campaignId", "scan"."campaignRunId", "scan"."redditItemId" AS "sourceItemId",
+        TO_CHAR(("scan"."updatedAt" AT TIME ZONE 'UTC') AT TIME ZONE ${safeTimeZone}, 'YYYY-MM-DD') AS "day"
+      FROM "CampaignDailySemanticScan" "scan"
+      WHERE ${scanScope} AND "scan"."status" = 'MATCHED'
+    `,
     prisma.campaignDailySemanticScan.findMany({
       where: scanWhere,
       include: {
@@ -307,18 +325,20 @@ export async function getDailyLeadAnalytics({
       skip,
       take: effectivePageSize,
     }),
-    prisma.campaignDailySemanticScan.findMany({
-      where: scanWhere,
-      select: {
-        campaignId: true,
-        sourceItemId: true,
-        status: true,
-        updatedAt: true,
-      },
-      orderBy: {
-        updatedAt: "asc",
-      },
-    }),
+    prisma.$queryRaw<MetricLead[]>`
+      SELECT "lead"."campaignId", "lead"."redditItemId" AS "sourceItemId", "lead"."score",
+        CASE WHEN "ai"."leadId" IS NOT NULL THEN JSONB_BUILD_OBJECT('model', "ai"."model") END AS "ai",
+        COALESCE("notifications"."items", '[]'::jsonb) AS "notifications"
+      FROM "CampaignDailySemanticScan" "scan"
+      JOIN "Lead" "lead" ON "lead"."campaignId" = "scan"."campaignId"
+        AND "lead"."redditItemId" = "scan"."redditItemId"
+      LEFT JOIN "LeadAI" "ai" ON "ai"."leadId" = "lead"."id"
+      LEFT JOIN LATERAL (
+        SELECT JSONB_AGG(JSONB_BUILD_OBJECT('campaignRunId', "notification"."campaignRunId", 'status', "notification"."status")) AS "items"
+        FROM "Notification" "notification" WHERE "notification"."leadId" = "lead"."id"
+      ) "notifications" ON TRUE
+      WHERE ${scanScope} AND "scan"."status" = 'MATCHED'
+    `,
   ]);
 
   const pageLeadPairs = scans
@@ -327,18 +347,18 @@ export async function getDailyLeadAnalytics({
       campaignId: scan.campaignId,
       sourceItemId: scan.sourceItemId,
     }));
-  const metricLeadPairs = matchedScansForMetrics.map((scan) => ({
-    campaignId: scan.campaignId,
-    sourceItemId: scan.sourceItemId,
-  }));
-  const [leads, metricLeads] = await Promise.all([
-    pageLeadPairs.length === 0
+  const leads = pageLeadPairs.length === 0
     ? []
     : await prisma.lead.findMany({
         where: {
           OR: pageLeadPairs,
         },
-        include: {
+        select: {
+          id: true,
+          campaignId: true,
+          sourceItemId: true,
+          score: true,
+          label: true,
           ai: {
             select: {
               category: true,
@@ -362,30 +382,7 @@ export async function getDailyLeadAnalytics({
             },
           },
         },
-      }),
-    metricLeadPairs.length === 0
-      ? []
-      : prisma.lead.findMany({
-          where: {
-            OR: metricLeadPairs,
-          },
-          include: {
-            ai: {
-              select: {
-                id: true,
-                model: true,
-              },
-            },
-            notifications: {
-              select: {
-              campaignRunId: true,
-              status: true,
-              recipientRole: true,
-            },
-            },
-          },
-        }),
-  ]);
+      });
   const leadByPair = new Map(leads.map((lead) => [buildPairKey(lead.campaignId, lead.sourceItemId), lead]));
 
   const rows = scans.map((scan) => {
@@ -428,16 +425,16 @@ export async function getDailyLeadAnalytics({
     };
   });
 
-  const totalScans = scanStatusCounts.reduce((sum, entry) => sum + entry._count._all, 0);
-  const totalSemanticMatches =
-    scanStatusCounts.find((entry) => entry.status === "MATCHED")?._count._all ?? 0;
+  const totalScans = dailyScanCounts.reduce((sum, entry) => sum + entry.count, 0);
+  const totalSemanticMatches = dailyScanCounts.reduce((sum, entry) => sum + (entry.status === "MATCHED" ? entry.count : 0), 0);
   const totalPages = Math.max(1, Math.ceil(totalScans / effectivePageSize));
   const metricLeadByPair = new Map(metricLeads.map((lead) => [buildPairKey(lead.campaignId, lead.sourceItemId), lead]));
   const trendRows = buildDailyLeadTrendRows({
     from,
     leadByPair: metricLeadByPair,
-    scans: trendScans,
-    timeZone,
+    scanCounts: dailyScanCounts,
+    matchedScans: semanticStatus === "NO_MATCH" ? [] : matchedScansForMetrics,
+    timeZone: safeTimeZone,
     to,
   });
   const matchedMetricRows = matchedScansForMetrics.map((scan) => {
@@ -521,7 +518,8 @@ const MAX_FILLED_TREND_DAYS = 90;
 function buildDailyLeadTrendRows({
   from,
   leadByPair,
-  scans,
+  scanCounts,
+  matchedScans,
   timeZone,
   to,
 }: {
@@ -534,12 +532,8 @@ function buildDailyLeadTrendRows({
     sourceItemId: string;
     score: number;
   }>;
-  scans: Array<{
-    campaignId: string;
-    sourceItemId: string;
-    status: "MATCHED" | "NO_MATCH";
-    updatedAt: Date;
-  }>;
+  scanCounts: DailyScanCount[];
+  matchedScans: MatchedScanForMetrics[];
   timeZone: string;
   to: Date;
 }) {
@@ -556,29 +550,30 @@ function buildDailyLeadTrendRows({
     }
   }
 
-  for (const scan of scans) {
-    const key = getDateKeyInTimeZone(scan.updatedAt, safeTimeZone);
+  for (const scan of scanCounts) {
+    const bucket = buckets.get(scan.day) ?? createTrendBucket(scan.day);
+    bucket.scanned += scan.count;
+    if (scan.status === "MATCHED") bucket.semanticMatches += scan.count;
+    buckets.set(scan.day, bucket);
+  }
+
+  for (const scan of matchedScans) {
+    const key = scan.day;
     const bucket = buckets.get(key) ?? createTrendBucket(key);
+    const lead = leadByPair.get(buildPairKey(scan.campaignId, scan.sourceItemId));
+    const classificationFailed = lead?.ai?.model === CLASSIFICATION_ERROR_MODEL;
+    const classified = Boolean(lead?.ai && !classificationFailed);
 
-    bucket.scanned += 1;
-
-    if (scan.status === "MATCHED") {
-      bucket.semanticMatches += 1;
-      const lead = leadByPair.get(buildPairKey(scan.campaignId, scan.sourceItemId));
-      const classificationFailed = lead?.ai?.model === CLASSIFICATION_ERROR_MODEL;
-      const classified = Boolean(lead?.ai && !classificationFailed);
-
-      if (classificationFailed) {
-        bucket.classificationFailures += 1;
-      } else if (classified && lead) {
-        if (lead.score >= DAILY_STRONG_LEAD_SCORE) {
-          bucket.strongLeads += 1;
-        } else {
-          bucket.notStrongLeads += 1;
-        }
+    if (classificationFailed) {
+      bucket.classificationFailures += 1;
+    } else if (classified && lead) {
+      if (lead.score >= DAILY_STRONG_LEAD_SCORE) {
+        bucket.strongLeads += 1;
       } else {
-        bucket.pendingClassifications += 1;
+        bucket.notStrongLeads += 1;
       }
+    } else {
+      bucket.pendingClassifications += 1;
     }
 
     buckets.set(key, bucket);

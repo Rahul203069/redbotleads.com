@@ -6,7 +6,7 @@ import { canViewAnalytics } from "@/lib/beta-access";
 import { prisma } from "@/lib/prisma";
 import {
   buildSubredditRows,
-  MIN_VISIBLE_LEAD_SCORE,
+  getSubredditLeadGroups,
   summarizeSubredditRows,
 } from "@/lib/subreddit-analytics";
 import { getSubredditDailyRssPollingStateMap } from "@/lib/subreddit-polling-settings";
@@ -53,28 +53,6 @@ export default async function AdminSubredditPerformancePage({
       id: true,
       name: true,
       subreddits: true,
-      leads: {
-        where: {
-          ai: {
-            isNot: null,
-          },
-          sourceItem: { platform: "REDDIT", subreddit: { not: null } },
-          score: {
-            gte: MIN_VISIBLE_LEAD_SCORE,
-          },
-        },
-        select: {
-          score: true,
-          label: true,
-          createdAt: true,
-          sourceItem: {
-            select: {
-              platform: true,
-              subreddit: true,
-            },
-          },
-        },
-      },
     },
     orderBy: {
       updatedAt: "desc",
@@ -90,9 +68,14 @@ export default async function AdminSubredditPerformancePage({
     );
   }
 
+  const leadGroups = await getSubredditLeadGroups(campaigns.map((campaign) => campaign.id));
+  const leadCountsByCampaign = new Map<string, number>();
+  for (const group of leadGroups) {
+    leadCountsByCampaign.set(group.campaignId, (leadCountsByCampaign.get(group.campaignId) ?? 0) + group.totalLeads);
+  }
   const rows = buildSubredditRows(
     campaigns.flatMap((campaign) => campaign.subreddits),
-    campaigns.flatMap((campaign) => campaign.leads),
+    leadGroups,
   );
   const summary = summarizeSubredditRows(rows);
   const affectedCampaignCounts = buildAffectedCampaignCounts(campaigns.map((campaign) => campaign.subreddits));
@@ -130,7 +113,7 @@ export default async function AdminSubredditPerformancePage({
         id: campaign.id,
         name: campaign.name,
         subreddits: campaign.subreddits,
-        leadsCount: campaign.leads.length,
+        leadsCount: leadCountsByCampaign.get(campaign.id) ?? 0,
       }))}
       rows={rows}
       pollingContext={{

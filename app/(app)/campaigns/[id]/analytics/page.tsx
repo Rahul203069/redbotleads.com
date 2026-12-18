@@ -10,7 +10,7 @@ import {
 } from "@/lib/campaign-access";
 import {
   buildSubredditRows,
-  MIN_VISIBLE_LEAD_SCORE,
+  getSubredditLeadGroups,
   summarizeSubredditRows,
 } from "@/lib/subreddit-analytics";
 import { prisma } from "@/lib/prisma";
@@ -52,28 +52,6 @@ export default async function CampaignAnalyticsPage({
           normalizedEmail: true,
         },
       },
-      leads: {
-        where: {
-          ai: {
-            isNot: null,
-          },
-          sourceItem: { platform: "REDDIT", subreddit: { not: null } },
-          score: {
-            gte: MIN_VISIBLE_LEAD_SCORE,
-          },
-        },
-        select: {
-          score: true,
-          label: true,
-          createdAt: true,
-          sourceItem: {
-            select: {
-              platform: true,
-              subreddit: true,
-            },
-          },
-        },
-      },
     },
   });
 
@@ -91,8 +69,11 @@ export default async function CampaignAnalyticsPage({
     notFound();
   }
 
-  const sync = await reconcileCampaignSyncState(campaign.id);
-  const rows = buildSubredditRows(campaign.subreddits, campaign.leads);
+  const [sync, leadGroups] = await Promise.all([
+    reconcileCampaignSyncState(campaign.id),
+    getSubredditLeadGroups([campaign.id]),
+  ]);
+  const rows = buildSubredditRows(campaign.subreddits, leadGroups);
   const summary = summarizeSubredditRows(rows);
   const displayName = getCampaignDisplayName(campaign, access);
 

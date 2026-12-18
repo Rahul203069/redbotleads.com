@@ -990,6 +990,7 @@ export async function getCampaignSyncStatuses(campaignIds: string[]) {
 export async function getCampaignLeads(
   campaignId: string,
   dateFilter?: CampaignLeadDateFilter,
+  visibleOnly = false,
 ) {
   const session = await auth();
 
@@ -1001,6 +1002,7 @@ export async function getCampaignLeads(
 
   return getCampaignLeadViewsForUser({
     campaignId,
+    visibleOnly,
     ...(selection.source === "dates"
       ? {
           dateRanges: selection.ranges,

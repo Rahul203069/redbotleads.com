@@ -73,6 +73,10 @@ type AnalyticsSearchParams = {
   priceModel?: string;
 };
 
+type LeadCounts = { leadCount: number; strongCount: number };
+type CampaignLeadCounts = LeadCounts & { userId: string; campaignId: string };
+const EMPTY_LEAD_COUNTS: LeadCounts = { leadCount: 0, strongCount: 0 };
+
 export default async function AdminAnalyticsPage({
   searchParams,
 }: {
@@ -89,12 +93,9 @@ export default async function AdminAnalyticsPage({
   }
 
   const params = await Promise.resolve(searchParams ?? {});
-  const saasConfig = await getSaasConfig();
-  const dailyRssPauseState = await getDailyRssPollerPauseState();
-  const selectedPriceModel = normalizeLeadScoringModel(params.priceModel ?? saasConfig.leadScoringModel);
-  const activeClassifierLabel = getLeadScoringModelLabel(saasConfig.leadScoringModel);
-
-  const [users, campaigns, leads, usageEvents, campaignRunCounts] = await Promise.all([
+  const [saasConfig, dailyRssPauseState, users, campaigns, leadCounts, usageEvents, campaignRunCounts] = await Promise.all([
+    getSaasConfig(),
+    getDailyRssPollerPauseState(),
     prisma.user.findMany({
       select: {
         id: true,
@@ -134,19 +135,18 @@ export default async function AdminAnalyticsPage({
         updatedAt: "desc",
       },
     }),
-    prisma.lead.findMany({
-      select: {
-        campaignId: true,
-        userId: true,
-        label: true,
-        score: true,
-        ai: {
-          select: {
-            model: true,
-          },
-        },
-      },
-    }),
+    prisma.$queryRaw<CampaignLeadCounts[]>`
+      SELECT "lead"."userId", "lead"."campaignId",
+        COUNT(*)::int AS "leadCount",
+        COUNT(*) FILTER (
+          WHERE "ai"."leadId" IS NOT NULL
+            AND "ai"."model" IS DISTINCT FROM 'semantic-threshold-filter'
+            AND "lead"."score" >= ${STRONG_LEAD_SCORE}
+        )::int AS "strongCount"
+      FROM "Lead" "lead"
+      LEFT JOIN "LeadAI" "ai" ON "ai"."leadId" = "lead"."id"
+      GROUP BY "lead"."userId", "lead"."campaignId"
+    `,
     prisma.aiUsageEvent.findMany({
       select: {
         userId: true,
@@ -167,9 +167,11 @@ export default async function AdminAnalyticsPage({
     }),
   ]);
 
+  const selectedPriceModel = normalizeLeadScoringModel(params.priceModel ?? saasConfig.leadScoringModel);
+  const activeClassifierLabel = getLeadScoringModelLabel(saasConfig.leadScoringModel);
   const campaignsByUser = groupBy(campaigns, (campaign) => campaign.userId);
-  const leadsByUser = groupBy(leads, (lead) => lead.userId);
-  const leadsByCampaign = groupBy(leads, (lead) => lead.campaignId);
+  const leadsByUser = sumLeadCounts(leadCounts, (counts) => counts.userId);
+  const leadsByCampaign = sumLeadCounts(leadCounts, (counts) => counts.campaignId);
   const userCostById = sumUsageCosts(usageEvents, selectedPriceModel, (event) => event.userId);
   const campaignCostById = sumUsageCosts(usageEvents, selectedPriceModel, (event) => event.campaignId);
   const runCostById = sumUsageCosts(usageEvents, selectedPriceModel, (event) => event.campaignRunId);
@@ -182,7 +184,7 @@ export default async function AdminAnalyticsPage({
     groupedSelectedUserCampaigns.find((item) => item.campaign.id === params.campaignId)?.campaign
     ?? groupedSelectedUserCampaigns[0]?.campaign
     ?? null;
-  const selectedCampaignLeads = selectedCampaign ? leadsByCampaign.get(selectedCampaign.id) ?? [] : [];
+  const selectedCampaignLeads = selectedCampaign ? leadsByCampaign.get(selectedCampaign.id) ?? EMPTY_LEAD_COUNTS : EMPTY_LEAD_COUNTS;
   const selectedCampaignRuns = selectedCampaign
     ? await prisma.campaignRun.findMany({
         where: {
@@ -199,7 +201,7 @@ export default async function AdminAnalyticsPage({
   const dailyIngestCost = usageEvents
     .filter((event) => event.operation === DAILY_REDDIT_ITEM_EMBEDDING_OPERATION)
     .reduce((sum, event) => sum + calculateDisplayCost(event, selectedPriceModel), 0);
-  const totalStrongLeads = leads.filter(isStrongClassifiedLead).length;
+  const totalStrongLeads = leadCounts.reduce((sum, counts) => sum + counts.strongCount, 0);
 
   return (
     <div className="space-y-6 text-[#ffffff]">
@@ -321,7 +323,7 @@ export default async function AdminAnalyticsPage({
             <div className="max-h-[760px] space-y-2 overflow-y-auto overscroll-contain pr-1">
               {users.map((user) => {
                 const userCampaigns = campaignsByUser.get(user.id) ?? [];
-                const userLeads = leadsByUser.get(user.id) ?? [];
+                const userLeads = leadsByUser.get(user.id) ?? EMPTY_LEAD_COUNTS;
                 const active = selectedUser?.id === user.id;
 
                 return (
@@ -349,7 +351,7 @@ export default async function AdminAnalyticsPage({
                         </div>
                         <div className="mt-3 grid grid-cols-3 gap-2">
                           <SmallStat label="Campaigns" value={userCampaigns.length} />
-                          <SmallStat label="Leads" value={userLeads.length} />
+                          <SmallStat label="Leads" value={userLeads.leadCount} />
                           <SmallStat label="Cost" value={formatCurrency(userCostById.get(user.id) ?? 0)} />
                         </div>
                       </div>
@@ -372,7 +374,7 @@ export default async function AdminAnalyticsPage({
             ) : (
               <div className="grid gap-3 2xl:grid-cols-2">
                 {groupedSelectedUserCampaigns.map(({ campaign, group }) => {
-                  const campaignLeads = leadsByCampaign.get(campaign.id) ?? [];
+                  const campaignLeads = leadsByCampaign.get(campaign.id) ?? EMPTY_LEAD_COUNTS;
                   const active = selectedCampaign?.id === campaign.id;
 
                   return (
@@ -437,8 +439,8 @@ export default async function AdminAnalyticsPage({
                         className="mt-4 grid grid-cols-4 gap-2 rounded-[14px] border border-white/[0.05] bg-black/20 p-3 transition-colors hover:bg-black/30"
                         href={buildAnalyticsHref({ campaignId: campaign.id, priceModel: selectedPriceModel, userId: campaign.userId })}
                       >
-                        <SmallStat label="Leads" value={campaignLeads.length} />
-                        <SmallStat label="Strong" value={campaignLeads.filter(isStrongClassifiedLead).length} />
+                        <SmallStat label="Leads" value={campaignLeads.leadCount} />
+                        <SmallStat label="Strong" value={campaignLeads.strongCount} />
                         <SmallStat label="Runs" value={runCountByCampaignId.get(campaign.id) ?? 0} />
                         <SmallStat label="Cost" value={formatCurrency(campaignCostById.get(campaign.id) ?? 0)} />
                       </Link>
@@ -488,8 +490,8 @@ export default async function AdminAnalyticsPage({
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  <MetricCard compact label="Total leads" value={String(selectedCampaignLeads.length)} />
-                  <MetricCard compact label="Strong leads" value={String(selectedCampaignLeads.filter(isStrongClassifiedLead).length)} />
+                  <MetricCard compact label="Total leads" value={String(selectedCampaignLeads.leadCount)} />
+                  <MetricCard compact label="Strong leads" value={String(selectedCampaignLeads.strongCount)} />
                   <MetricCard compact label="Tracked runs" value={String(runCountByCampaignId.get(selectedCampaign.id) ?? 0)} />
                   <MetricCard compact label="AI cost" value={formatCurrency(campaignCostById.get(selectedCampaign.id) ?? 0)} />
                 </div>
@@ -554,10 +556,27 @@ function groupBy<T>(items: T[], getKey: (item: T) => string) {
 
   for (const item of items) {
     const key = getKey(item);
-    grouped.set(key, [...(grouped.get(key) ?? []), item]);
+    const group = grouped.get(key);
+    if (group) group.push(item);
+    else grouped.set(key, [item]);
   }
 
   return grouped;
+}
+
+function sumLeadCounts(items: CampaignLeadCounts[], getKey: (item: CampaignLeadCounts) => string) {
+  const totals = new Map<string, LeadCounts>();
+
+  for (const item of items) {
+    const key = getKey(item);
+    const previous = totals.get(key) ?? EMPTY_LEAD_COUNTS;
+    totals.set(key, {
+      leadCount: previous.leadCount + item.leadCount,
+      strongCount: previous.strongCount + item.strongCount,
+    });
+  }
+
+  return totals;
 }
 
 function buildCampaignSubredditGroups<T extends {
@@ -721,10 +740,6 @@ function buildAnalyticsHref({
   params.set("priceModel", priceModel);
 
   return `/admin/analytics?${params.toString()}`;
-}
-
-function isStrongClassifiedLead(lead: { ai: { model: string | null } | null; label: string; score: number }) {
-  return Boolean(lead.ai && lead.ai.model !== "semantic-threshold-filter" && lead.score >= STRONG_LEAD_SCORE);
 }
 
 function formatCurrency(value: number) {

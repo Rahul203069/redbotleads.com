@@ -1,6 +1,7 @@
 "use client";
 
-import { formatSourceLocation } from "@/lib/source-item";
+import { formatSourceLocation, sourcePlatformName } from "@/lib/source-item";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
 
 import { CheckCircle2, ChevronDown, ChevronUp, ExternalLink, LoaderCircle, MessageSquareText, RotateCcw, Star, XCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -116,7 +117,7 @@ export function LiveLeadFeed({
     return (
       <div className="rounded-[22px] border border-dashed border-white/[0.12] bg-[#111111] px-5 py-12 text-center">
         <p className="text-[16px] font-bold text-white">Nothing waiting here</p>
-        <p className="mx-auto mt-2 max-w-md text-[13px] leading-5 text-[#9f9f9f]">New qualified Reddit opportunities will stay in this queue until you review them.</p>
+        <p className="mx-auto mt-2 max-w-md text-[13px] leading-5 text-[#9f9f9f]">New qualified opportunities will stay in this queue until you review them.</p>
       </div>
     );
   }
@@ -132,6 +133,7 @@ export function LiveLeadFeed({
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
+                    <LeadSourceBadge platform={lead.sourceItem.platform} />
                     <StatusBadge status={lead.status} />
                     {lead.isDemo ? <span className="rounded-full bg-[#1ed760]/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[#73f5a0]">Demo</span> : null}
                     <span className="rounded-full bg-[#1f1f1f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#d4d4d4]">{lead.campaign.name}</span>
@@ -170,7 +172,7 @@ export function LiveLeadFeed({
                     {lead.status !== "NEW" && lead.status !== "REVIEWED" ? <ActionButton disabled={pending} icon={RotateCcw} label="Reviewed" onClick={() => void changeStatus(lead, "REVIEWED")} /> : null}
                     {lead.sourceItem.url ? (
                       <a className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#1ed760] px-4 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0d160f] transition-colors hover:bg-[#3be477] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1ed760]/70" href={lead.sourceItem.url} onClick={() => void markReviewed(lead)} rel="noreferrer" target="_blank">
-                        <ExternalLink className="h-4 w-4" /> View Reddit
+                        <ExternalLink className="h-4 w-4" /> View on {sourcePlatformName(lead.sourceItem.platform)}
                       </a>
                     ) : null}
                   </div>

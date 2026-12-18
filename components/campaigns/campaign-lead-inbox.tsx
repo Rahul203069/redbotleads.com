@@ -1,6 +1,7 @@
 "use client";
 
 import { formatSourceLocation } from "@/lib/source-item";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
 
 import {
   AlertCircle,
@@ -258,7 +259,7 @@ export function CampaignLeadInbox({
           <InboxLoadingSkeleton />
         ) : shouldShowWaitingState ? (
           <InboxState
-            description={`Qualified opportunities will appear here after Reddit posts are matched and classified. Next sync: ${nextSyncLabel}.`}
+            description={`Qualified opportunities will appear here after posts are matched and classified. Next sync: ${nextSyncLabel}.`}
             icon={Clock3}
             title="Waiting for the next sync"
           />
@@ -429,6 +430,7 @@ function InboxLeadCard({
                 ) : isNewSinceVisit ? (
                   <FreshnessBadge icon={Clock3} label={isFirstVisit ? "New post" : "New post since last visit"} />
                 ) : null}
+                <LeadSourceBadge platform={lead.sourceItem.platform} />
                 <LeadCardBadge tone="neutral">{lead.sourceItem.type}</LeadCardBadge>
                 <LeadCardBadge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>
                   {lead.label}

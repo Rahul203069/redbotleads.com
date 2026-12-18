@@ -1,6 +1,7 @@
 "use client";
 
 import { formatSourceLocation } from "@/lib/source-item";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
 
 import { useState, type ReactNode } from "react";
 
@@ -46,6 +47,7 @@ function PublicLeadCard({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
+            <LeadSourceBadge platform={lead.sourceItem.platform} />
             <Badge tone="neutral">{lead.sourceItem.type}</Badge>
             <Badge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>{lead.label}</Badge>
             {lead.ai?.category ? <Badge tone="neutral">{lead.ai.category}</Badge> : null}

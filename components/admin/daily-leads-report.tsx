@@ -4,7 +4,8 @@ import Link from "next/link";
 import type React from "react";
 
 import { DailyLeadsTrendChart } from "@/components/admin/daily-leads-trend-chart";
-import { TrackedRedditLeadLink } from "@/components/campaigns/tracked-reddit-lead-link";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
+import { TrackedSourceLeadLink } from "@/components/campaigns/tracked-source-lead-link";
 import type { DailyLeadAnalytics } from "@/lib/daily-leads-analytics";
 import { formatDateTimeInTimeZone, normalizeTimeZone } from "@/lib/time-zone";
 
@@ -84,8 +85,8 @@ export function DailyLeadsReport({
                   {showOwner ? <Th>Owner</Th> : null}
                   <Th>Run</Th>
                   <Th>Scanned</Th>
-                  <Th>Subreddit</Th>
-                  <Th>Reddit item</Th>
+                  <Th>Source</Th>
+                  <Th>Source item</Th>
                   <Th>Semantic</Th>
                   <Th>LLM</Th>
                   <Th>Strength</Th>
@@ -107,7 +108,10 @@ export function DailyLeadsReport({
                       {row.campaignRunId ? <div className="mt-1 text-[10px] text-[#8f8f8f]">{shortId(row.campaignRunId)}</div> : null}
                     </Td>
                     <Td>{formatDateTime(row.scannedAt, timeZone)}</Td>
-                    <Td>{formatSourceLocation(row.sourceItem)}</Td>
+                    <Td>
+                      <LeadSourceBadge platform={row.sourceItem.platform} />
+                      <div className="mt-1 text-[11px] text-[#b3b3b3]">{formatSourceLocation(row.sourceItem)}</div>
+                    </Td>
                     <Td>
                       <div className="max-w-[360px]">
                         <div className="line-clamp-2 font-semibold text-[#ffffff]">{row.sourceItem.title || row.sourceItem.body || "Untitled post"}</div>
@@ -164,10 +168,11 @@ export function DailyLeadsReport({
                         {row.lead?.summary ? <div><span className="text-[#8f8f8f]">AI:</span> {row.lead.summary}</div> : null}
                         {row.notification?.error ? <div className="text-[#f3727f]">{row.notification.error}</div> : null}
                         {row.sourceItem.url ? (
-                          <TrackedRedditLeadLink
+                          <TrackedSourceLeadLink
                             campaignId={row.campaignId}
                             className="inline-flex min-h-11 items-center font-semibold text-[#1ed760] transition-colors hover:text-[#3be477] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffffff]"
                             leadId={row.lead?.id ?? null}
+                            platform={row.sourceItem.platform}
                             trackActivity={trackClientActivity}
                             url={row.sourceItem.url}
                           />

@@ -10,6 +10,11 @@ export function sourcePlatformName(platform: SourcePlatform): string {
   return platform === "X" ? "X" : "Reddit";
 }
 
+export function formatSourceItemKind(platform: SourcePlatform, type: "POST" | "COMMENT") {
+  const kind = type === "COMMENT" ? (platform === "X" ? "reply" : "comment") : "post";
+  return `${sourcePlatformName(platform)} ${kind}`;
+}
+
 export function formatSourceLocation(item: SourceItemContext): string {
   if (item.platform === "X") {
     return item.author ? `@${item.author.replace(/^@/, "")}` : "X";

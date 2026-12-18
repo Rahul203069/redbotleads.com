@@ -1,6 +1,7 @@
 "use client";
 
 import { formatSourceLocation } from "@/lib/source-item";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
 
 import { useState } from "react";
 import {
@@ -188,6 +189,7 @@ function ClassifiedLeadCard({ lead }: { lead: AdminClassifiedLead }) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
+            <LeadSourceBadge platform={lead.sourceItem.platform} />
             <LeadPill>{lead.sourceItem.type}</LeadPill>
             <LeadPill tone={lead.label === "HIGH" ? "good" : "neutral"}>{lead.label}</LeadPill>
             <LeadPill>{lead.status}</LeadPill>

@@ -1,6 +1,7 @@
 "use client";
 
 import { formatSourceLocation } from "@/lib/source-item";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
 
 import { useMemo, useState } from "react";
 import { Check, Clock3, Copy, LoaderCircle } from "lucide-react";
@@ -247,6 +248,7 @@ export function ClassifiedLeadsPanel({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
+                        <LeadSourceBadge platform={lead.sourceItem.platform} />
                         <Badge tone="neutral">{lead.sourceItem.type}</Badge>
                         <Badge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>{lead.label}</Badge>
                         <Badge tone="muted">{lead.status}</Badge>
@@ -445,7 +447,7 @@ function WaitingForNextSyncState({ nextSyncLabel }: { nextSyncLabel: string }) {
         Leads will start appearing after the next sync.
       </h3>
       <p className="mx-auto mt-3 max-w-xl text-[14px] leading-6 text-[#cbcbcb]">
-        Leads will appear here after Reddit posts are collected, matched, and scored during the scheduled run.
+        Leads will appear here after posts are collected, matched, and scored during the scheduled run.
       </p>
       <div className="mx-auto mt-5 w-full max-w-[300px] rounded-[16px] bg-[#121212] px-4 py-3 shadow-[rgb(18,18,18)_0px_1px_0px,rgb(124,124,124)_0px_0px_0px_1px_inset]">
         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">Next sync</p>

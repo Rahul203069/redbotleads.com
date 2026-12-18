@@ -1,5 +1,6 @@
 
-import { formatSourceLocation } from "@/lib/source-item";
+import { formatSourceItemKind, formatSourceLocation, sourcePlatformName } from "@/lib/source-item";
+import { LeadSourceBadge } from "@/components/campaigns/lead-source-badge";
 import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -54,7 +55,9 @@ export function ReadOnlyLiveLeadFeed({
   return (
     <div className="space-y-4">
       {leads.map((lead) => {
-        const redditContent = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim();
+        const sourceContent = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim();
+        const sourceKind = formatSourceItemKind(lead.sourceItem.platform, lead.sourceItem.type);
+        const sourceName = sourcePlatformName(lead.sourceItem.platform);
         const intentDetails = [
           lead.ai?.intentType ? { label: "Intent type", value: lead.ai.intentType } : null,
           lead.ai?.buyerStage ? { label: "Buyer stage", value: lead.ai.buyerStage } : null,
@@ -69,6 +72,7 @@ export function ReadOnlyLiveLeadFeed({
           >
             <div className="p-4 sm:p-5 lg:p-6">
               <div className="flex flex-wrap items-center gap-2">
+                <LeadSourceBadge platform={lead.sourceItem.platform} />
                 <StatusBadge status={lead.status} />
                 <MetaPill label={lead.campaign.name} strong />
                 <MetaPill label={`${formatSourceLocation(lead.sourceItem)}`} />
@@ -76,7 +80,7 @@ export function ReadOnlyLiveLeadFeed({
               </div>
 
               <h3 className="mt-4 text-[18px] font-bold leading-7 text-white [overflow-wrap:anywhere] sm:text-[20px]">
-                {lead.sourceItem.title || (lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Untitled post")}
+                {lead.sourceItem.title || (lead.sourceItem.platform === "X" && sourceContent) || sourceKind}
               </h3>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px]">
@@ -94,9 +98,9 @@ export function ReadOnlyLiveLeadFeed({
 
               <div className="mt-5 grid gap-4 border-t border-white/[0.08] pt-5">
                 <DetailBlock
-                  label={lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Reddit post"}
+                  label={sourceKind}
                   preserveWhitespace
-                  value={redditContent || "No Reddit content is available for this lead."}
+                  value={sourceContent || "No source content is available for this lead."}
                 />
 
                 <DetailBlock
@@ -128,7 +132,7 @@ export function ReadOnlyLiveLeadFeed({
                       target="_blank"
                     >
                       <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                      View Reddit
+                      View on {sourceName}
                     </a>
                   </div>
                 ) : null}
@@ -142,7 +146,8 @@ export function ReadOnlyLiveLeadFeed({
 }
 
 function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZone: string }) {
-  const redditContent = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim();
+  const sourceContent = lead.sourceItem.body?.trim() || lead.sourceItem.description?.trim();
+  const sourceKind = formatSourceItemKind(lead.sourceItem.platform, lead.sourceItem.type);
   const intentDetails = [
     lead.ai?.intentType ? { label: "Intent type", value: formatEnumLabel(lead.ai.intentType) } : null,
     lead.ai?.buyerStage ? { label: "Buyer stage", value: formatEnumLabel(lead.ai.buyerStage) } : null,
@@ -158,6 +163,7 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
+              <LeadSourceBadge platform={lead.sourceItem.platform} />
               <DailyBadge tone="neutral">{lead.sourceItem.type}</DailyBadge>
               <DailyBadge tone={lead.label === "HIGH" ? "good" : lead.label === "MED" ? "neutral" : "muted"}>
                 {lead.label}
@@ -166,7 +172,7 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
               {lead.ai?.category ? <DailyBadge tone="neutral">{formatEnumLabel(lead.ai.category)}</DailyBadge> : null}
             </div>
             <h3 className="mt-3 text-[16px] font-semibold leading-6 text-[#fdfdfd] [overflow-wrap:anywhere]">
-              {lead.sourceItem.title || (lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Untitled post")}
+              {lead.sourceItem.title || (lead.sourceItem.platform === "X" && sourceContent) || sourceKind}
             </h3>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
               <span>{formatSourceLocation(lead.sourceItem)}</span>
@@ -198,10 +204,10 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
 
         <div className="border-t border-white/8 pt-4">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
-            {lead.sourceItem.type === "COMMENT" ? "Reddit comment" : "Reddit post"}
+            {sourceKind}
           </p>
           <p className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-6 text-[#bdbdbd]">
-            {redditContent || "No Reddit content is available for this lead."}
+            {sourceContent || "No source content is available for this lead."}
           </p>
         </div>
 
@@ -227,7 +233,7 @@ function DailyReadOnlyLeadCard({ lead, timeZone }: { lead: LiveLeadView; timeZon
               target="_blank"
             >
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
-              View source
+              View on {sourcePlatformName(lead.sourceItem.platform)}
             </a>
           </div>
         ) : null}

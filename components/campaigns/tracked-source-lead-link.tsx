@@ -1,17 +1,20 @@
 "use client";
 
 import { sendCampaignClientActivity } from "@/components/campaigns/client-activity-tracker";
+import { sourcePlatformName, type SourcePlatform } from "@/lib/source-item";
 
-export function TrackedRedditLeadLink({
+export function TrackedSourceLeadLink({
   campaignId,
   className,
   leadId,
+  platform,
   trackActivity,
   url,
 }: {
   campaignId: string;
   className: string;
   leadId: string | null;
+  platform: SourcePlatform;
   trackActivity: boolean;
   url: string;
 }) {
@@ -20,7 +23,7 @@ export function TrackedRedditLeadLink({
       className={className}
       href={url}
       onClick={() => {
-        if (trackActivity && leadId) {
+        if (trackActivity && leadId && platform === "REDDIT") {
           sendCampaignClientActivity({
             campaignId,
             eventType: "REDDIT_LINK_CLICKED",
@@ -31,7 +34,7 @@ export function TrackedRedditLeadLink({
       rel="noreferrer"
       target="_blank"
     >
-      View on Reddit
+      View on {sourcePlatformName(platform)}
     </a>
   );
 }

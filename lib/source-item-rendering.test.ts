@@ -3,7 +3,9 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PublicCampaignLeadCards } from "../components/campaigns/public-campaign-lead-cards";
+import { ReadOnlyLiveLeadFeed } from "../components/live/read-only-live-lead-feed";
 import type { CampaignLeadView } from "./campaign-leads";
+import type { LiveLeadView } from "./live-leads";
 
 const lead: CampaignLeadView = {
   id: "lead", score: 85, label: "HIGH", status: "NEW",
@@ -20,11 +22,33 @@ test("shared lead cards render X replies without a Reddit label", () => {
   assert.match(markup, /@buyer/);
   assert.match(markup, /Looking for a CRM recommendation/);
   assert.match(markup, /https:\/\/x.com\/buyer\/status\/2082577277246972301/);
-  assert.doesNotMatch(markup, /r\/null|View on Reddit/);
+  assert.match(markup, /src="\/x-logo-white\.svg"/);
+  assert.match(markup, /X \(Twitter\)/);
+  assert.doesNotMatch(markup, /r\/null|View on Reddit|reddit-mark\.png/);
 });
 
 test("shared lead cards retain Reddit subreddit attribution", () => {
   const redditLead: CampaignLeadView = { ...lead, sourceItem: { ...lead.sourceItem, platform: "REDDIT", subreddit: "saas" } };
   const markup = renderToStaticMarkup(createElement(PublicCampaignLeadCards, { leads: [redditLead] }));
   assert.match(markup, /r\/saas/);
+  assert.match(markup, /src="\/reddit-mark\.png"/);
+  assert.doesNotMatch(markup, /x-logo-white\.svg/);
+});
+
+test("both history layouts show the Twitter logo and open the tweet as an X reply", () => {
+  const twitterLead: LiveLeadView = { ...lead, campaign: { id: "campaign", name: "Campaign" }, notes: null };
+  for (const appearance of ["default", "daily"] as const) {
+    const markup = renderToStaticMarkup(createElement(ReadOnlyLiveLeadFeed, {
+      appearance,
+      emptyDescription: "",
+      emptyTitle: "",
+      leads: [twitterLead],
+      timeZone: "UTC",
+    }));
+    assert.match(markup, /src="\/x-logo-white\.svg"/);
+    assert.match(markup, /X reply/);
+    assert.match(markup, /View on X/);
+    assert.match(markup, /Looking for a CRM recommendation/);
+    assert.doesNotMatch(markup, /Reddit comment|Reddit post|View on Reddit|reddit-mark\.png/);
+  }
 });

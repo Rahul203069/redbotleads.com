@@ -49,7 +49,7 @@ import { getNextSemanticScanAt } from "@/lib/daily-semantic-schedule";
 import { prisma } from "@/lib/prisma";
 import { getPublicShareViewStats } from "@/lib/public-share-analytics";
 import { getSaasConfig } from "@/lib/saas-config";
-import { getEditableTwitterQueries, hasRunnableTwitterQueries, isTwitterScrapingConfigured } from "@/lib/twitter-query-input";
+import { getEditableTwitterQueries, isTwitterScrapingConfigured } from "@/lib/twitter-query-input";
 import {
   addDaysToDateKey,
   BROWSER_TIME_ZONE_COOKIE,
@@ -333,7 +333,6 @@ export default async function CampaignDetailPage({
                 <CampaignTwitterRunButton
                   campaignId={campaign.id}
                   configured={isTwitterScrapingConfigured(campaign)}
-                  queriesReady={hasRunnableTwitterQueries(campaign.twitter_queries)}
                   isActive={campaign.isActive}
                 />
                 <CampaignTwitterSpend

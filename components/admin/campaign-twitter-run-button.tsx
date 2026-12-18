@@ -11,12 +11,10 @@ import { useToast } from "@/components/ui/use-toast";
 export function CampaignTwitterRunButton({
   campaignId,
   configured,
-  queriesReady,
   isActive,
 }: {
   campaignId: string;
   configured: boolean;
-  queriesReady: boolean;
   isActive: boolean;
 }) {
   const { toast } = useToast();
@@ -25,8 +23,6 @@ export function CampaignTwitterRunButton({
     ? "Enable Twitter scraping and add queries first."
     : !isActive
       ? "Resume the campaign to scrape Twitter."
-      : !queriesReady
-        ? "Shorten or split queries longer than 440 characters before scraping."
       : undefined;
 
   function run() {

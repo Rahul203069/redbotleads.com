@@ -110,7 +110,7 @@ export function CampaignTwitterQueriesDialog({
                 value={draft}
               />
               <p className="text-xs text-[#a1a1aa]" id={`${fieldId}-help`}>
-                Add or remove objects in twitter_queries. Each query can be up to 440 characters. New queries start with last_scraped_at: null. At least one query is required.
+                Add or remove objects in twitter_queries. New queries start with last_scraped_at: null. At least one query is required.
               </p>
               {error ? <p className="text-sm text-[#f7b4bc]" id={`${fieldId}-error`} role="alert">{error}</p> : null}
             </div>

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { canViewAnalytics } from "@/lib/beta-access";
 import { prisma } from "@/lib/prisma";
-import { hasRunnableTwitterQueries, hasStoredTwitterQueries, isTwitterScrapingConfigured, parseTwitterQueryInput } from "@/lib/twitter-query-input";
+import { hasStoredTwitterQueries, isTwitterScrapingConfigured, parseTwitterQueryInput } from "@/lib/twitter-query-input";
 import { enqueueManualTwitterCampaignPoll } from "@/worker/queues";
 
 export type EnableTwitterScrapingResult =
@@ -171,10 +171,6 @@ export async function runAdminTwitterScraping(campaignId: string): Promise<RunTw
     if (!isTwitterScrapingConfigured(campaign)) {
       return { status: "error", message: "Enable Twitter scraping and add queries for this campaign first." };
     }
-    if (!hasRunnableTwitterQueries(campaign.twitter_queries)) {
-      return { status: "error", message: "Shorten or split Twitter queries longer than 440 characters before scraping." };
-    }
-
     const result = await enqueueManualTwitterCampaignPoll(id);
     return result;
   } catch (error) {

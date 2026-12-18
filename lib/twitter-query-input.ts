@@ -1,22 +1,14 @@
 import { z } from "zod";
 
 export const TWITTER_QUERY_INPUT_MAX_BYTES = 64 * 1024;
-const MAX_STORED_QUERY_LENGTH = 512;
-// Xquik adds time and filter operators to each submitted search term.
-const MAX_INPUT_QUERY_LENGTH = 440;
 const storedTwitterQueries = z.array(z.looseObject({
-  query: z.string().trim().min(1).max(MAX_STORED_QUERY_LENGTH),
+  query: z.string().trim().min(1),
   last_scraped_at: z.iso.datetime({ offset: true }).nullable(),
 })).min(1);
 const importQueries = z.array(z.object({ query: z.string() }));
 
 export function hasStoredTwitterQueries(value: unknown) {
   return storedTwitterQueries.safeParse(value).success;
-}
-
-export function hasRunnableTwitterQueries(value: unknown) {
-  const parsed = storedTwitterQueries.safeParse(value);
-  return parsed.success && parsed.data.every(({ query }) => query.length <= MAX_INPUT_QUERY_LENGTH);
 }
 
 export function getEditableTwitterQueries(value: unknown): { query: string; last_scraped_at: string | null }[] {
@@ -52,8 +44,8 @@ function normalizeQueries(lines: string[]): TwitterQueryInputResult {
     if (/[\r\n]/.test(query)) {
       return { ok: false, message: `Query ${index + 1} must be on a single line.` };
     }
-    if (query.length > MAX_INPUT_QUERY_LENGTH) {
-      return { ok: false, message: `Query ${index + 1} is longer than ${MAX_INPUT_QUERY_LENGTH} characters. Shorten or split it for X search.` };
+    if (/^[\[\]{}],?$/.test(query) || /^"(?:query|twitter_queries|last_scraped_at)"\s*:/.test(query)) {
+      return { ok: false, message: `Query ${index + 1} looks like JSON syntax. Paste the complete JSON document instead.` };
     }
     queries.add(query);
   }
@@ -65,7 +57,10 @@ export function parseTwitterQueryInput(text: string, format: "text" | "json" = "
   if (new TextEncoder().encode(text).byteLength > TWITTER_QUERY_INPUT_MAX_BYTES) {
     return { ok: false, message: "Keep query lists under 64 KB." };
   }
-  if (format === "text") return normalizeQueries(text.split(/\r\n|[\r\n]/));
+  if (format === "text") {
+    if (/^[\s]*[\[{]/.test(text)) return parseTwitterQueryInput(text, "json");
+    return normalizeQueries(text.split(/\r\n|[\r\n]/));
+  }
 
   let value: unknown;
   try {

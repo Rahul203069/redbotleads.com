@@ -7,7 +7,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, Di
 import { addDaysToDateKey } from "@/lib/time-zone";
 
 // Estimated result rates for the current Apify Free–Silver tier.
-const SCRAPE_COST_PER_TWEET = { kaito: 0.00014, xquik: 0.00015 };
+const SCRAPE_COST_PER_TWEET = { knowten: 0.0003, kaito: 0.00014, xquik: 0.00015 };
 
 type DailyCount = { day: string; count: number };
 
@@ -40,7 +40,8 @@ function summarizeSpend(data: TwitterSpendData, today: string) {
     const spend = { ...emptySpend, day };
     for (const entry of data.tweets.filter((entry) => entry.day === day)) {
       spend.tweets += entry.count;
-      spend.scraping += entry.count * (entry.provider === "kaito" ? SCRAPE_COST_PER_TWEET.kaito : SCRAPE_COST_PER_TWEET.xquik);
+      const provider = entry.provider === "knowten" || entry.provider === "kaito" ? entry.provider : "xquik";
+      spend.scraping += entry.count * SCRAPE_COST_PER_TWEET[provider];
     }
     for (const classification of data.classifications.filter((entry) => entry.day === day)) {
       spend.classified += classification.count;
@@ -165,7 +166,7 @@ export function CampaignTwitterSpendDialog({
               </div>
 
               <div className="space-y-2 rounded-xl border border-[#27272a] p-3 text-xs leading-5 text-[#a1a1aa]">
-                <p>Scraping rates <span className="font-medium text-white">Kaito $0.14 and Xquik $0.15 / 1,000 tweets</span> · Current classifier <span className="font-medium text-white">{currentModel}</span></p>
+                <p>Scraping rates <span className="font-medium text-white">Knowten $0.30, Kaito $0.14 and Xquik $0.15 / 1,000 tweets</span> · Current classifier <span className="font-medium text-white">{currentModel}</span></p>
                 {classifiedModels.length > 0 ? <p>Models used this month <span className="font-medium text-white">{classifiedModels.join(", ")}</span></p> : null}
                 <p>Based on retained campaign tweets and completed Twitter classifications, using the recorded source provider and average classification cost for each model. Estimates may undercount duplicate deliveries, retries and deleted records. Run fees, platform fees and embeddings are excluded.</p>
               </div>

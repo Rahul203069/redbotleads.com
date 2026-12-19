@@ -143,6 +143,11 @@ export type CampaignSync = Prisma.CampaignSyncModel
  */
 export type SourceItem = Prisma.SourceItemModel
 /**
+ * Model SourceCandidate
+ * 
+ */
+export type SourceCandidate = Prisma.SourceCandidateModel
+/**
  * Model SourceItemEmbedding
  * 
  */

@@ -409,6 +409,7 @@ export const ModelName = {
   CampaignDailySemanticScan: 'CampaignDailySemanticScan',
   CampaignSync: 'CampaignSync',
   SourceItem: 'SourceItem',
+  SourceCandidate: 'SourceCandidate',
   SourceItemEmbedding: 'SourceItemEmbedding',
   Lead: 'Lead',
   LeadAI: 'LeadAI',
@@ -436,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "sourceItem" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
+    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2290,6 +2291,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SourceCandidate: {
+      payload: Prisma.$SourceCandidatePayload<ExtArgs>
+      fields: Prisma.SourceCandidateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SourceCandidateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SourceCandidateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>
+        }
+        findFirst: {
+          args: Prisma.SourceCandidateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SourceCandidateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>
+        }
+        findMany: {
+          args: Prisma.SourceCandidateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>[]
+        }
+        create: {
+          args: Prisma.SourceCandidateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>
+        }
+        createMany: {
+          args: Prisma.SourceCandidateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SourceCandidateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>[]
+        }
+        delete: {
+          args: Prisma.SourceCandidateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>
+        }
+        update: {
+          args: Prisma.SourceCandidateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>
+        }
+        deleteMany: {
+          args: Prisma.SourceCandidateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SourceCandidateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SourceCandidateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>[]
+        }
+        upsert: {
+          args: Prisma.SourceCandidateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceCandidatePayload>
+        }
+        aggregate: {
+          args: Prisma.SourceCandidateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSourceCandidate>
+        }
+        groupBy: {
+          args: Prisma.SourceCandidateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceCandidateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SourceCandidateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceCandidateCountAggregateOutputType> | number
+        }
+      }
+    }
     SourceItemEmbedding: {
       payload: Prisma.$SourceItemEmbeddingPayload<ExtArgs>
       fields: Prisma.SourceItemEmbeddingFieldRefs
@@ -3334,6 +3409,10 @@ export const CampaignScalarFieldEnum = {
   xRepliesEnabled: 'xRepliesEnabled',
   twitter_enabled: 'twitter_enabled',
   twitter_queries: 'twitter_queries',
+  linkedin_posts_enabled: 'linkedin_posts_enabled',
+  linkedin_post_queries: 'linkedin_post_queries',
+  linkedin_jobs_enabled: 'linkedin_jobs_enabled',
+  linkedin_job_queries: 'linkedin_job_queries',
   id: 'id',
   userId: 'userId',
   name: 'name',
@@ -3670,6 +3749,12 @@ export const SourceItemScalarFieldEnum = {
   description: 'description',
   body: 'body',
   author: 'author',
+  authorProfileUrl: 'authorProfileUrl',
+  authorEmail: 'authorEmail',
+  companyName: 'companyName',
+  companyLinkedinUrl: 'companyLinkedinUrl',
+  companyWebsite: 'companyWebsite',
+  companyEmail: 'companyEmail',
   url: 'url',
   createdUtc: 'createdUtc',
   fetchedAt: 'fetchedAt',
@@ -3680,6 +3765,18 @@ export const SourceItemScalarFieldEnum = {
 } as const
 
 export type SourceItemScalarFieldEnum = (typeof SourceItemScalarFieldEnum)[keyof typeof SourceItemScalarFieldEnum]
+
+
+export const SourceCandidateScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  sourceItemId: 'sourceItemId',
+  createdAt: 'createdAt',
+  nextDispatchAt: 'nextDispatchAt',
+  dispatchedAt: 'dispatchedAt'
+} as const
+
+export type SourceCandidateScalarFieldEnum = (typeof SourceCandidateScalarFieldEnum)[keyof typeof SourceCandidateScalarFieldEnum]
 
 
 export const SourceItemEmbeddingScalarFieldEnum = {
@@ -4482,6 +4579,7 @@ export type GlobalOmitConfig = {
   campaignDailySemanticScan?: Prisma.CampaignDailySemanticScanOmit
   campaignSync?: Prisma.CampaignSyncOmit
   sourceItem?: Prisma.SourceItemOmit
+  sourceCandidate?: Prisma.SourceCandidateOmit
   sourceItemEmbedding?: Prisma.SourceItemEmbeddingOmit
   lead?: Prisma.LeadOmit
   leadAI?: Prisma.LeadAIOmit

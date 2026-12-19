@@ -76,6 +76,7 @@ export const ModelName = {
   CampaignDailySemanticScan: 'CampaignDailySemanticScan',
   CampaignSync: 'CampaignSync',
   SourceItem: 'SourceItem',
+  SourceCandidate: 'SourceCandidate',
   SourceItemEmbedding: 'SourceItemEmbedding',
   Lead: 'Lead',
   LeadAI: 'LeadAI',
@@ -223,6 +224,10 @@ export const CampaignScalarFieldEnum = {
   xRepliesEnabled: 'xRepliesEnabled',
   twitter_enabled: 'twitter_enabled',
   twitter_queries: 'twitter_queries',
+  linkedin_posts_enabled: 'linkedin_posts_enabled',
+  linkedin_post_queries: 'linkedin_post_queries',
+  linkedin_jobs_enabled: 'linkedin_jobs_enabled',
+  linkedin_job_queries: 'linkedin_job_queries',
   id: 'id',
   userId: 'userId',
   name: 'name',
@@ -559,6 +564,12 @@ export const SourceItemScalarFieldEnum = {
   description: 'description',
   body: 'body',
   author: 'author',
+  authorProfileUrl: 'authorProfileUrl',
+  authorEmail: 'authorEmail',
+  companyName: 'companyName',
+  companyLinkedinUrl: 'companyLinkedinUrl',
+  companyWebsite: 'companyWebsite',
+  companyEmail: 'companyEmail',
   url: 'url',
   createdUtc: 'createdUtc',
   fetchedAt: 'fetchedAt',
@@ -569,6 +580,18 @@ export const SourceItemScalarFieldEnum = {
 } as const
 
 export type SourceItemScalarFieldEnum = (typeof SourceItemScalarFieldEnum)[keyof typeof SourceItemScalarFieldEnum]
+
+
+export const SourceCandidateScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  sourceItemId: 'sourceItemId',
+  createdAt: 'createdAt',
+  nextDispatchAt: 'nextDispatchAt',
+  dispatchedAt: 'dispatchedAt'
+} as const
+
+export type SourceCandidateScalarFieldEnum = (typeof SourceCandidateScalarFieldEnum)[keyof typeof SourceCandidateScalarFieldEnum]
 
 
 export const SourceItemEmbeddingScalarFieldEnum = {

@@ -20,11 +20,13 @@ enum LeadType {
 enum SourcePlatform {
   REDDIT
   X
+  LINKEDIN
 }
 
 enum SourceItemType {
   POST
   COMMENT
+  JOB
 
   @@map("RedditItemType")
 }
@@ -270,6 +272,12 @@ model RedditAccount {
 model Campaign {
   enabledPlatforms SourcePlatform[] @default([REDDIT])
   xRepliesEnabled Boolean @default(false)
+  twitter_enabled Boolean @default(false)
+  twitter_queries Json @default("[]")
+  linkedin_posts_enabled Boolean @default(false)
+  linkedin_post_queries Json @default("[]")
+  linkedin_jobs_enabled Boolean @default(false)
+  linkedin_job_queries Json @default("[]")
   id          String   @id @default(cuid())
   userId      String
   name        String
@@ -566,6 +574,12 @@ model SourceItem {
   description String?
   body       String?
   author     String?
+  authorProfileUrl String?
+  authorEmail String?
+  companyName String?
+  companyLinkedinUrl String?
+  companyWebsite String?
+  companyEmail String?
   url        String?
   createdUtc DateTime
   fetchedAt  DateTime       @default(now())

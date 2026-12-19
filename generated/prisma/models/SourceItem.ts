@@ -35,6 +35,12 @@ export type SourceItemMinAggregateOutputType = {
   description: string | null
   body: string | null
   author: string | null
+  authorProfileUrl: string | null
+  authorEmail: string | null
+  companyName: string | null
+  companyLinkedinUrl: string | null
+  companyWebsite: string | null
+  companyEmail: string | null
   url: string | null
   createdUtc: Date | null
   fetchedAt: Date | null
@@ -54,6 +60,12 @@ export type SourceItemMaxAggregateOutputType = {
   description: string | null
   body: string | null
   author: string | null
+  authorProfileUrl: string | null
+  authorEmail: string | null
+  companyName: string | null
+  companyLinkedinUrl: string | null
+  companyWebsite: string | null
+  companyEmail: string | null
   url: string | null
   createdUtc: Date | null
   fetchedAt: Date | null
@@ -73,6 +85,12 @@ export type SourceItemCountAggregateOutputType = {
   description: number
   body: number
   author: number
+  authorProfileUrl: number
+  authorEmail: number
+  companyName: number
+  companyLinkedinUrl: number
+  companyWebsite: number
+  companyEmail: number
   url: number
   createdUtc: number
   fetchedAt: number
@@ -95,6 +113,12 @@ export type SourceItemMinAggregateInputType = {
   description?: true
   body?: true
   author?: true
+  authorProfileUrl?: true
+  authorEmail?: true
+  companyName?: true
+  companyLinkedinUrl?: true
+  companyWebsite?: true
+  companyEmail?: true
   url?: true
   createdUtc?: true
   fetchedAt?: true
@@ -114,6 +138,12 @@ export type SourceItemMaxAggregateInputType = {
   description?: true
   body?: true
   author?: true
+  authorProfileUrl?: true
+  authorEmail?: true
+  companyName?: true
+  companyLinkedinUrl?: true
+  companyWebsite?: true
+  companyEmail?: true
   url?: true
   createdUtc?: true
   fetchedAt?: true
@@ -133,6 +163,12 @@ export type SourceItemCountAggregateInputType = {
   description?: true
   body?: true
   author?: true
+  authorProfileUrl?: true
+  authorEmail?: true
+  companyName?: true
+  companyLinkedinUrl?: true
+  companyWebsite?: true
+  companyEmail?: true
   url?: true
   createdUtc?: true
   fetchedAt?: true
@@ -226,6 +262,12 @@ export type SourceItemGroupByOutputType = {
   description: string | null
   body: string | null
   author: string | null
+  authorProfileUrl: string | null
+  authorEmail: string | null
+  companyName: string | null
+  companyLinkedinUrl: string | null
+  companyWebsite: string | null
+  companyEmail: string | null
   url: string | null
   createdUtc: Date
   fetchedAt: Date
@@ -267,6 +309,12 @@ export type SourceItemWhereInput = {
   description?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   body?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   author?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  authorProfileUrl?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  authorEmail?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyName?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyLinkedinUrl?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyWebsite?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyEmail?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   url?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   createdUtc?: Prisma.DateTimeFilter<"SourceItem"> | Date | string
   fetchedAt?: Prisma.DateTimeFilter<"SourceItem"> | Date | string
@@ -280,6 +328,7 @@ export type SourceItemWhereInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultListRelationFilter
   outreachRunPosts?: Prisma.OutreachRunPostListRelationFilter
   outreachAttempts?: Prisma.OutreachAttemptListRelationFilter
+  sourceCandidates?: Prisma.SourceCandidateListRelationFilter
 }
 
 export type SourceItemOrderByWithRelationInput = {
@@ -293,6 +342,12 @@ export type SourceItemOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   body?: Prisma.SortOrderInput | Prisma.SortOrder
   author?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorProfileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyName?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyLinkedinUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyWebsite?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrderInput | Prisma.SortOrder
   createdUtc?: Prisma.SortOrder
   fetchedAt?: Prisma.SortOrder
@@ -306,6 +361,7 @@ export type SourceItemOrderByWithRelationInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultOrderByRelationAggregateInput
   outreachRunPosts?: Prisma.OutreachRunPostOrderByRelationAggregateInput
   outreachAttempts?: Prisma.OutreachAttemptOrderByRelationAggregateInput
+  sourceCandidates?: Prisma.SourceCandidateOrderByRelationAggregateInput
 }
 
 export type SourceItemWhereUniqueInput = Prisma.AtLeast<{
@@ -323,6 +379,12 @@ export type SourceItemWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   body?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   author?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  authorProfileUrl?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  authorEmail?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyName?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyLinkedinUrl?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyWebsite?: Prisma.StringNullableFilter<"SourceItem"> | string | null
+  companyEmail?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   url?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   createdUtc?: Prisma.DateTimeFilter<"SourceItem"> | Date | string
   fetchedAt?: Prisma.DateTimeFilter<"SourceItem"> | Date | string
@@ -336,6 +398,7 @@ export type SourceItemWhereUniqueInput = Prisma.AtLeast<{
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultListRelationFilter
   outreachRunPosts?: Prisma.OutreachRunPostListRelationFilter
   outreachAttempts?: Prisma.OutreachAttemptListRelationFilter
+  sourceCandidates?: Prisma.SourceCandidateListRelationFilter
 }, "id" | "platform_externalId">
 
 export type SourceItemOrderByWithAggregationInput = {
@@ -349,6 +412,12 @@ export type SourceItemOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   body?: Prisma.SortOrderInput | Prisma.SortOrder
   author?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorProfileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyName?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyLinkedinUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyWebsite?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrderInput | Prisma.SortOrder
   createdUtc?: Prisma.SortOrder
   fetchedAt?: Prisma.SortOrder
@@ -375,6 +444,12 @@ export type SourceItemScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
   body?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
   author?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
+  authorProfileUrl?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
+  authorEmail?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
+  companyName?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
+  companyLinkedinUrl?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
+  companyWebsite?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
+  companyEmail?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
   url?: Prisma.StringNullableWithAggregatesFilter<"SourceItem"> | string | null
   createdUtc?: Prisma.DateTimeWithAggregatesFilter<"SourceItem"> | Date | string
   fetchedAt?: Prisma.DateTimeWithAggregatesFilter<"SourceItem"> | Date | string
@@ -395,6 +470,12 @@ export type SourceItemCreateInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -408,6 +489,7 @@ export type SourceItemCreateInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateInput = {
@@ -421,6 +503,12 @@ export type SourceItemUncheckedCreateInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -434,6 +522,7 @@ export type SourceItemUncheckedCreateInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUpdateInput = {
@@ -447,6 +536,12 @@ export type SourceItemUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -460,6 +555,7 @@ export type SourceItemUpdateInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateInput = {
@@ -473,6 +569,12 @@ export type SourceItemUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -486,6 +588,7 @@ export type SourceItemUncheckedUpdateInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemCreateManyInput = {
@@ -499,6 +602,12 @@ export type SourceItemCreateManyInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -519,6 +628,12 @@ export type SourceItemUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -539,6 +654,12 @@ export type SourceItemUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -569,6 +690,12 @@ export type SourceItemCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   body?: Prisma.SortOrder
   author?: Prisma.SortOrder
+  authorProfileUrl?: Prisma.SortOrder
+  authorEmail?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
+  companyLinkedinUrl?: Prisma.SortOrder
+  companyWebsite?: Prisma.SortOrder
+  companyEmail?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdUtc?: Prisma.SortOrder
   fetchedAt?: Prisma.SortOrder
@@ -589,6 +716,12 @@ export type SourceItemMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   body?: Prisma.SortOrder
   author?: Prisma.SortOrder
+  authorProfileUrl?: Prisma.SortOrder
+  authorEmail?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
+  companyLinkedinUrl?: Prisma.SortOrder
+  companyWebsite?: Prisma.SortOrder
+  companyEmail?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdUtc?: Prisma.SortOrder
   fetchedAt?: Prisma.SortOrder
@@ -608,6 +741,12 @@ export type SourceItemMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   body?: Prisma.SortOrder
   author?: Prisma.SortOrder
+  authorProfileUrl?: Prisma.SortOrder
+  authorEmail?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
+  companyLinkedinUrl?: Prisma.SortOrder
+  companyWebsite?: Prisma.SortOrder
+  companyEmail?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdUtc?: Prisma.SortOrder
   fetchedAt?: Prisma.SortOrder
@@ -650,6 +789,20 @@ export type EnumSourcePlatformFieldUpdateOperationsInput = {
 
 export type EnumSourceItemTypeFieldUpdateOperationsInput = {
   set?: $Enums.SourceItemType
+}
+
+export type SourceItemCreateNestedOneWithoutSourceCandidatesInput = {
+  create?: Prisma.XOR<Prisma.SourceItemCreateWithoutSourceCandidatesInput, Prisma.SourceItemUncheckedCreateWithoutSourceCandidatesInput>
+  connectOrCreate?: Prisma.SourceItemCreateOrConnectWithoutSourceCandidatesInput
+  connect?: Prisma.SourceItemWhereUniqueInput
+}
+
+export type SourceItemUpdateOneRequiredWithoutSourceCandidatesNestedInput = {
+  create?: Prisma.XOR<Prisma.SourceItemCreateWithoutSourceCandidatesInput, Prisma.SourceItemUncheckedCreateWithoutSourceCandidatesInput>
+  connectOrCreate?: Prisma.SourceItemCreateOrConnectWithoutSourceCandidatesInput
+  upsert?: Prisma.SourceItemUpsertWithoutSourceCandidatesInput
+  connect?: Prisma.SourceItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SourceItemUpdateToOneWithWhereWithoutSourceCandidatesInput, Prisma.SourceItemUpdateWithoutSourceCandidatesInput>, Prisma.SourceItemUncheckedUpdateWithoutSourceCandidatesInput>
 }
 
 export type SourceItemCreateNestedOneWithoutEmbeddingInput = {
@@ -719,6 +872,12 @@ export type SourceItemCreateWithoutSemanticPlaygroundResultsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -731,6 +890,7 @@ export type SourceItemCreateWithoutSemanticPlaygroundResultsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateWithoutSemanticPlaygroundResultsInput = {
@@ -744,6 +904,12 @@ export type SourceItemUncheckedCreateWithoutSemanticPlaygroundResultsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -756,6 +922,7 @@ export type SourceItemUncheckedCreateWithoutSemanticPlaygroundResultsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemCreateOrConnectWithoutSemanticPlaygroundResultsInput = {
@@ -785,6 +952,12 @@ export type SourceItemUpdateWithoutSemanticPlaygroundResultsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -797,6 +970,7 @@ export type SourceItemUpdateWithoutSemanticPlaygroundResultsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateWithoutSemanticPlaygroundResultsInput = {
@@ -810,6 +984,12 @@ export type SourceItemUncheckedUpdateWithoutSemanticPlaygroundResultsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -822,6 +1002,7 @@ export type SourceItemUncheckedUpdateWithoutSemanticPlaygroundResultsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemCreateWithoutDailySemanticScansInput = {
@@ -835,6 +1016,12 @@ export type SourceItemCreateWithoutDailySemanticScansInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -847,6 +1034,7 @@ export type SourceItemCreateWithoutDailySemanticScansInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateWithoutDailySemanticScansInput = {
@@ -860,6 +1048,12 @@ export type SourceItemUncheckedCreateWithoutDailySemanticScansInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -872,6 +1066,7 @@ export type SourceItemUncheckedCreateWithoutDailySemanticScansInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemCreateOrConnectWithoutDailySemanticScansInput = {
@@ -901,6 +1096,12 @@ export type SourceItemUpdateWithoutDailySemanticScansInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -913,6 +1114,7 @@ export type SourceItemUpdateWithoutDailySemanticScansInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateWithoutDailySemanticScansInput = {
@@ -926,6 +1128,12 @@ export type SourceItemUncheckedUpdateWithoutDailySemanticScansInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -935,6 +1143,151 @@ export type SourceItemUncheckedUpdateWithoutDailySemanticScansInput = {
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
+  outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
+}
+
+export type SourceItemCreateWithoutSourceCandidatesInput = {
+  id?: string
+  externalId: string
+  platform?: $Enums.SourcePlatform
+  collectionProvider?: string | null
+  type: $Enums.SourceItemType
+  subreddit?: string | null
+  title?: string | null
+  description?: string | null
+  body?: string | null
+  author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
+  url?: string | null
+  createdUtc: Date | string
+  fetchedAt?: Date | string
+  sourceMode?: $Enums.SourceMode
+  conversationExternalId?: string | null
+  parentExternalId?: string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
+  embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
+  outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+}
+
+export type SourceItemUncheckedCreateWithoutSourceCandidatesInput = {
+  id?: string
+  externalId: string
+  platform?: $Enums.SourcePlatform
+  collectionProvider?: string | null
+  type: $Enums.SourceItemType
+  subreddit?: string | null
+  title?: string | null
+  description?: string | null
+  body?: string | null
+  author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
+  url?: string | null
+  createdUtc: Date | string
+  fetchedAt?: Date | string
+  sourceMode?: $Enums.SourceMode
+  conversationExternalId?: string | null
+  parentExternalId?: string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
+  embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
+  outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+}
+
+export type SourceItemCreateOrConnectWithoutSourceCandidatesInput = {
+  where: Prisma.SourceItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.SourceItemCreateWithoutSourceCandidatesInput, Prisma.SourceItemUncheckedCreateWithoutSourceCandidatesInput>
+}
+
+export type SourceItemUpsertWithoutSourceCandidatesInput = {
+  update: Prisma.XOR<Prisma.SourceItemUpdateWithoutSourceCandidatesInput, Prisma.SourceItemUncheckedUpdateWithoutSourceCandidatesInput>
+  create: Prisma.XOR<Prisma.SourceItemCreateWithoutSourceCandidatesInput, Prisma.SourceItemUncheckedCreateWithoutSourceCandidatesInput>
+  where?: Prisma.SourceItemWhereInput
+}
+
+export type SourceItemUpdateToOneWithWhereWithoutSourceCandidatesInput = {
+  where?: Prisma.SourceItemWhereInput
+  data: Prisma.XOR<Prisma.SourceItemUpdateWithoutSourceCandidatesInput, Prisma.SourceItemUncheckedUpdateWithoutSourceCandidatesInput>
+}
+
+export type SourceItemUpdateWithoutSourceCandidatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  collectionProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumSourceItemTypeFieldUpdateOperationsInput | $Enums.SourceItemType
+  subreddit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
+  embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
+  outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+}
+
+export type SourceItemUncheckedUpdateWithoutSourceCandidatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  collectionProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumSourceItemTypeFieldUpdateOperationsInput | $Enums.SourceItemType
+  subreddit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
+  embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -951,6 +1304,12 @@ export type SourceItemCreateWithoutEmbeddingInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -963,6 +1322,7 @@ export type SourceItemCreateWithoutEmbeddingInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateWithoutEmbeddingInput = {
@@ -976,6 +1336,12 @@ export type SourceItemUncheckedCreateWithoutEmbeddingInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -988,6 +1354,7 @@ export type SourceItemUncheckedCreateWithoutEmbeddingInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemCreateOrConnectWithoutEmbeddingInput = {
@@ -1017,6 +1384,12 @@ export type SourceItemUpdateWithoutEmbeddingInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1029,6 +1402,7 @@ export type SourceItemUpdateWithoutEmbeddingInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateWithoutEmbeddingInput = {
@@ -1042,6 +1416,12 @@ export type SourceItemUncheckedUpdateWithoutEmbeddingInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1054,6 +1434,7 @@ export type SourceItemUncheckedUpdateWithoutEmbeddingInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemCreateWithoutLeadsInput = {
@@ -1067,6 +1448,12 @@ export type SourceItemCreateWithoutLeadsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -1079,6 +1466,7 @@ export type SourceItemCreateWithoutLeadsInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateWithoutLeadsInput = {
@@ -1092,6 +1480,12 @@ export type SourceItemUncheckedCreateWithoutLeadsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -1104,6 +1498,7 @@ export type SourceItemUncheckedCreateWithoutLeadsInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemCreateOrConnectWithoutLeadsInput = {
@@ -1133,6 +1528,12 @@ export type SourceItemUpdateWithoutLeadsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1145,6 +1546,7 @@ export type SourceItemUpdateWithoutLeadsInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateWithoutLeadsInput = {
@@ -1158,6 +1560,12 @@ export type SourceItemUncheckedUpdateWithoutLeadsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1170,6 +1578,7 @@ export type SourceItemUncheckedUpdateWithoutLeadsInput = {
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemCreateWithoutOutreachRunPostsInput = {
@@ -1183,6 +1592,12 @@ export type SourceItemCreateWithoutOutreachRunPostsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -1195,6 +1610,7 @@ export type SourceItemCreateWithoutOutreachRunPostsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateWithoutOutreachRunPostsInput = {
@@ -1208,6 +1624,12 @@ export type SourceItemUncheckedCreateWithoutOutreachRunPostsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -1220,6 +1642,7 @@ export type SourceItemUncheckedCreateWithoutOutreachRunPostsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemCreateOrConnectWithoutOutreachRunPostsInput = {
@@ -1249,6 +1672,12 @@ export type SourceItemUpdateWithoutOutreachRunPostsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1261,6 +1690,7 @@ export type SourceItemUpdateWithoutOutreachRunPostsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateWithoutOutreachRunPostsInput = {
@@ -1274,6 +1704,12 @@ export type SourceItemUncheckedUpdateWithoutOutreachRunPostsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1286,6 +1722,7 @@ export type SourceItemUncheckedUpdateWithoutOutreachRunPostsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemCreateWithoutOutreachAttemptsInput = {
@@ -1299,6 +1736,12 @@ export type SourceItemCreateWithoutOutreachAttemptsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -1311,6 +1754,7 @@ export type SourceItemCreateWithoutOutreachAttemptsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemUncheckedCreateWithoutOutreachAttemptsInput = {
@@ -1324,6 +1768,12 @@ export type SourceItemUncheckedCreateWithoutOutreachAttemptsInput = {
   description?: string | null
   body?: string | null
   author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
   url?: string | null
   createdUtc: Date | string
   fetchedAt?: Date | string
@@ -1336,6 +1786,7 @@ export type SourceItemUncheckedCreateWithoutOutreachAttemptsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
 }
 
 export type SourceItemCreateOrConnectWithoutOutreachAttemptsInput = {
@@ -1365,6 +1816,12 @@ export type SourceItemUpdateWithoutOutreachAttemptsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1377,6 +1834,7 @@ export type SourceItemUpdateWithoutOutreachAttemptsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
 }
 
 export type SourceItemUncheckedUpdateWithoutOutreachAttemptsInput = {
@@ -1390,6 +1848,12 @@ export type SourceItemUncheckedUpdateWithoutOutreachAttemptsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1402,6 +1866,7 @@ export type SourceItemUncheckedUpdateWithoutOutreachAttemptsInput = {
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
 }
 
 
@@ -1415,6 +1880,7 @@ export type SourceItemCountOutputType = {
   semanticPlaygroundResults: number
   outreachRunPosts: number
   outreachAttempts: number
+  sourceCandidates: number
 }
 
 export type SourceItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1423,6 +1889,7 @@ export type SourceItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   semanticPlaygroundResults?: boolean | SourceItemCountOutputTypeCountSemanticPlaygroundResultsArgs
   outreachRunPosts?: boolean | SourceItemCountOutputTypeCountOutreachRunPostsArgs
   outreachAttempts?: boolean | SourceItemCountOutputTypeCountOutreachAttemptsArgs
+  sourceCandidates?: boolean | SourceItemCountOutputTypeCountSourceCandidatesArgs
 }
 
 /**
@@ -1470,6 +1937,13 @@ export type SourceItemCountOutputTypeCountOutreachAttemptsArgs<ExtArgs extends r
   where?: Prisma.OutreachAttemptWhereInput
 }
 
+/**
+ * SourceItemCountOutputType without action
+ */
+export type SourceItemCountOutputTypeCountSourceCandidatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SourceCandidateWhereInput
+}
+
 
 export type SourceItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1482,6 +1956,12 @@ export type SourceItemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   description?: boolean
   body?: boolean
   author?: boolean
+  authorProfileUrl?: boolean
+  authorEmail?: boolean
+  companyName?: boolean
+  companyLinkedinUrl?: boolean
+  companyWebsite?: boolean
+  companyEmail?: boolean
   url?: boolean
   createdUtc?: boolean
   fetchedAt?: boolean
@@ -1495,6 +1975,7 @@ export type SourceItemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   semanticPlaygroundResults?: boolean | Prisma.SourceItem$semanticPlaygroundResultsArgs<ExtArgs>
   outreachRunPosts?: boolean | Prisma.SourceItem$outreachRunPostsArgs<ExtArgs>
   outreachAttempts?: boolean | Prisma.SourceItem$outreachAttemptsArgs<ExtArgs>
+  sourceCandidates?: boolean | Prisma.SourceItem$sourceCandidatesArgs<ExtArgs>
   _count?: boolean | Prisma.SourceItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sourceItem"]>
 
@@ -1509,6 +1990,12 @@ export type SourceItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   description?: boolean
   body?: boolean
   author?: boolean
+  authorProfileUrl?: boolean
+  authorEmail?: boolean
+  companyName?: boolean
+  companyLinkedinUrl?: boolean
+  companyWebsite?: boolean
+  companyEmail?: boolean
   url?: boolean
   createdUtc?: boolean
   fetchedAt?: boolean
@@ -1529,6 +2016,12 @@ export type SourceItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   description?: boolean
   body?: boolean
   author?: boolean
+  authorProfileUrl?: boolean
+  authorEmail?: boolean
+  companyName?: boolean
+  companyLinkedinUrl?: boolean
+  companyWebsite?: boolean
+  companyEmail?: boolean
   url?: boolean
   createdUtc?: boolean
   fetchedAt?: boolean
@@ -1549,6 +2042,12 @@ export type SourceItemSelectScalar = {
   description?: boolean
   body?: boolean
   author?: boolean
+  authorProfileUrl?: boolean
+  authorEmail?: boolean
+  companyName?: boolean
+  companyLinkedinUrl?: boolean
+  companyWebsite?: boolean
+  companyEmail?: boolean
   url?: boolean
   createdUtc?: boolean
   fetchedAt?: boolean
@@ -1558,7 +2057,7 @@ export type SourceItemSelectScalar = {
   rawJson?: boolean
 }
 
-export type SourceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "platform" | "collectionProvider" | "type" | "subreddit" | "title" | "description" | "body" | "author" | "url" | "createdUtc" | "fetchedAt" | "sourceMode" | "conversationExternalId" | "parentExternalId" | "rawJson", ExtArgs["result"]["sourceItem"]>
+export type SourceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "platform" | "collectionProvider" | "type" | "subreddit" | "title" | "description" | "body" | "author" | "authorProfileUrl" | "authorEmail" | "companyName" | "companyLinkedinUrl" | "companyWebsite" | "companyEmail" | "url" | "createdUtc" | "fetchedAt" | "sourceMode" | "conversationExternalId" | "parentExternalId" | "rawJson", ExtArgs["result"]["sourceItem"]>
 export type SourceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   leads?: boolean | Prisma.SourceItem$leadsArgs<ExtArgs>
   embedding?: boolean | Prisma.SourceItem$embeddingArgs<ExtArgs>
@@ -1566,6 +2065,7 @@ export type SourceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   semanticPlaygroundResults?: boolean | Prisma.SourceItem$semanticPlaygroundResultsArgs<ExtArgs>
   outreachRunPosts?: boolean | Prisma.SourceItem$outreachRunPostsArgs<ExtArgs>
   outreachAttempts?: boolean | Prisma.SourceItem$outreachAttemptsArgs<ExtArgs>
+  sourceCandidates?: boolean | Prisma.SourceItem$sourceCandidatesArgs<ExtArgs>
   _count?: boolean | Prisma.SourceItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SourceItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1580,6 +2080,7 @@ export type $SourceItemPayload<ExtArgs extends runtime.Types.Extensions.Internal
     semanticPlaygroundResults: Prisma.$CampaignSemanticPlaygroundResultPayload<ExtArgs>[]
     outreachRunPosts: Prisma.$OutreachRunPostPayload<ExtArgs>[]
     outreachAttempts: Prisma.$OutreachAttemptPayload<ExtArgs>[]
+    sourceCandidates: Prisma.$SourceCandidatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1592,6 +2093,12 @@ export type $SourceItemPayload<ExtArgs extends runtime.Types.Extensions.Internal
     description: string | null
     body: string | null
     author: string | null
+    authorProfileUrl: string | null
+    authorEmail: string | null
+    companyName: string | null
+    companyLinkedinUrl: string | null
+    companyWebsite: string | null
+    companyEmail: string | null
     url: string | null
     createdUtc: Date
     fetchedAt: Date
@@ -1999,6 +2506,7 @@ export interface Prisma__SourceItemClient<T, Null = never, ExtArgs extends runti
   semanticPlaygroundResults<T extends Prisma.SourceItem$semanticPlaygroundResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$semanticPlaygroundResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignSemanticPlaygroundResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outreachRunPosts<T extends Prisma.SourceItem$outreachRunPostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$outreachRunPostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutreachRunPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outreachAttempts<T extends Prisma.SourceItem$outreachAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$outreachAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutreachAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sourceCandidates<T extends Prisma.SourceItem$sourceCandidatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$sourceCandidatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SourceCandidatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2038,6 +2546,12 @@ export interface SourceItemFieldRefs {
   readonly description: Prisma.FieldRef<"SourceItem", 'String'>
   readonly body: Prisma.FieldRef<"SourceItem", 'String'>
   readonly author: Prisma.FieldRef<"SourceItem", 'String'>
+  readonly authorProfileUrl: Prisma.FieldRef<"SourceItem", 'String'>
+  readonly authorEmail: Prisma.FieldRef<"SourceItem", 'String'>
+  readonly companyName: Prisma.FieldRef<"SourceItem", 'String'>
+  readonly companyLinkedinUrl: Prisma.FieldRef<"SourceItem", 'String'>
+  readonly companyWebsite: Prisma.FieldRef<"SourceItem", 'String'>
+  readonly companyEmail: Prisma.FieldRef<"SourceItem", 'String'>
   readonly url: Prisma.FieldRef<"SourceItem", 'String'>
   readonly createdUtc: Prisma.FieldRef<"SourceItem", 'DateTime'>
   readonly fetchedAt: Prisma.FieldRef<"SourceItem", 'DateTime'>
@@ -2569,6 +3083,30 @@ export type SourceItem$outreachAttemptsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.OutreachAttemptScalarFieldEnum | Prisma.OutreachAttemptScalarFieldEnum[]
+}
+
+/**
+ * SourceItem.sourceCandidates
+ */
+export type SourceItem$sourceCandidatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SourceCandidate
+   */
+  select?: Prisma.SourceCandidateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SourceCandidate
+   */
+  omit?: Prisma.SourceCandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SourceCandidateInclude<ExtArgs> | null
+  where?: Prisma.SourceCandidateWhereInput
+  orderBy?: Prisma.SourceCandidateOrderByWithRelationInput | Prisma.SourceCandidateOrderByWithRelationInput[]
+  cursor?: Prisma.SourceCandidateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SourceCandidateScalarFieldEnum | Prisma.SourceCandidateScalarFieldEnum[]
 }
 
 /**

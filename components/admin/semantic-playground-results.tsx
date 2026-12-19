@@ -43,7 +43,7 @@ export type SemanticPlaygroundResultItem = {
   model: string | null;
   painPoints: string[];
   sourceItem: {
-    platform: "REDDIT" | "X";
+    platform: "REDDIT" | "X" | "LINKEDIN";
     author: string | null;
     body: string | null;
     createdUtc: string;

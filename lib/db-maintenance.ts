@@ -190,6 +190,13 @@ async function collectDryRunStats(
           FROM "Lead" "l"
           WHERE "l"."redditItemId" = "ri"."id"
         )
+        AND NOT EXISTS (
+          SELECT 1
+          FROM "TwitterCandidate" "tc"
+          WHERE "tc"."sourceItemId" = "ri"."id"
+            AND ("tc"."dispatchedAt" IS NULL OR "tc"."dispatchedAt" >= ${sourceItemCutoff}
+              OR ("ri"."platform" = 'LINKEDIN' AND "ri"."type" = 'JOB'))
+        )
     `,
   );
   stats.sourceItemRawJsonCleared = await queryCount(
@@ -270,6 +277,13 @@ async function runCleanupBatches(
             SELECT 1
             FROM "Lead" "l"
             WHERE "l"."redditItemId" = "ri"."id"
+          )
+          AND NOT EXISTS (
+            SELECT 1
+            FROM "TwitterCandidate" "tc"
+            WHERE "tc"."sourceItemId" = "ri"."id"
+              AND ("tc"."dispatchedAt" IS NULL OR "tc"."dispatchedAt" >= ${sourceItemCutoff}
+                OR ("ri"."platform" = 'LINKEDIN' AND "ri"."type" = 'JOB'))
           )
         ORDER BY "ri"."fetchedAt" ASC
         LIMIT ${batchSize}

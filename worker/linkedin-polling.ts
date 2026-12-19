@@ -1,0 +1,111 @@
+import { createHash } from "node:crypto";
+import type { Job } from "bullmq";
+import { prisma } from "@/lib/prisma";
+import { linkedinJobQueriesSchema, linkedinPostQueriesSchema, linkedinQueryKey, type LinkedinQuery } from "@/lib/linkedin-query-input";
+import type { Prisma } from "../generated/prisma/client";
+import { workerEnv } from "./config";
+import { workerLogger } from "./logger";
+import { createHarvestClient, type LinkedinItem, type LinkedinKind } from "./harvest-linkedin";
+import type { TwitterPollingJobData } from "./queues";
+
+export const linkedinPostsFilter = { isActive: true, linkedin_posts_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
+export const linkedinJobsFilter = { isActive: true, linkedin_jobs_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
+
+function planBatches(entries: LinkedinQuery[], kind: LinkedinKind, until: number, initialSince: number) {
+  const groups = new Map<number, LinkedinQuery[]>();
+  const unique = new Map<string, LinkedinQuery>();
+  for (const entry of entries) {
+    const previous = unique.get(linkedinQueryKey(entry));
+    if (!previous || !entry.last_scraped_at || (previous.last_scraped_at && entry.last_scraped_at < previous.last_scraped_at)) {
+      unique.set(linkedinQueryKey(entry), entry);
+    }
+  }
+  for (const entry of unique.values()) {
+    const checkpoint = entry.last_scraped_at ? Math.floor(Date.parse(entry.last_scraped_at) / 1000) : null;
+    if (checkpoint !== null && checkpoint >= until) continue;
+    const since = checkpoint === null ? initialSince : Math.max(0, checkpoint - workerEnv.TWITTER_OVERLAP_SECONDS);
+    const list = groups.get(since) ?? [];
+    list.push(entry);
+    groups.set(since, list);
+  }
+  const size = kind === "posts" ? workerEnv.LINKEDIN_POST_BATCH_SIZE : 1;
+  return [...groups].flatMap(([since, list]) => Array.from({ length: Math.ceil(list.length / size) }, (_, index) => ({ since, entries: list.slice(index * size, (index + 1) * size) })));
+}
+
+async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entries: LinkedinQuery[], items: LinkedinItem[], complete: Set<string>, until: number) {
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Campaign" WHERE id = ${campaignId} FOR UPDATE`;
+    const campaign = await tx.campaign.findFirst({
+      where: { id: campaignId, ...(kind === "posts" ? linkedinPostsFilter : linkedinJobsFilter) },
+      select: { linkedin_post_queries: true, linkedin_job_queries: true },
+    });
+    if (!campaign) return { created: 0, pending: 0 };
+    const current = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : linkedinJobQueriesSchema.parse(campaign.linkedin_job_queries);
+    const eligible = entries.filter((entry) => current.some((value) => linkedinQueryKey(value) === linkedinQueryKey(entry) && value.last_scraped_at === entry.last_scraped_at));
+    const queries = new Set(eligible.map((entry) => entry.query));
+    const records = [...new Map(items.filter((item) => queries.has(item.query)).map((item) => [item.externalId, item])).values()]
+      .sort((one, two) => one.externalId.localeCompare(two.externalId));
+    await tx.sourceItem.createMany({ data: records.map(({ query: _query, rawJson, ...item }) => ({
+      ...item, rawJson: rawJson as Prisma.InputJsonValue, platform: "LINKEDIN", collectionProvider: "harvestapi",
+    })), skipDuplicates: true });
+    const sources = await tx.sourceItem.findMany({ where: { platform: "LINKEDIN", externalId: { in: records.map((record) => record.externalId) } }, select: { id: true } });
+    const inserted = await tx.sourceCandidate.createMany({ data: sources.map(({ id }) => ({ campaignId, sourceItemId: id,
+      ...(kind === "jobs" ? { dispatchedAt: new Date() } : {}),
+    })), skipDuplicates: true });
+    const completedKeys = new Set(eligible.filter((entry) => complete.has(entry.query)).map(linkedinQueryKey));
+    if (completedKeys.size > 0) {
+      const updated = current.map((entry) => completedKeys.has(linkedinQueryKey(entry))
+        && (!entry.last_scraped_at || Date.parse(entry.last_scraped_at) < until * 1000)
+        ? { ...entry, last_scraped_at: new Date(until * 1000).toISOString() } : entry);
+      await tx.campaign.update({ where: { id: campaignId }, data: kind === "posts"
+        ? { linkedin_post_queries: updated } : { linkedin_job_queries: updated } });
+    }
+    return { created: inserted.count, pending: eligible.length - completedKeys.size };
+  }, { timeout: 60_000 });
+}
+
+export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, kind: LinkedinKind, token: string, shutdown: AbortSignal) {
+  if (!("campaignId" in job.data)) return;
+  const data = job.data;
+  const campaign = await prisma.campaign.findFirst({
+    where: { id: data.campaignId, ...(kind === "posts" ? linkedinPostsFilter : linkedinJobsFilter) },
+    select: { linkedin_post_queries: true, linkedin_job_queries: true },
+  });
+  if (!campaign) return;
+  const entries = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : linkedinJobQueriesSchema.parse(campaign.linkedin_job_queries);
+  if (!entries.length) return;
+  const state = data.linkedinState ??= { runs: {} };
+  const stateField = kind === "posts" ? "postsUntil" : "jobsUntil";
+  const until = state[stateField] ??= Math.floor(Date.now() / 1000);
+  const initialSince = data.initialSince != null && data.initialSince < until ? data.initialSince : until - 3600;
+  const batches = planBatches(entries, kind, until, initialSince);
+  await job.updateData(data);
+  const client = createHarvestClient(token, AbortSignal.any([shutdown, AbortSignal.timeout(20 * 60_000)]));
+  const maxItems = Math.min(500, (kind === "posts" ? workerEnv.LINKEDIN_POST_MAX_ITEMS : workerEnv.LINKEDIN_JOB_MAX_ITEMS) * 2 ** job.attemptsMade);
+  let incomplete = false;
+  for (const batch of batches) {
+    shutdown.throwIfAborted();
+    const key = createHash("sha256").update(JSON.stringify([kind, batch.since, until, batch.entries.map(linkedinQueryKey)])).digest("hex");
+    try {
+      let run = state.runs[key];
+      if (!run || (run.retryAfterAttempt !== undefined && run.retryAfterAttempt < job.attemptsMade)) {
+        run = { id: await client.start(kind, batch.entries, batch.since, maxItems), maxItems };
+        state.runs[key] = run;
+        await job.updateData(data);
+      }
+      const result = await client.collect(run.id, kind, batch.entries, batch.since, until, run.maxItems);
+      const saved = await saveLinkedinResults(data.campaignId, kind, batch.entries, result.items, result.complete, until);
+      workerLogger.info({ campaignId: data.campaignId, kind, runId: run.id, queries: batch.entries.length, returned: result.returned,
+        created: saved.created, pending: saved.pending, capped: result.capped }, "LinkedIn scrape batch checked");
+      if (saved.pending > 0) {
+        incomplete = true;
+        run.retryAfterAttempt = job.attemptsMade;
+        await job.updateData(data);
+      }
+    } catch (error) {
+      incomplete = true;
+      workerLogger.warn({ campaignId: data.campaignId, kind, error }, "LinkedIn scrape batch failed; checkpoints retained");
+    }
+  }
+  if (incomplete) throw new Error(`LinkedIn ${kind} left incomplete windows; previous checkpoints retained`);
+}

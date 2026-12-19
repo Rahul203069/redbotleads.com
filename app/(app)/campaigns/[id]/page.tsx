@@ -11,6 +11,8 @@ import { CampaignTwitterScrapingControl } from "@/components/admin/campaign-twit
 import { CampaignTwitterQueriesDialog } from "@/components/admin/campaign-twitter-queries-dialog";
 import { CampaignTwitterRunButton } from "@/components/admin/campaign-twitter-run-button";
 import { CampaignTwitterSpend } from "@/components/admin/campaign-twitter-spend";
+import { CampaignLinkedinPollingDialog } from "@/components/admin/campaign-linkedin-polling-dialog";
+import { CampaignLinkedinJobs } from "@/components/campaigns/campaign-linkedin-jobs";
 import { CampaignDetailLiveSections } from "@/components/campaigns/campaign-detail-live-sections";
 import { CampaignLeadFilterLoadingProvider } from "@/components/campaigns/campaign-lead-filter-loading-provider";
 import { CampaignPublicViewStats } from "@/components/campaigns/campaign-public-view-stats";
@@ -69,6 +71,7 @@ type SearchParams = {
   from?: string;
   lead?: string;
   page?: string;
+  jobsPage?: string;
   range?: string;
   to?: string;
 };
@@ -341,6 +344,8 @@ export default async function CampaignDetailPage({
                   currentModel={applicationConfig.leadScoringModel}
                   timeZone={browserTimeZone}
                 />
+                <CampaignLinkedinPollingDialog campaignId={campaign.id} postsEnabled={campaign.linkedin_posts_enabled}
+                  jobsEnabled={campaign.linkedin_jobs_enabled} postQueries={campaign.linkedin_post_queries} jobQueries={campaign.linkedin_job_queries} />
                 {sync?.status === "COMPLETED" || latestSemanticRun?.completedAt ? (
                   <Link className="w-full sm:w-auto" href={`/campaigns/${campaign.id}/analytics`}>
                     <Button
@@ -466,6 +471,11 @@ export default async function CampaignDetailPage({
       ) : null}
 
       {publicViewStats ? <CampaignPublicViewStats stats={publicViewStats} /> : null}
+
+      {(campaign.linkedin_jobs_enabled || campaign.enabledPlatforms.includes("LINKEDIN")) && !isTrialExpired ? (
+        <CampaignLinkedinJobs campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
+          page={Math.max(1, Math.min(10000, Number.parseInt(resolvedSearchParams.jobsPage ?? "1", 10) || 1))} timeZone={browserTimeZone} />
+      ) : null}
 
       <CampaignDetailLiveSections
         campaignId={campaign.id}

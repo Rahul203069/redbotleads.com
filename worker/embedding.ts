@@ -135,6 +135,7 @@ async function runLeadEmbeddingBatch(
       workerLogger.warn({ jobId, sourceItemId: item.sourceItemId, leadId: item.leadId }, "Reddit item not found for embedding");
       continue;
     }
+    if (sourceItem.type === "JOB") continue;
 
     const sourceText = buildEmbeddingText({
       body: sourceItem.body,
@@ -245,6 +246,7 @@ async function runSourceItemEmbedding(
     workerLogger.warn({ jobId, sourceItemId }, "Reddit item not found for embedding");
     return { skipped: true, reason: "reddit_item_not_found" };
   }
+  if (sourceItem.type === "JOB") return { skipped: true, reason: "job_listing_direct" };
 
   const sourceText = buildEmbeddingText({
     body: sourceItem.body,

@@ -25,14 +25,14 @@ export type LiveLeadView = {
   label: "HIGH" | "MED" | "LOW";
   notes: string | null;
   sourceItem: {
-    platform: "REDDIT" | "X";
+    platform: "REDDIT" | "X" | "LINKEDIN";
     author?: string | null;
     body: string | null;
     createdUtc: string;
     description: string | null;
     subreddit: string | null;
     title: string | null;
-    type: "POST" | "COMMENT";
+    type: "POST" | "COMMENT" | "JOB";
     url: string | null;
   };
   score: number;
@@ -372,7 +372,7 @@ export async function getLiveCampaignHistory(
     cursor?: string;
     from?: Date;
     intent?: "HIGH" | "MED" | "LOW";
-    source?: "POST" | "COMMENT";
+    source?: "POST" | "COMMENT" | "JOB";
     status?: CampaignLeadStatus;
     subreddit?: string;
     to?: Date;
@@ -437,7 +437,7 @@ export type LiveNotificationIssue = {
     id: string;
     score: number;
     sourceItem: {
-      platform: "REDDIT" | "X";
+      platform: "REDDIT" | "X" | "LINKEDIN";
       body: string | null;
       subreddit: string | null;
       title: string | null;

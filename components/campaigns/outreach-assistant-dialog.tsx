@@ -29,7 +29,7 @@ type OutreachRun = {
     skippedMessages: number;
     failedMessages: number;
   };
-  posts: Array<{ id: string; status: string; sourceItem: { platform: "REDDIT" | "X"; title: string | null; subreddit: string | null; url: string | null } }>;
+  posts: Array<{ id: string; status: string; sourceItem: { platform: "REDDIT" | "X" | "LINKEDIN"; title: string | null; subreddit: string | null; url: string | null } }>;
   attempts: Array<{ id: string; username: string; stage: string; status: string; error: string | null }>;
   lastError: string | null;
 };

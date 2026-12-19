@@ -19,7 +19,8 @@ export type LeadType = (typeof LeadType)[keyof typeof LeadType]
 
 export const SourcePlatform = {
   REDDIT: 'REDDIT',
-  X: 'X'
+  X: 'X',
+  LINKEDIN: 'LINKEDIN'
 } as const
 
 export type SourcePlatform = (typeof SourcePlatform)[keyof typeof SourcePlatform]
@@ -27,7 +28,8 @@ export type SourcePlatform = (typeof SourcePlatform)[keyof typeof SourcePlatform
 
 export const SourceItemType = {
   POST: 'POST',
-  COMMENT: 'COMMENT'
+  COMMENT: 'COMMENT',
+  JOB: 'JOB'
 } as const
 
 export type SourceItemType = (typeof SourceItemType)[keyof typeof SourceItemType]

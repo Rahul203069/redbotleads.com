@@ -15,9 +15,9 @@ export type AdminSemanticPassedScanRecord = {
   createdAt: Date;
   sourceItem: {
     id: string;
-    platform: "REDDIT" | "X";
+    platform: "REDDIT" | "X" | "LINKEDIN";
     externalId: string;
-    type: "POST" | "COMMENT";
+    type: "POST" | "COMMENT" | "JOB";
     subreddit: string | null;
     title: string | null;
     description: string | null;

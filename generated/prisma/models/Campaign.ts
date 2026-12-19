@@ -41,6 +41,8 @@ export type CampaignSumAggregateOutputType = {
 export type CampaignMinAggregateOutputType = {
   xRepliesEnabled: boolean | null
   twitter_enabled: boolean | null
+  linkedin_posts_enabled: boolean | null
+  linkedin_jobs_enabled: boolean | null
   id: string | null
   userId: string | null
   name: string | null
@@ -62,6 +64,8 @@ export type CampaignMinAggregateOutputType = {
 export type CampaignMaxAggregateOutputType = {
   xRepliesEnabled: boolean | null
   twitter_enabled: boolean | null
+  linkedin_posts_enabled: boolean | null
+  linkedin_jobs_enabled: boolean | null
   id: string | null
   userId: string | null
   name: string | null
@@ -85,6 +89,10 @@ export type CampaignCountAggregateOutputType = {
   xRepliesEnabled: number
   twitter_enabled: number
   twitter_queries: number
+  linkedin_posts_enabled: number
+  linkedin_post_queries: number
+  linkedin_jobs_enabled: number
+  linkedin_job_queries: number
   id: number
   userId: number
   name: number
@@ -124,6 +132,8 @@ export type CampaignSumAggregateInputType = {
 export type CampaignMinAggregateInputType = {
   xRepliesEnabled?: true
   twitter_enabled?: true
+  linkedin_posts_enabled?: true
+  linkedin_jobs_enabled?: true
   id?: true
   userId?: true
   name?: true
@@ -145,6 +155,8 @@ export type CampaignMinAggregateInputType = {
 export type CampaignMaxAggregateInputType = {
   xRepliesEnabled?: true
   twitter_enabled?: true
+  linkedin_posts_enabled?: true
+  linkedin_jobs_enabled?: true
   id?: true
   userId?: true
   name?: true
@@ -168,6 +180,10 @@ export type CampaignCountAggregateInputType = {
   xRepliesEnabled?: true
   twitter_enabled?: true
   twitter_queries?: true
+  linkedin_posts_enabled?: true
+  linkedin_post_queries?: true
+  linkedin_jobs_enabled?: true
+  linkedin_job_queries?: true
   id?: true
   userId?: true
   name?: true
@@ -282,6 +298,10 @@ export type CampaignGroupByOutputType = {
   xRepliesEnabled: boolean
   twitter_enabled: boolean
   twitter_queries: runtime.JsonValue
+  linkedin_posts_enabled: boolean
+  linkedin_post_queries: runtime.JsonValue
+  linkedin_jobs_enabled: boolean
+  linkedin_job_queries: runtime.JsonValue
   id: string
   userId: string
   name: string
@@ -332,6 +352,10 @@ export type CampaignWhereInput = {
   xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_queries?: Prisma.JsonFilter<"Campaign">
+  linkedin_posts_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  linkedin_post_queries?: Prisma.JsonFilter<"Campaign">
+  linkedin_jobs_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  linkedin_job_queries?: Prisma.JsonFilter<"Campaign">
   id?: Prisma.StringFilter<"Campaign"> | string
   userId?: Prisma.StringFilter<"Campaign"> | string
   name?: Prisma.StringFilter<"Campaign"> | string
@@ -369,6 +393,7 @@ export type CampaignWhereInput = {
   outreachSettings?: Prisma.XOR<Prisma.CampaignOutreachSettingsNullableScalarRelationFilter, Prisma.CampaignOutreachSettingsWhereInput> | null
   outreachRuns?: Prisma.OutreachRunListRelationFilter
   outreachAttempts?: Prisma.OutreachAttemptListRelationFilter
+  sourceCandidates?: Prisma.SourceCandidateListRelationFilter
 }
 
 export type CampaignOrderByWithRelationInput = {
@@ -376,6 +401,10 @@ export type CampaignOrderByWithRelationInput = {
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
   twitter_queries?: Prisma.SortOrder
+  linkedin_posts_enabled?: Prisma.SortOrder
+  linkedin_post_queries?: Prisma.SortOrder
+  linkedin_jobs_enabled?: Prisma.SortOrder
+  linkedin_job_queries?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -413,6 +442,7 @@ export type CampaignOrderByWithRelationInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsOrderByWithRelationInput
   outreachRuns?: Prisma.OutreachRunOrderByRelationAggregateInput
   outreachAttempts?: Prisma.OutreachAttemptOrderByRelationAggregateInput
+  sourceCandidates?: Prisma.SourceCandidateOrderByRelationAggregateInput
 }
 
 export type CampaignWhereUniqueInput = Prisma.AtLeast<{
@@ -424,6 +454,10 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_queries?: Prisma.JsonFilter<"Campaign">
+  linkedin_posts_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  linkedin_post_queries?: Prisma.JsonFilter<"Campaign">
+  linkedin_jobs_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  linkedin_job_queries?: Prisma.JsonFilter<"Campaign">
   userId?: Prisma.StringFilter<"Campaign"> | string
   name?: Prisma.StringFilter<"Campaign"> | string
   leadType?: Prisma.EnumLeadTypeFilter<"Campaign"> | $Enums.LeadType
@@ -460,6 +494,7 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   outreachSettings?: Prisma.XOR<Prisma.CampaignOutreachSettingsNullableScalarRelationFilter, Prisma.CampaignOutreachSettingsWhereInput> | null
   outreachRuns?: Prisma.OutreachRunListRelationFilter
   outreachAttempts?: Prisma.OutreachAttemptListRelationFilter
+  sourceCandidates?: Prisma.SourceCandidateListRelationFilter
 }, "id">
 
 export type CampaignOrderByWithAggregationInput = {
@@ -467,6 +502,10 @@ export type CampaignOrderByWithAggregationInput = {
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
   twitter_queries?: Prisma.SortOrder
+  linkedin_posts_enabled?: Prisma.SortOrder
+  linkedin_post_queries?: Prisma.SortOrder
+  linkedin_jobs_enabled?: Prisma.SortOrder
+  linkedin_job_queries?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -502,6 +541,10 @@ export type CampaignScalarWhereWithAggregatesInput = {
   xRepliesEnabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
   twitter_queries?: Prisma.JsonWithAggregatesFilter<"Campaign">
+  linkedin_posts_enabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
+  linkedin_post_queries?: Prisma.JsonWithAggregatesFilter<"Campaign">
+  linkedin_jobs_enabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
+  linkedin_job_queries?: Prisma.JsonWithAggregatesFilter<"Campaign">
   id?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
   name?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
@@ -529,6 +572,10 @@ export type CampaignCreateInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -564,6 +611,7 @@ export type CampaignCreateInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateInput = {
@@ -571,6 +619,10 @@ export type CampaignUncheckedCreateInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -606,6 +658,7 @@ export type CampaignUncheckedCreateInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUpdateInput = {
@@ -613,6 +666,10 @@ export type CampaignUpdateInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -648,6 +705,7 @@ export type CampaignUpdateInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateInput = {
@@ -655,6 +713,10 @@ export type CampaignUncheckedUpdateInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -690,6 +752,7 @@ export type CampaignUncheckedUpdateInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyInput = {
@@ -697,6 +760,10 @@ export type CampaignCreateManyInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -724,6 +791,10 @@ export type CampaignUpdateManyMutationInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -749,6 +820,10 @@ export type CampaignUncheckedUpdateManyInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -802,6 +877,10 @@ export type CampaignCountOrderByAggregateInput = {
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
   twitter_queries?: Prisma.SortOrder
+  linkedin_posts_enabled?: Prisma.SortOrder
+  linkedin_post_queries?: Prisma.SortOrder
+  linkedin_jobs_enabled?: Prisma.SortOrder
+  linkedin_job_queries?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -833,6 +912,8 @@ export type CampaignAvgOrderByAggregateInput = {
 export type CampaignMaxOrderByAggregateInput = {
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
+  linkedin_posts_enabled?: Prisma.SortOrder
+  linkedin_jobs_enabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -854,6 +935,8 @@ export type CampaignMaxOrderByAggregateInput = {
 export type CampaignMinOrderByAggregateInput = {
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
+  linkedin_posts_enabled?: Prisma.SortOrder
+  linkedin_jobs_enabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -1185,6 +1268,20 @@ export type CampaignUpdateOneRequiredWithoutSyncNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutSyncInput, Prisma.CampaignUpdateWithoutSyncInput>, Prisma.CampaignUncheckedUpdateWithoutSyncInput>
 }
 
+export type CampaignCreateNestedOneWithoutSourceCandidatesInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutSourceCandidatesInput, Prisma.CampaignUncheckedCreateWithoutSourceCandidatesInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutSourceCandidatesInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutSourceCandidatesNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutSourceCandidatesInput, Prisma.CampaignUncheckedCreateWithoutSourceCandidatesInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutSourceCandidatesInput
+  upsert?: Prisma.CampaignUpsertWithoutSourceCandidatesInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutSourceCandidatesInput, Prisma.CampaignUpdateWithoutSourceCandidatesInput>, Prisma.CampaignUncheckedUpdateWithoutSourceCandidatesInput>
+}
+
 export type CampaignCreateNestedOneWithoutLeadsInput = {
   create?: Prisma.XOR<Prisma.CampaignCreateWithoutLeadsInput, Prisma.CampaignUncheckedCreateWithoutLeadsInput>
   connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutLeadsInput
@@ -1246,6 +1343,10 @@ export type CampaignCreateWithoutUserInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1280,6 +1381,7 @@ export type CampaignCreateWithoutUserInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutUserInput = {
@@ -1287,6 +1389,10 @@ export type CampaignUncheckedCreateWithoutUserInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1321,6 +1427,7 @@ export type CampaignUncheckedCreateWithoutUserInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutUserInput = {
@@ -1357,6 +1464,10 @@ export type CampaignScalarWhereInput = {
   xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_queries?: Prisma.JsonFilter<"Campaign">
+  linkedin_posts_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  linkedin_post_queries?: Prisma.JsonFilter<"Campaign">
+  linkedin_jobs_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  linkedin_job_queries?: Prisma.JsonFilter<"Campaign">
   id?: Prisma.StringFilter<"Campaign"> | string
   userId?: Prisma.StringFilter<"Campaign"> | string
   name?: Prisma.StringFilter<"Campaign"> | string
@@ -1384,6 +1495,10 @@ export type CampaignCreateWithoutRedditAccountInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1418,6 +1533,7 @@ export type CampaignCreateWithoutRedditAccountInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutRedditAccountInput = {
@@ -1425,6 +1541,10 @@ export type CampaignUncheckedCreateWithoutRedditAccountInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -1459,6 +1579,7 @@ export type CampaignUncheckedCreateWithoutRedditAccountInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutRedditAccountInput = {
@@ -1492,6 +1613,10 @@ export type CampaignCreateWithoutPublicVisitorsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1526,6 +1651,7 @@ export type CampaignCreateWithoutPublicVisitorsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
@@ -1533,6 +1659,10 @@ export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -1567,6 +1697,7 @@ export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutPublicVisitorsInput = {
@@ -1590,6 +1721,10 @@ export type CampaignUpdateWithoutPublicVisitorsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1624,6 +1759,7 @@ export type CampaignUpdateWithoutPublicVisitorsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
@@ -1631,6 +1767,10 @@ export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1665,6 +1805,7 @@ export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutClientAccessesInput = {
@@ -1672,6 +1813,10 @@ export type CampaignCreateWithoutClientAccessesInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1706,6 +1851,7 @@ export type CampaignCreateWithoutClientAccessesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutClientAccessesInput = {
@@ -1713,6 +1859,10 @@ export type CampaignUncheckedCreateWithoutClientAccessesInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -1747,6 +1897,7 @@ export type CampaignUncheckedCreateWithoutClientAccessesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutClientAccessesInput = {
@@ -1770,6 +1921,10 @@ export type CampaignUpdateWithoutClientAccessesInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1804,6 +1959,7 @@ export type CampaignUpdateWithoutClientAccessesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
@@ -1811,6 +1967,10 @@ export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1845,6 +2005,7 @@ export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutClientActivityEventsInput = {
@@ -1852,6 +2013,10 @@ export type CampaignCreateWithoutClientActivityEventsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -1886,6 +2051,7 @@ export type CampaignCreateWithoutClientActivityEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
@@ -1893,6 +2059,10 @@ export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -1927,6 +2097,7 @@ export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutClientActivityEventsInput = {
@@ -1950,6 +2121,10 @@ export type CampaignUpdateWithoutClientActivityEventsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -1984,6 +2159,7 @@ export type CampaignUpdateWithoutClientActivityEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
@@ -1991,6 +2167,10 @@ export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2025,6 +2205,7 @@ export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutLeadViewStatesInput = {
@@ -2032,6 +2213,10 @@ export type CampaignCreateWithoutLeadViewStatesInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2066,6 +2251,7 @@ export type CampaignCreateWithoutLeadViewStatesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
@@ -2073,6 +2259,10 @@ export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -2107,6 +2297,7 @@ export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutLeadViewStatesInput = {
@@ -2130,6 +2321,10 @@ export type CampaignUpdateWithoutLeadViewStatesInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2164,6 +2359,7 @@ export type CampaignUpdateWithoutLeadViewStatesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
@@ -2171,6 +2367,10 @@ export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2205,6 +2405,7 @@ export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutRunsInput = {
@@ -2212,6 +2413,10 @@ export type CampaignCreateWithoutRunsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2246,6 +2451,7 @@ export type CampaignCreateWithoutRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutRunsInput = {
@@ -2253,6 +2459,10 @@ export type CampaignUncheckedCreateWithoutRunsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -2287,6 +2497,7 @@ export type CampaignUncheckedCreateWithoutRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutRunsInput = {
@@ -2310,6 +2521,10 @@ export type CampaignUpdateWithoutRunsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2344,6 +2559,7 @@ export type CampaignUpdateWithoutRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutRunsInput = {
@@ -2351,6 +2567,10 @@ export type CampaignUncheckedUpdateWithoutRunsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2385,6 +2605,7 @@ export type CampaignUncheckedUpdateWithoutRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutInitialRssPollEventsInput = {
@@ -2392,6 +2613,10 @@ export type CampaignCreateWithoutInitialRssPollEventsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2426,6 +2651,7 @@ export type CampaignCreateWithoutInitialRssPollEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
@@ -2433,6 +2659,10 @@ export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -2467,6 +2697,7 @@ export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutInitialRssPollEventsInput = {
@@ -2490,6 +2721,10 @@ export type CampaignUpdateWithoutInitialRssPollEventsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2524,6 +2759,7 @@ export type CampaignUpdateWithoutInitialRssPollEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
@@ -2531,6 +2767,10 @@ export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2565,6 +2805,7 @@ export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutAiUsageEventsInput = {
@@ -2572,6 +2813,10 @@ export type CampaignCreateWithoutAiUsageEventsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2606,6 +2851,7 @@ export type CampaignCreateWithoutAiUsageEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
@@ -2613,6 +2859,10 @@ export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -2647,6 +2897,7 @@ export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutAiUsageEventsInput = {
@@ -2670,6 +2921,10 @@ export type CampaignUpdateWithoutAiUsageEventsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2704,6 +2959,7 @@ export type CampaignUpdateWithoutAiUsageEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
@@ -2711,6 +2967,10 @@ export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2745,6 +3005,7 @@ export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutSemanticQueriesInput = {
@@ -2752,6 +3013,10 @@ export type CampaignCreateWithoutSemanticQueriesInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2786,6 +3051,7 @@ export type CampaignCreateWithoutSemanticQueriesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
@@ -2793,6 +3059,10 @@ export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -2827,6 +3097,7 @@ export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutSemanticQueriesInput = {
@@ -2850,6 +3121,10 @@ export type CampaignUpdateWithoutSemanticQueriesInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -2884,6 +3159,7 @@ export type CampaignUpdateWithoutSemanticQueriesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
@@ -2891,6 +3167,10 @@ export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2925,6 +3205,7 @@ export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
@@ -2932,6 +3213,10 @@ export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -2966,6 +3251,7 @@ export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
@@ -2973,6 +3259,10 @@ export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -3007,6 +3297,7 @@ export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutSemanticPlaygroundRunsInput = {
@@ -3030,6 +3321,10 @@ export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3064,6 +3359,7 @@ export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
@@ -3071,6 +3367,10 @@ export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3105,6 +3405,7 @@ export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutDailySemanticScansInput = {
@@ -3112,6 +3413,10 @@ export type CampaignCreateWithoutDailySemanticScansInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3146,6 +3451,7 @@ export type CampaignCreateWithoutDailySemanticScansInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
@@ -3153,6 +3459,10 @@ export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -3187,6 +3497,7 @@ export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutDailySemanticScansInput = {
@@ -3210,6 +3521,10 @@ export type CampaignUpdateWithoutDailySemanticScansInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3244,6 +3559,7 @@ export type CampaignUpdateWithoutDailySemanticScansInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
@@ -3251,6 +3567,10 @@ export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3285,6 +3605,7 @@ export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutSyncInput = {
@@ -3292,6 +3613,10 @@ export type CampaignCreateWithoutSyncInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3326,6 +3651,7 @@ export type CampaignCreateWithoutSyncInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutSyncInput = {
@@ -3333,6 +3659,10 @@ export type CampaignUncheckedCreateWithoutSyncInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -3367,6 +3697,7 @@ export type CampaignUncheckedCreateWithoutSyncInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutSyncInput = {
@@ -3390,6 +3721,10 @@ export type CampaignUpdateWithoutSyncInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3424,6 +3759,7 @@ export type CampaignUpdateWithoutSyncInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutSyncInput = {
@@ -3431,6 +3767,10 @@ export type CampaignUncheckedUpdateWithoutSyncInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3465,6 +3805,207 @@ export type CampaignUncheckedUpdateWithoutSyncInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignCreateWithoutSourceCandidatesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCampaignsInput
+  redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutSourceCandidatesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  userId: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  redditAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunUncheckedCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutSourceCandidatesInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutSourceCandidatesInput, Prisma.CampaignUncheckedCreateWithoutSourceCandidatesInput>
+}
+
+export type CampaignUpsertWithoutSourceCandidatesInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutSourceCandidatesInput, Prisma.CampaignUncheckedUpdateWithoutSourceCandidatesInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutSourceCandidatesInput, Prisma.CampaignUncheckedCreateWithoutSourceCandidatesInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutSourceCandidatesInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutSourceCandidatesInput, Prisma.CampaignUncheckedUpdateWithoutSourceCandidatesInput>
+}
+
+export type CampaignUpdateWithoutSourceCandidatesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
+  redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutSourceCandidatesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUncheckedUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutLeadsInput = {
@@ -3472,6 +4013,10 @@ export type CampaignCreateWithoutLeadsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3506,6 +4051,7 @@ export type CampaignCreateWithoutLeadsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutLeadsInput = {
@@ -3513,6 +4059,10 @@ export type CampaignUncheckedCreateWithoutLeadsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -3547,6 +4097,7 @@ export type CampaignUncheckedCreateWithoutLeadsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutLeadsInput = {
@@ -3570,6 +4121,10 @@ export type CampaignUpdateWithoutLeadsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3604,6 +4159,7 @@ export type CampaignUpdateWithoutLeadsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutLeadsInput = {
@@ -3611,6 +4167,10 @@ export type CampaignUncheckedUpdateWithoutLeadsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3645,6 +4205,7 @@ export type CampaignUncheckedUpdateWithoutLeadsInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutOutreachSettingsInput = {
@@ -3652,6 +4213,10 @@ export type CampaignCreateWithoutOutreachSettingsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3686,6 +4251,7 @@ export type CampaignCreateWithoutOutreachSettingsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
@@ -3693,6 +4259,10 @@ export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -3727,6 +4297,7 @@ export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutOutreachSettingsInput = {
@@ -3750,6 +4321,10 @@ export type CampaignUpdateWithoutOutreachSettingsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3784,6 +4359,7 @@ export type CampaignUpdateWithoutOutreachSettingsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
@@ -3791,6 +4367,10 @@ export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3825,6 +4405,7 @@ export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutOutreachRunsInput = {
@@ -3832,6 +4413,10 @@ export type CampaignCreateWithoutOutreachRunsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -3866,6 +4451,7 @@ export type CampaignCreateWithoutOutreachRunsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
@@ -3873,6 +4459,10 @@ export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -3907,6 +4497,7 @@ export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutOutreachRunsInput = {
@@ -3930,6 +4521,10 @@ export type CampaignUpdateWithoutOutreachRunsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -3964,6 +4559,7 @@ export type CampaignUpdateWithoutOutreachRunsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
@@ -3971,6 +4567,10 @@ export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4005,6 +4605,7 @@ export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutOutreachAttemptsInput = {
@@ -4012,6 +4613,10 @@ export type CampaignCreateWithoutOutreachAttemptsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -4046,6 +4651,7 @@ export type CampaignCreateWithoutOutreachAttemptsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
   outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
@@ -4053,6 +4659,10 @@ export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -4087,6 +4697,7 @@ export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
   outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutOutreachAttemptsInput = {
@@ -4110,6 +4721,10 @@ export type CampaignUpdateWithoutOutreachAttemptsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -4144,6 +4759,7 @@ export type CampaignUpdateWithoutOutreachAttemptsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
@@ -4151,6 +4767,10 @@ export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4185,6 +4805,7 @@ export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
   publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyUserInput = {
@@ -4192,6 +4813,10 @@ export type CampaignCreateManyUserInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   name: string
   leadType: $Enums.LeadType
@@ -4218,6 +4843,10 @@ export type CampaignUpdateWithoutUserInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -4252,6 +4881,7 @@ export type CampaignUpdateWithoutUserInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutUserInput = {
@@ -4259,6 +4889,10 @@ export type CampaignUncheckedUpdateWithoutUserInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -4293,6 +4927,7 @@ export type CampaignUncheckedUpdateWithoutUserInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateManyWithoutUserInput = {
@@ -4300,6 +4935,10 @@ export type CampaignUncheckedUpdateManyWithoutUserInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -4326,6 +4965,10 @@ export type CampaignCreateManyRedditAccountInput = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   userId: string
   name: string
@@ -4352,6 +4995,10 @@ export type CampaignUpdateWithoutRedditAccountInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
@@ -4386,6 +5033,7 @@ export type CampaignUpdateWithoutRedditAccountInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
@@ -4393,6 +5041,10 @@ export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4427,6 +5079,7 @@ export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
   outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
   outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateManyWithoutRedditAccountInput = {
@@ -4434,6 +5087,10 @@ export type CampaignUncheckedUpdateManyWithoutRedditAccountInput = {
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4474,6 +5131,7 @@ export type CampaignCountOutputType = {
   publicVisitors: number
   outreachRuns: number
   outreachAttempts: number
+  sourceCandidates: number
 }
 
 export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4490,6 +5148,7 @@ export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   publicVisitors?: boolean | CampaignCountOutputTypeCountPublicVisitorsArgs
   outreachRuns?: boolean | CampaignCountOutputTypeCountOutreachRunsArgs
   outreachAttempts?: boolean | CampaignCountOutputTypeCountOutreachAttemptsArgs
+  sourceCandidates?: boolean | CampaignCountOutputTypeCountSourceCandidatesArgs
 }
 
 /**
@@ -4593,12 +5252,23 @@ export type CampaignCountOutputTypeCountOutreachAttemptsArgs<ExtArgs extends run
   where?: Prisma.OutreachAttemptWhereInput
 }
 
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountSourceCandidatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SourceCandidateWhereInput
+}
+
 
 export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   enabledPlatforms?: boolean
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: boolean
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: boolean
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4636,6 +5306,7 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   outreachSettings?: boolean | Prisma.Campaign$outreachSettingsArgs<ExtArgs>
   outreachRuns?: boolean | Prisma.Campaign$outreachRunsArgs<ExtArgs>
   outreachAttempts?: boolean | Prisma.Campaign$outreachAttemptsArgs<ExtArgs>
+  sourceCandidates?: boolean | Prisma.Campaign$sourceCandidatesArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaign"]>
 
@@ -4644,6 +5315,10 @@ export type CampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: boolean
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: boolean
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4673,6 +5348,10 @@ export type CampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: boolean
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: boolean
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4702,6 +5381,10 @@ export type CampaignSelectScalar = {
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
   twitter_queries?: boolean
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: boolean
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: boolean
   id?: boolean
   userId?: boolean
   name?: boolean
@@ -4724,7 +5407,7 @@ export type CampaignSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"enabledPlatforms" | "xRepliesEnabled" | "twitter_enabled" | "twitter_queries" | "id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
+export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"enabledPlatforms" | "xRepliesEnabled" | "twitter_enabled" | "twitter_queries" | "linkedin_posts_enabled" | "linkedin_post_queries" | "linkedin_jobs_enabled" | "linkedin_job_queries" | "id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
 export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   redditAccount?: boolean | Prisma.Campaign$redditAccountArgs<ExtArgs>
@@ -4743,6 +5426,7 @@ export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   outreachSettings?: boolean | Prisma.Campaign$outreachSettingsArgs<ExtArgs>
   outreachRuns?: boolean | Prisma.Campaign$outreachRunsArgs<ExtArgs>
   outreachAttempts?: boolean | Prisma.Campaign$outreachAttemptsArgs<ExtArgs>
+  sourceCandidates?: boolean | Prisma.Campaign$sourceCandidatesArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampaignIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4774,12 +5458,17 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     outreachSettings: Prisma.$CampaignOutreachSettingsPayload<ExtArgs> | null
     outreachRuns: Prisma.$OutreachRunPayload<ExtArgs>[]
     outreachAttempts: Prisma.$OutreachAttemptPayload<ExtArgs>[]
+    sourceCandidates: Prisma.$SourceCandidatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     enabledPlatforms: $Enums.SourcePlatform[]
     xRepliesEnabled: boolean
     twitter_enabled: boolean
     twitter_queries: runtime.JsonValue
+    linkedin_posts_enabled: boolean
+    linkedin_post_queries: runtime.JsonValue
+    linkedin_jobs_enabled: boolean
+    linkedin_job_queries: runtime.JsonValue
     id: string
     userId: string
     name: string
@@ -5211,6 +5900,7 @@ export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime
   outreachSettings<T extends Prisma.Campaign$outreachSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$outreachSettingsArgs<ExtArgs>>): Prisma.Prisma__CampaignOutreachSettingsClient<runtime.Types.Result.GetResult<Prisma.$CampaignOutreachSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   outreachRuns<T extends Prisma.Campaign$outreachRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$outreachRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutreachRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outreachAttempts<T extends Prisma.Campaign$outreachAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$outreachAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutreachAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sourceCandidates<T extends Prisma.Campaign$sourceCandidatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$sourceCandidatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SourceCandidatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5244,6 +5934,10 @@ export interface CampaignFieldRefs {
   readonly xRepliesEnabled: Prisma.FieldRef<"Campaign", 'Boolean'>
   readonly twitter_enabled: Prisma.FieldRef<"Campaign", 'Boolean'>
   readonly twitter_queries: Prisma.FieldRef<"Campaign", 'Json'>
+  readonly linkedin_posts_enabled: Prisma.FieldRef<"Campaign", 'Boolean'>
+  readonly linkedin_post_queries: Prisma.FieldRef<"Campaign", 'Json'>
+  readonly linkedin_jobs_enabled: Prisma.FieldRef<"Campaign", 'Boolean'>
+  readonly linkedin_job_queries: Prisma.FieldRef<"Campaign", 'Json'>
   readonly id: Prisma.FieldRef<"Campaign", 'String'>
   readonly userId: Prisma.FieldRef<"Campaign", 'String'>
   readonly name: Prisma.FieldRef<"Campaign", 'String'>
@@ -6026,6 +6720,30 @@ export type Campaign$outreachAttemptsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.OutreachAttemptScalarFieldEnum | Prisma.OutreachAttemptScalarFieldEnum[]
+}
+
+/**
+ * Campaign.sourceCandidates
+ */
+export type Campaign$sourceCandidatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SourceCandidate
+   */
+  select?: Prisma.SourceCandidateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SourceCandidate
+   */
+  omit?: Prisma.SourceCandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SourceCandidateInclude<ExtArgs> | null
+  where?: Prisma.SourceCandidateWhereInput
+  orderBy?: Prisma.SourceCandidateOrderByWithRelationInput | Prisma.SourceCandidateOrderByWithRelationInput[]
+  cursor?: Prisma.SourceCandidateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SourceCandidateScalarFieldEnum | Prisma.SourceCandidateScalarFieldEnum[]
 }
 
 /**

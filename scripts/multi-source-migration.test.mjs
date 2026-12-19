@@ -68,6 +68,42 @@ test("multi-source migration preserves Reddit relationships and vectors and acce
     assert.deepEqual(replies, [{ fullname: tweetId, subreddit: null, parentFullname: "2082577277246972300", postFullname: "2082577277246972300" }]);
     await assert.rejects(db.exec(`INSERT INTO "RedditItem" (id, fullname, type, platform) VALUES ('duplicate', '${tweetId}', 'POST', 'X')`), /duplicate key/);
     await assert.rejects(db.exec(`INSERT INTO "RedditItem" (id, fullname, type, platform) VALUES ('duplicate-reddit', 't3_existing', 'POST', 'REDDIT')`), /duplicate key/);
+    for (const migration of ["202612170001_add_campaign_twitter_settings", "202612170002_add_twitter_candidates"]) {
+      const migrationSql = await readFile(new URL(`../prisma/migrations/${migration}/migration.sql`, import.meta.url), "utf8");
+      await db.exec(migrationSql);
+    }
+    const settings = await db.query('SELECT "twitter_enabled", "twitter_queries" FROM "Campaign"');
+    assert.deepEqual(settings.rows, [{ twitter_enabled: false, twitter_queries: [] }]);
+
+    await db.exec(`
+      INSERT INTO "Campaign" (id) VALUES ('another-campaign');
+      INSERT INTO "TwitterCandidate" (id, "campaignId", "sourceItemId")
+        VALUES ('first-candidate', 'campaign', 'reply'), ('second-candidate', 'another-campaign', 'reply');
+    `);
+    await assert.rejects(db.exec(`
+      INSERT INTO "TwitterCandidate" (id, "campaignId", "sourceItemId")
+        VALUES ('duplicate-candidate', 'campaign', 'reply')
+    `), /duplicate key/);
+    const pending = await db.query('SELECT count(*)::int AS count FROM "TwitterCandidate" WHERE "dispatchedAt" IS NULL');
+    assert.equal(pending.rows[0].count, 2);
+
+    const linkedinMigration = await readFile(new URL("../prisma/migrations/202612200001_add_linkedin_sources/migration.sql", import.meta.url), "utf8");
+    await db.exec(linkedinMigration);
+    const linkedinSettings = await db.query('SELECT linkedin_posts_enabled, linkedin_post_queries, linkedin_jobs_enabled, linkedin_job_queries FROM "Campaign" ORDER BY id');
+    assert.deepEqual(linkedinSettings.rows, Array.from({ length: 2 }, () => ({
+      linkedin_posts_enabled: false, linkedin_post_queries: [], linkedin_jobs_enabled: false, linkedin_job_queries: [],
+    })));
+    await db.exec(`
+      INSERT INTO "RedditItem" (id, fullname, type, platform, "authorProfileUrl", "companyName", "companyEmail")
+        VALUES ('linkedin-post', 'urn:li:activity:123', 'POST', 'LINKEDIN', 'https://www.linkedin.com/in/example', NULL, NULL),
+               ('linkedin-job', 'urn:li:jobPosting:123', 'JOB', 'LINKEDIN', NULL, 'Example Company', 'jobs@example.com');
+      INSERT INTO "TwitterCandidate" (id, "campaignId", "sourceItemId")
+        VALUES ('linkedin-job-candidate', 'campaign', 'linkedin-job');
+    `);
+    const existingCandidates = await db.query('SELECT count(*)::int AS count FROM "TwitterCandidate"');
+    assert.equal(existingCandidates.rows[0].count, 3);
+    const job = await db.query('SELECT type, "companyEmail" FROM "RedditItem" WHERE id = $1', ['linkedin-job']);
+    assert.deepEqual(job.rows, [{ type: 'JOB', companyEmail: 'jobs@example.com' }]);
   } finally {
     await db.close();
   }

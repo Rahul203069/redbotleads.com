@@ -37,8 +37,8 @@ type ClassificationInput = {
     subreddits: string[];
   };
   sourceItem: {
-    platform: "REDDIT" | "X";
-    type: "POST" | "COMMENT";
+    platform: "REDDIT" | "X" | "LINKEDIN";
+    type: "POST" | "COMMENT" | "JOB";
     subreddit: string | null;
     title: string | null;
     description: string | null;

@@ -75,6 +75,7 @@ async function runSourceItemSemanticMatch(
     select: {
       id: true,
       platform: true,
+      type: true,
       subreddit: true,
       createdUtc: true,
       embedding: {
@@ -86,8 +87,15 @@ async function runSourceItemSemanticMatch(
   });
 
   if (!candidate) return { skipped: true, reason: "source_item_missing" };
+  if (candidate.type === "JOB") return { skipped: true, reason: "job_listing_direct" };
   if (data.trigger === "rss_poll" && candidate.platform !== "REDDIT") {
     return { skipped: true, reason: "rss_requires_reddit" };
+  }
+  if (data.trigger === "twitter_poll" && candidate.platform !== "X") {
+    return { skipped: true, reason: "twitter_requires_x" };
+  }
+  if (data.trigger === "linkedin_poll" && candidate.platform !== "LINKEDIN") {
+    return { skipped: true, reason: "linkedin_requires_linkedin" };
   }
   if (candidate.platform === "REDDIT" && !candidate.subreddit) {
     return { skipped: true, reason: "reddit_subreddit_required" };
@@ -109,7 +117,7 @@ async function runSourceItemSemanticMatch(
   if (!candidate?.embedding) {
     workerLogger.warn(
       { jobId, campaignId: data.campaignId, sourceItemId: data.sourceItemId },
-      "Skipping RSS semantic match because Reddit item embedding is missing",
+      "Skipping semantic match because the source item embedding is missing",
     );
     return { skipped: true, reason: "embedding_missing" };
   }
@@ -119,6 +127,8 @@ async function runSourceItemSemanticMatch(
       id: data.campaignId,
       isActive: true,
       enabledPlatforms: { has: candidate.platform },
+      ...(data.trigger === "twitter_poll" ? { twitter_enabled: true } : {}),
+      ...(data.trigger === "linkedin_poll" ? { linkedin_posts_enabled: true } : {}),
       ...(candidate.platform === "REDDIT" ? { subreddits: { has: candidate.subreddit } } : {}),
     },
     select: {
@@ -130,7 +140,7 @@ async function runSourceItemSemanticMatch(
   if (!campaign) {
     workerLogger.info(
       { jobId, campaignId: data.campaignId, sourceItemId: data.sourceItemId },
-      "Skipping RSS semantic match because campaign is inactive, missing, or no longer tracks subreddit",
+      "Skipping semantic match because the campaign no longer qualifies for this source item",
     );
     return { skipped: true, reason: "campaign_not_eligible" };
   }
@@ -144,7 +154,7 @@ async function runSourceItemSemanticMatch(
   if (campaignQueryCount === 0) {
     workerLogger.info(
       { jobId, campaignId: campaign.id, sourceItemId: candidate.id },
-      "Skipping RSS semantic match because campaign has no semantic query embeddings",
+      "Skipping semantic match because campaign has no semantic query embeddings",
     );
     return { skipped: true, reason: "no_campaign_semantic_queries" };
   }
@@ -157,7 +167,7 @@ async function runSourceItemSemanticMatch(
   if (!bestMatch) {
     workerLogger.info(
       { jobId, campaignId: campaign.id, sourceItemId: candidate.id },
-      "Skipping RSS semantic match because usable campaign query embeddings were not found",
+      "Skipping semantic match because usable campaign query embeddings were not found",
     );
     return { skipped: true, reason: "no_usable_campaign_semantic_embeddings" };
   }
@@ -179,7 +189,7 @@ async function runSourceItemSemanticMatch(
         sourceItemId: candidate.id,
         similarity: bestMatch.similarity,
       },
-      "RSS candidate failed semantic threshold and no lead was created",
+      "Source item failed the semantic threshold",
     );
 
     return {
@@ -209,7 +219,7 @@ async function runSourceItemSemanticMatch(
     leadId: lead.id,
     campaignId: campaign.id,
     campaignRunId: data.campaignRunId,
-    trigger: "rss_poll",
+    trigger: data.trigger === "linkedin_poll" ? "linkedin_poll" : data.trigger === "twitter_poll" ? "twitter_poll" : "rss_poll",
   });
 
   workerLogger.info(
@@ -255,6 +265,7 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
       sourceItem: {
         select: {
           platform: true,
+          type: true,
           createdUtc: true,
         },
       },
@@ -265,6 +276,7 @@ async function runSemanticMatch(data: Extract<SemanticJobData, { leadId: string 
     workerLogger.warn({ jobId, leadId: data.leadId, campaignId: data.campaignId }, "Lead not found for semantic matching");
     return { skipped: true, reason: "lead_not_found" };
   }
+  if (lead.sourceItem.type === "JOB") return { skipped: true, reason: "job_listing_direct" };
 
   if (lead.sourceItem.platform === "REDDIT" && isRedditPostOutsideRecencyWindow(lead.sourceItem.createdUtc)) {
     if (lead.ai) {

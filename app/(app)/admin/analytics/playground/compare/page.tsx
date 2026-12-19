@@ -30,7 +30,7 @@ type SearchParams = {
 };
 
 type ComparisonSourceItem = {
-  platform: "REDDIT" | "X";
+  platform: "REDDIT" | "X" | "LINKEDIN";
   author: string | null;
   body: string | null;
   createdUtc: Date;

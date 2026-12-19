@@ -25,7 +25,7 @@ type DeleteCampaignLeadDialogProps = {
     id: string;
     score: number;
     subreddit: string | null;
-    platform: "REDDIT" | "X";
+    platform: "REDDIT" | "X" | "LINKEDIN";
     author?: string | null;
     title: string | null;
   };

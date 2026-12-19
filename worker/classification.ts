@@ -54,7 +54,9 @@ worker.on("failed", (job, error) => {
 workerLogger.info("Classification worker started");
 
 async function runClassification(data: ClassificationJobData, jobId: string) {
-  const isDetachedClassification = data.trigger === "rss_poll" || data.trigger === "daily_semantic";
+  const isDetachedClassification = data.trigger === "rss_poll"
+    || data.trigger === "daily_semantic"
+    || data.trigger === "twitter_poll" || data.trigger === "linkedin_poll";
   const lead = await prisma.lead.findFirst({
     where: {
       id: data.leadId,
@@ -76,6 +78,8 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
         select: {
           name: true,
           enabledPlatforms: true,
+          ...(data.trigger === "twitter_poll" ? { isActive: true, twitter_enabled: true } : {}),
+          ...(data.trigger === "linkedin_poll" ? { isActive: true, linkedin_posts_enabled: true } : {}),
           leadType: true,
           description: true,
           keywords: true,
@@ -141,8 +145,15 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
     return { skipped: true, reason: "lead_not_found" };
   }
 
-  if (lead.sourceItem.platform === "X") {
-    if (!lead.campaign.enabledPlatforms.includes("X")) return { skipped: true, reason: "source_disabled" };
+  if (lead.sourceItem.type === "JOB") return { skipped: true, reason: "job_listing_direct" };
+  if (lead.sourceItem.platform === "X" || lead.sourceItem.platform === "LINKEDIN") {
+    if (!lead.campaign.enabledPlatforms.includes(lead.sourceItem.platform)) return { skipped: true, reason: "source_disabled" };
+    if (data.trigger === "twitter_poll" && (!lead.campaign.isActive || !lead.campaign.twitter_enabled)) {
+      return { skipped: true, reason: "source_disabled" };
+    }
+    if (data.trigger === "linkedin_poll" && (!lead.campaign.isActive || !lead.campaign.linkedin_posts_enabled)) {
+      return { skipped: true, reason: "source_disabled" };
+    }
     const semanticPass = await prisma.campaignDailySemanticScan.findFirst({
       where: { campaignId: lead.campaignId, sourceItemId: lead.sourceItemId, status: "MATCHED" },
       select: { id: true },

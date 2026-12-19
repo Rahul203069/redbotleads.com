@@ -5,6 +5,7 @@ import { buildScheduledSemanticJobId } from "@/lib/semantic-job-id";
 import { markCampaignFailed, markCampaignQueued } from "./campaign-sync";
 import { createCampaignRun, markCampaignRunFailed } from "./campaign-runs";
 import { redisQueueTimeoutMs, workerEnv, workerRedisConnection } from "./config";
+import type { TwitterPollState } from "./twitter-poll-state";
 
 export const ingestionQueueName = "ingestion";
 export const embeddingQueueName = "embedding";
@@ -23,12 +24,14 @@ export const dailySemanticCampaignJobName = "DAILY_SEMANTIC_CAMPAIGN";
 export const semanticPlaygroundRunJobName = "SEMANTIC_PLAYGROUND_RUN";
 export const pollSubredditRssJobName = "POLL_SUBREDDIT_RSS";
 export const pollTwitterQueryJobName = "POLL_TWITTER_QUERY";
+export const scheduleTwitterPollsJobName = "SCHEDULE_TWITTER_POLLS";
 export const matchCampaignRssPollRunJobName = "MATCH_CAMPAIGN_RSS_POLL_RUN";
 
 export type IngestionJobName = typeof initialIngestJobName | typeof dailyIngestJobName;
 export type DailySemanticJobName = typeof dailySemanticCampaignJobName;
 export type SemanticPlaygroundJobName = typeof semanticPlaygroundRunJobName;
 export type RssPollingJobName = typeof pollSubredditRssJobName | typeof matchCampaignRssPollRunJobName;
+export type TwitterPollingJobName = typeof pollTwitterQueryJobName | typeof scheduleTwitterPollsJobName;
 export type EmbeddingJobName = "EMBED_LEAD" | "EMBED_LEAD_BATCH" | "EMBED_SOURCE_ITEM";
 export type SemanticJobName = "SEMANTIC_MATCH_LEAD" | "SEMANTIC_MATCH_SOURCE_ITEM";
 export type ClassificationJobName = "CLASSIFY_LEAD" | "GENERATE_REPLIES";
@@ -65,6 +68,19 @@ export type PollSubredditRssJobData = {
   trigger: "rss_poll";
 };
 
+export type TwitterCampaignPollJobData = {
+  campaignId: string;
+  initialSince?: number;
+  state?: TwitterPollState;
+  linkedinState?: {
+    postsUntil?: number;
+    jobsUntil?: number;
+    runs: Record<string, { id: string; maxItems: number; retryAfterAttempt?: number }>;
+  };
+};
+
+export type TwitterPollingJobData = TwitterCampaignPollJobData | { scheduled: true };
+
 export type MatchCampaignRssPollRunJobData = {
   campaignId: string;
   campaignRunId?: string;
@@ -77,7 +93,7 @@ export type ClassificationJobData = {
   leadId: string;
   campaignId: string;
   campaignRunId?: string;
-  trigger?: "campaign_sync" | "rss_poll" | "daily_semantic";
+  trigger?: "campaign_sync" | "rss_poll" | "daily_semantic" | "twitter_poll" | "linkedin_poll";
 };
 
 export type LeadEmbeddingBatchItem = {
@@ -116,7 +132,7 @@ export type SemanticJobData =
       sourceItemId: string;
       campaignId?: string;
       campaignRunId?: string;
-      trigger?: "rss_poll";
+      trigger?: "rss_poll" | "twitter_poll" | "linkedin_poll";
     };
 
 export type NotificationJobData = {
@@ -163,11 +179,11 @@ export const rssPollingQueue = new Queue(rssPollingQueueName, {
   connection: workerRedisConnection,
 });
 
-export const nuvecaRssPollingQueue = new Queue(nuvecaRssPollingQueueName, {
+export const twitterPollingQueue = new Queue<TwitterPollingJobData, void, TwitterPollingJobName>(twitterPollingQueueName, {
   connection: workerRedisConnection,
 });
 
-export const twitterPollingQueue = new Queue(twitterPollingQueueName, {
+export const nuvecaRssPollingQueue = new Queue(nuvecaRssPollingQueueName, {
   connection: workerRedisConnection,
 });
 
@@ -661,6 +677,31 @@ export async function enqueueSemanticPlaygroundRun(data: SemanticPlaygroundRunJo
   });
 }
 
+export async function enqueueTwitterCampaignPoll(data: TwitterCampaignPollJobData, jobId: string) {
+  return twitterPollingQueue.add(pollTwitterQueryJobName, data, {
+    jobId,
+    deduplication: { id: data.campaignId },
+    attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
+    backoff: { type: "fixed", delay: workerEnv.TWITTER_POLL_RETRY_DELAY_MS },
+    removeOnComplete: 500,
+    removeOnFail: 500,
+  });
+}
+
+export async function enqueueTwitterCandidateEmbeddings(sourceItemIds: string[]) {
+  await embeddingQueue.addBulk([...new Set(sourceItemIds)].map((sourceItemId) => ({
+    name: "EMBED_SOURCE_ITEM",
+    data: { sourceItemId } satisfies EmbeddingJobData,
+    opts: {
+      jobId: buildJobId("embed-twitter-item", sourceItemId),
+      attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
+      backoff: { type: "fixed", delay: workerEnv.TWITTER_RETRY_DELAY_MS },
+      removeOnComplete: true,
+      removeOnFail: true,
+    },
+  })));
+}
+
 export async function enqueueSubredditRssPoll(
   data: PollSubredditRssJobData,
   options?: {
@@ -729,6 +770,10 @@ export async function enqueueCampaignRssPollRunMatch(
 export async function enqueueLeadClassification(data: ClassificationJobData) {
   return classificationQueue.add("CLASSIFY_LEAD", data, {
     jobId: buildJobId("classify", data.trigger ?? "campaign-sync", data.leadId),
+    ...(data.trigger === "twitter_poll" || data.trigger === "linkedin_poll" ? {
+      attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
+      backoff: { type: "fixed", delay: workerEnv.TWITTER_RETRY_DELAY_MS },
+    } : {}),
     removeOnComplete: 500,
     removeOnFail: 500,
   });
@@ -800,6 +845,10 @@ export async function enqueueSourceItemSemanticMatch(data: Extract<SemanticJobDa
 
   return semanticQueue.add("SEMANTIC_MATCH_SOURCE_ITEM", data, {
     jobId: buildJobId(...jobIdParts),
+    ...(data.trigger === "twitter_poll" || data.trigger === "linkedin_poll" ? {
+      attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
+      backoff: { type: "fixed", delay: workerEnv.TWITTER_RETRY_DELAY_MS },
+    } : {}),
     removeOnComplete: 500,
     removeOnFail: 500,
   });

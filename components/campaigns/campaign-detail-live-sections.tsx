@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import type { SourcePlatform } from "@/lib/source-item";
 
 import {
   getCampaignInitialRssDiagnostics,
@@ -30,6 +32,12 @@ import type { LiveNotificationHealth } from "@/lib/live-leads";
 export type CampaignContentMode = "DAILY_HISTORY" | "LIVE_TODAY";
 
 const MIN_VISIBLE_LEAD_SCORE = 40;
+const POST_SOURCE_FILTERS: { value: "ALL" | SourcePlatform; label: string; icon?: string }[] = [
+  { value: "ALL", label: "All posts" },
+  { value: "REDDIT", label: "Reddit", icon: "/reddit-mark.png" },
+  { value: "X", label: "X", icon: "/x-logo-white.svg" },
+  { value: "LINKEDIN", label: "LinkedIn posts", icon: "/linkedin-mark.svg" },
+];
 
 function isStatsJson(
   value: unknown,
@@ -120,6 +128,7 @@ export function CampaignDetailLiveSections({
   const { isLeadFilterLoading } = useCampaignLeadFilterLoading();
   const isLiveToday = viewMode === "LIVE_TODAY";
   const [leads, setLeads] = useState(initialLeads);
+  const [sourceFilter, setSourceFilter] = useState<"ALL" | SourcePlatform>("ALL");
   const [sync, setSync] = useState<CampaignSync>(initialSync);
   const [diagnostics, setDiagnostics] = useState<CampaignInitialRssDiagnostics>(initialDiagnostics);
   const [notificationHealth, setNotificationHealth] = useState(initialNotificationHealth);
@@ -269,9 +278,11 @@ export function CampaignDetailLiveSections({
   }, [campaignId, isLiveToday, isSyncRunning, leadDateFilter, selectedPeriodIsToday]);
 
   const classifiedLeads = useMemo(
-    () => leads.filter((lead) => lead.ai !== null && lead.score >= MIN_VISIBLE_LEAD_SCORE),
+    () => leads.filter((lead) => lead.ai !== null && lead.score >= MIN_VISIBLE_LEAD_SCORE && lead.sourceItem.type !== "JOB"),
     [leads],
   );
+  const visibleLeads = sourceFilter === "ALL" ? classifiedLeads : classifiedLeads.filter((lead) => lead.sourceItem.platform === sourceFilter);
+  const visibleHighIntentCount = visibleLeads.filter((lead) => lead.score >= 80).length;
   const leadCount = classifiedLeads.length;
   const highIntentCount = classifiedLeads.filter((lead) => lead.score >= 80).length;
   const historicalSummary = useMemo(
@@ -326,18 +337,32 @@ export function CampaignDetailLiveSections({
           {showInitialRssDiagnostics ? <InitialRssDiagnosticsPanel diagnostics={diagnostics} /> : null}
         </>
       )}
+      <div role="group" aria-label="Filter posts by source" className="flex flex-wrap items-center gap-2">
+        {POST_SOURCE_FILTERS.map(({ value, label, icon }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={sourceFilter === value}
+            onClick={() => setSourceFilter(value)}
+            className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ed760] ${sourceFilter === value ? "border-[#1ed760]/45 bg-[#173923] text-[#73f5a0]" : "border-white/[0.09] bg-[#181818] text-[#c4c4c4] hover:bg-[#252525]"}`}
+          >
+            {icon ? <Image alt="" src={icon} width={16} height={16} unoptimized /> : null}
+            {label}
+          </button>
+        ))}
+      </div>
       {isLiveToday ? (
         <CampaignLeadInbox
           campaignId={campaignId}
           canDeleteLeads={canDeleteLeads}
-          emptyStateMode={leadEmptyStateMode}
+          emptyStateMode={sourceFilter === "ALL" ? leadEmptyStateMode : "NO_RESULTS"}
           isFilterLoading={isLeadFilterLoading}
-          leads={classifiedLeads}
+          leads={visibleLeads}
           nextSyncLabel={nextSync}
           previousVisitAt={previousVisitAt}
           selectedLeadId={selectedLeadId}
           selectedPeriodLabel={selectedPeriodLabel}
-          strongLeadCount={highIntentCount}
+          strongLeadCount={visibleHighIntentCount}
           syncStatus={sync?.status ?? "IDLE"}
           timeZone={timeZone}
           trackClientActivity={trackClientActivity}
@@ -354,10 +379,10 @@ export function CampaignDetailLiveSections({
         <ClassifiedLeadsPanel
           campaignId={campaignId}
           canDeleteLeads={canDeleteLeads}
-          emptyStateMode={leadEmptyStateMode}
+          emptyStateMode={sourceFilter === "ALL" ? leadEmptyStateMode : "NO_RESULTS"}
           isFilterLoading={isLeadFilterLoading}
           leadDateFilter={leadDateFilter}
-          leads={classifiedLeads}
+          leads={visibleLeads}
           nextSyncLabel={nextSync}
           showJsonExport={showJsonExport}
           showSemanticSort={showSemanticSort}

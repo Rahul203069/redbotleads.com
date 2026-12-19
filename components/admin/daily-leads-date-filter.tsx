@@ -13,10 +13,12 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 export function DailyLeadsDateFilter({
   defaultRange = "today",
   enableMultipleDates = false,
+  showYesterday = false,
   yesterdayStrongLeadCount,
 }: {
   defaultRange?: "all" | "last7" | "today";
   enableMultipleDates?: boolean;
+  showYesterday?: boolean;
   yesterdayStrongLeadCount?: number;
 }) {
   const pathname = usePathname();
@@ -224,6 +226,12 @@ export function DailyLeadsDateFilter({
               "Today"
             )}
           </button>
+          {showYesterday ? (
+            <button className={getQuickButtonClass(activeRange === "yesterday", isNavigating && pendingRange === "yesterday")} onClick={handleYesterday} type="button">
+              {isNavigating && pendingRange === "yesterday" ? <LoadingDot /> : null}
+              Yesterday
+            </button>
+          ) : null}
           <button className={getQuickButtonClass(activeRange === "all", isNavigating && pendingRange === "all")} onClick={handleAllTime} type="button">
             {isNavigating && pendingRange === "all" ? (
               <>
@@ -304,6 +312,7 @@ function buildHref(pathname: string, currentParams: { toString(): string }, rang
   next.set("from", range.from);
   next.set("to", range.to);
   next.delete("page");
+  next.delete("jobsPage");
 
   return `${pathname}?${next.toString()}`;
 }
@@ -316,6 +325,7 @@ function buildAllTimeHref(pathname: string, currentParams: { toString(): string 
   next.delete("from");
   next.delete("to");
   next.delete("page");
+  next.delete("jobsPage");
 
   return `${pathname}?${next.toString()}`;
 }

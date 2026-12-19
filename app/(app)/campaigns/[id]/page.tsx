@@ -13,6 +13,7 @@ import { CampaignTwitterRunButton } from "@/components/admin/campaign-twitter-ru
 import { CampaignTwitterSpend } from "@/components/admin/campaign-twitter-spend";
 import { CampaignLinkedinPollingDialog } from "@/components/admin/campaign-linkedin-polling-dialog";
 import { CampaignLinkedinJobs } from "@/components/campaigns/campaign-linkedin-jobs";
+import { CampaignContentTabs } from "@/components/campaigns/campaign-content-tabs";
 import { CampaignDetailLiveSections } from "@/components/campaigns/campaign-detail-live-sections";
 import { CampaignLeadFilterLoadingProvider } from "@/components/campaigns/campaign-lead-filter-loading-provider";
 import { CampaignPublicViewStats } from "@/components/campaigns/campaign-public-view-stats";
@@ -72,6 +73,7 @@ type SearchParams = {
   lead?: string;
   page?: string;
   jobsPage?: string;
+  tab?: string;
   range?: string;
   to?: string;
 };
@@ -169,6 +171,8 @@ export default async function CampaignDetailPage({
   const isTrialExpired = clientAccess
     ? isCampaignClientTrialExpired(clientAccess.createdAt, visitStartedAt)
     : false;
+  const contentTab = resolvedSearchParams.tab === "jobs" && !isTrialExpired ? "jobs" : "posts";
+  const showingJobs = contentTab === "jobs";
 
   const syncPromise = reconcileCampaignSyncState(campaign.id);
   const [
@@ -200,7 +204,7 @@ export default async function CampaignDetailPage({
           userId: session.user.id,
         })
       : Promise.resolve(null),
-    getCampaignLeadViewsForUser({
+    showingJobs ? Promise.resolve([]) : getCampaignLeadViewsForUser({
       campaignId: campaign.id,
       visibleOnly: true,
       ...(leadDateSelection.source === "dates"
@@ -216,14 +220,14 @@ export default async function CampaignDetailPage({
     }),
     syncPromise.then(() => getCampaignInitialRssDiagnostics(campaign.id)),
     canManage ? getPublicShareViewStats(campaign.id) : Promise.resolve(null),
-    isLiveTodayView
+    isLiveTodayView && !showingJobs
       ? getLiveNotificationHealth({
           campaignId: campaign.id,
           email: session.user.email,
           userId: session.user.id,
         })
       : Promise.resolve(null),
-    isLiveTodayView
+    isLiveTodayView && !showingJobs
       ? prisma.user.findUnique({
           where: { id: session.user.id },
           select: {
@@ -232,7 +236,7 @@ export default async function CampaignDetailPage({
           },
         })
       : Promise.resolve(null),
-    isLiveTodayView
+    isLiveTodayView && !showingJobs
       ? prisma.campaignLeadViewState.findUnique({
           where: {
             userId_campaignId: {
@@ -245,7 +249,7 @@ export default async function CampaignDetailPage({
           },
         })
       : Promise.resolve(null),
-    isAdminAccount
+    isAdminAccount || showingJobs
       ? Promise.resolve(undefined)
       : prisma.lead.count({
           where: {
@@ -437,6 +441,7 @@ export default async function CampaignDetailPage({
               <DailyLeadsDateFilter
                 defaultRange="today"
                 enableMultipleDates
+                showYesterday={showingJobs}
                 yesterdayStrongLeadCount={yesterdayStrongLeadCount}
               />
             </div>
@@ -472,12 +477,13 @@ export default async function CampaignDetailPage({
 
       {publicViewStats ? <CampaignPublicViewStats stats={publicViewStats} /> : null}
 
-      {(campaign.linkedin_jobs_enabled || campaign.enabledPlatforms.includes("LINKEDIN")) && !isTrialExpired ? (
+      <div id="campaign-results" className="space-y-5 scroll-mt-5">
+      {!isTrialExpired ? <CampaignContentTabs campaignId={campaign.id} tab={contentTab} dateFilter={leadDateFilter} /> : null}
+      {showingJobs ? (
         <CampaignLinkedinJobs campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
-          page={Math.max(1, Math.min(10000, Number.parseInt(resolvedSearchParams.jobsPage ?? "1", 10) || 1))} timeZone={browserTimeZone} />
-      ) : null}
-
-      <CampaignDetailLiveSections
+          page={Math.max(1, Math.min(10000, Number.parseInt(resolvedSearchParams.jobsPage ?? "1", 10) || 1))} timeZone={browserTimeZone}
+          dateSelection={leadDateSelection} dateFilter={leadDateFilter} dateLabel={selectedPeriodIsToday ? "Today" : isExactDateSelection(leadDateSelection, yesterdayRange) ? "Yesterday" : leadDateLabel} />
+      ) : <CampaignDetailLiveSections
         campaignId={campaign.id}
         campaignIsActive={campaign.isActive}
         canDeleteLeads={isAdminAccount}
@@ -533,7 +539,8 @@ export default async function CampaignDetailPage({
         timeZone={browserTimeZone}
         visitStartedAt={visitStartedAt.toISOString()}
         viewMode={isLiveTodayView ? "LIVE_TODAY" : "DAILY_HISTORY"}
-      />
+      />}
+      </div>
       </div>
     </CampaignLeadFilterLoadingProvider>
   );

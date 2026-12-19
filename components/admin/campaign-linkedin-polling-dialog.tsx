@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { saveAdminLinkedinPolling } from "@/actions/admin-linkedin-polling";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -28,7 +29,7 @@ export function CampaignLinkedinPollingDialog({ campaignId, postsEnabled, jobsEn
     setOpen(next);
   }}>
     <DialogTrigger asChild><Button variant="secondary" className="h-11 rounded-full border-none bg-[#1f1f1f] px-5 text-[11px] font-bold uppercase tracking-[0.16em] text-white hover:bg-[#292929]">
-      <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-sm bg-[#0a66c2] text-[11px] font-bold lowercase text-white">in</span>
+      <Image alt="" src="/linkedin-mark.svg" width={16} height={16} unoptimized />
       LinkedIn settings
     </Button></DialogTrigger>
     <DialogContent className="max-w-2xl">

@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth";
 import { canViewAnalytics } from "@/lib/beta-access";
 import { prisma } from "@/lib/prisma";
 import { hasStoredTwitterQueries, isTwitterScrapingConfigured, parseTwitterQueryInput } from "@/lib/twitter-query-input";
-import { enqueueManualTwitterCampaignPoll } from "@/worker/queues";
+import { enqueueManualCampaignPoll, pollTwitterQueryJobName } from "@/worker/queues";
 
 export type EnableTwitterScrapingResult =
   | { status: "success"; isActive: boolean }
@@ -171,7 +171,7 @@ export async function runAdminTwitterScraping(campaignId: string): Promise<RunTw
     if (!isTwitterScrapingConfigured(campaign)) {
       return { status: "error", message: "Enable Twitter scraping and add queries for this campaign first." };
     }
-    const result = await enqueueManualTwitterCampaignPoll(id);
+    const result = await enqueueManualCampaignPoll(id, pollTwitterQueryJobName);
     return result;
   } catch (error) {
     console.error("Failed to queue manual Twitter scrape", { campaignId: id, error });

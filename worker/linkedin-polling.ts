@@ -11,7 +11,7 @@ import type { TwitterPollingJobData } from "./queues";
 export const linkedinPostsFilter = { isActive: true, linkedin_posts_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
 export const linkedinJobsFilter = { isActive: true, linkedin_jobs_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
 
-async function claimDailyJobTargets(campaignId: string, until: number, resume: boolean) {
+async function claimDailyJobTargets(campaignId: string, until: number, resume: boolean, override: boolean) {
   const attemptedAt = new Date(until * 1000).toISOString();
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Campaign" WHERE id = ${campaignId} FOR UPDATE`;
@@ -21,12 +21,12 @@ async function claimDailyJobTargets(campaignId: string, until: number, resume: b
     });
     if (!campaign) return [];
     const current = linkedinJobQueriesSchema.parse(campaign.linkedin_job_queries);
-    const updated = current.map((entry) => isLinkedinJobQueryDue(entry, until)
+    const updated = current.map((entry) => isLinkedinJobQueryDue(entry, until, override)
       ? { ...entry, last_attempted_at: attemptedAt } : entry);
     if (updated.some((entry, index) => entry.last_attempted_at !== current[index].last_attempted_at)) {
       await tx.campaign.update({ where: { id: campaignId }, data: { linkedin_job_queries: updated } });
     }
-    return updated.filter((entry, index) => isLinkedinJobQueryDue(current[index], until)
+    return updated.filter((entry, index) => isLinkedinJobQueryDue(current[index], until, override)
       || (resume && entry.last_attempted_at === attemptedAt));
   });
 }
@@ -84,7 +84,7 @@ async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entri
   }, { timeout: 60_000 });
 }
 
-export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, kind: LinkedinKind, token: string, shutdown: AbortSignal) {
+export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, kind: LinkedinKind, token: string, shutdown: AbortSignal, overrideJobSchedule = false) {
   if (!("campaignId" in job.data)) return;
   const data = job.data;
   const campaign = await prisma.campaign.findFirst({
@@ -97,7 +97,7 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
   const resume = state[stateField] !== undefined;
   const until = state[stateField] ??= Math.floor(Date.now() / 1000);
   await job.updateData(data);
-  const entries = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : await claimDailyJobTargets(data.campaignId, until, resume);
+  const entries = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : await claimDailyJobTargets(data.campaignId, until, resume, overrideJobSchedule);
   if (!entries.length) return;
   const initialSince = kind === "jobs" ? Math.max(0, until - LINKEDIN_JOB_INTERVAL_SECONDS)
     : data.initialSince != null && data.initialSince < until ? data.initialSince : until - 3600;

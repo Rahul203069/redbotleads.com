@@ -13,6 +13,7 @@ import {
   enqueueTwitterCandidateEmbeddings,
   enqueueSourceItemSemanticMatch,
   pollTwitterQueryJobName,
+  pollLinkedinJobsJobName,
   scheduleTwitterPollsJobName,
   twitterPollingQueue,
   twitterPollingQueueName,
@@ -328,6 +329,10 @@ async function main() {
 
   const worker = new Worker<TwitterPollingJobData>(twitterPollingQueueName, async (job, jobToken) => {
     if (job.name === scheduleTwitterPollsJobName) await scheduleCampaigns(job);
+    if (job.name === pollLinkedinJobsJobName) {
+      await scrapeLinkedinCampaign(job, "jobs", token, shutdown.signal, true);
+      return;
+    }
     if (job.name === pollTwitterQueryJobName) {
       const failures: unknown[] = [];
       // Execute each enabled ingestion stage in order. An ordinary failure in

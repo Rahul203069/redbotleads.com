@@ -6,6 +6,7 @@ import { canViewAnalytics } from "@/lib/beta-access";
 import { buildManageableCampaignWhere } from "@/lib/campaign-access";
 import { prisma } from "@/lib/prisma";
 import { linkedinPostQueriesSchema, linkedinJobQueriesSchema, linkedinQueryKey, type LinkedinQuery } from "@/lib/linkedin-query-input";
+import { enqueueManualCampaignPoll, pollLinkedinJobsJobName } from "@/worker/queues";
 
 function retainCheckpoints<T extends LinkedinQuery>(entries: T[], existing: LinkedinQuery[]) {
   const checkpoints = new Map(existing.map((entry) => [linkedinQueryKey(entry), entry.last_scraped_at]));
@@ -78,5 +79,26 @@ export async function saveLinkedinJobTargets(campaignId: string, targets: unknow
   } catch (error) {
     console.error("Could not save LinkedIn job targets", { campaignId, error });
     return { ok: false, message: "Could not save LinkedIn job targets." };
+  }
+}
+
+export async function runLinkedinJobScraping(campaignId: string): Promise<{ status: "queued" | "already_queued" } | { status: "error"; message: string }> {
+  const session = await auth();
+  if (!session?.user?.id) return { status: "error", message: "Sign in to start job scraping." };
+  if (typeof campaignId !== "string" || !campaignId.trim()) return { status: "error", message: "Campaign ID is missing." };
+  const where = buildManageableCampaignWhere({ campaignId: campaignId.trim(), email: session.user.email, userId: session.user.id });
+
+  try {
+    const campaign = await prisma.campaign.findFirst({ where, select: { id: true, isActive: true, enabledPlatforms: true, linkedin_jobs_enabled: true, linkedin_job_queries: true } });
+    if (!campaign) return { status: "error", message: "You do not have permission to manage this campaign." };
+    if (!campaign.isActive) return { status: "error", message: "Resume the campaign before scraping jobs." };
+    const targets = linkedinJobQueriesSchema.safeParse(campaign.linkedin_job_queries);
+    if (!campaign.linkedin_jobs_enabled || !campaign.enabledPlatforms.includes("LINKEDIN") || !targets.success || targets.data.length === 0) {
+      return { status: "error", message: "Enable LinkedIn job scraping and save job targets first." };
+    }
+    return await enqueueManualCampaignPoll(campaign.id, pollLinkedinJobsJobName);
+  } catch (error) {
+    console.error("Could not queue LinkedIn job scraping", { campaignId, error });
+    return { status: "error", message: "Could not queue job scraping. Try again in a moment." };
   }
 }

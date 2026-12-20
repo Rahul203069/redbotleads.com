@@ -24,6 +24,7 @@ export const dailySemanticCampaignJobName = "DAILY_SEMANTIC_CAMPAIGN";
 export const semanticPlaygroundRunJobName = "SEMANTIC_PLAYGROUND_RUN";
 export const pollSubredditRssJobName = "POLL_SUBREDDIT_RSS";
 export const pollTwitterQueryJobName = "POLL_TWITTER_QUERY";
+export const pollLinkedinJobsJobName = "POLL_LINKEDIN_JOBS";
 export const scheduleTwitterPollsJobName = "SCHEDULE_TWITTER_POLLS";
 export const matchCampaignRssPollRunJobName = "MATCH_CAMPAIGN_RSS_POLL_RUN";
 
@@ -31,7 +32,7 @@ export type IngestionJobName = typeof initialIngestJobName | typeof dailyIngestJ
 export type DailySemanticJobName = typeof dailySemanticCampaignJobName;
 export type SemanticPlaygroundJobName = typeof semanticPlaygroundRunJobName;
 export type RssPollingJobName = typeof pollSubredditRssJobName | typeof matchCampaignRssPollRunJobName;
-export type TwitterPollingJobName = typeof pollTwitterQueryJobName | typeof scheduleTwitterPollsJobName;
+export type TwitterPollingJobName = typeof pollTwitterQueryJobName | typeof pollLinkedinJobsJobName | typeof scheduleTwitterPollsJobName;
 export type EmbeddingJobName = "EMBED_LEAD" | "EMBED_LEAD_BATCH" | "EMBED_SOURCE_ITEM";
 export type SemanticJobName = "SEMANTIC_MATCH_LEAD" | "SEMANTIC_MATCH_SOURCE_ITEM";
 export type ClassificationJobName = "CLASSIFY_LEAD" | "GENERATE_REPLIES";
@@ -187,7 +188,7 @@ export const nuvecaRssPollingQueue = new Queue(nuvecaRssPollingQueueName, {
   connection: workerRedisConnection,
 });
 
-export async function enqueueManualTwitterCampaignPoll(campaignId: string) {
+export async function enqueueManualCampaignPoll(campaignId: string, jobName: typeof pollTwitterQueryJobName | typeof pollLinkedinJobsJobName) {
   await withTimeout(
     twitterPollingQueue.waitUntilReady(),
     redisQueueTimeoutMs,
@@ -212,13 +213,14 @@ export async function enqueueManualTwitterCampaignPoll(campaignId: string) {
   );
   if (existingId) return { status: "already_queued" as const };
 
-  const now = Math.floor(Date.now() / 1000);
-  await withTimeout(
-    twitterPollingQueue.add(pollTwitterQueryJobName, {
+  const now = Date.now();
+  const jobId = `${jobName === pollLinkedinJobsJobName ? "linkedin-jobs" : "twitter"}-manual-${campaignId}-${now}`;
+  const job = await withTimeout(
+    twitterPollingQueue.add(jobName, {
       campaignId,
-      initialSince: Math.max(0, now - 3600),
+      initialSince: Math.max(0, Math.floor(now / 1000) - 3600),
     }, {
-      jobId: `twitter-manual-${campaignId}-${Date.now()}`,
+      jobId,
       deduplication: { id: campaignId },
       attempts: workerEnv.TWITTER_JOB_ATTEMPTS,
       backoff: { type: "fixed", delay: workerEnv.TWITTER_POLL_RETRY_DELAY_MS },
@@ -229,7 +231,7 @@ export async function enqueueManualTwitterCampaignPoll(campaignId: string) {
     "Twitter job enqueue",
     "QUEUE_TIMEOUT",
   );
-  return { status: "queued" as const };
+  return { status: job.id === jobId ? "queued" as const : "already_queued" as const };
 }
 
 const LIVE_JOB_STATES = ["waiting", "active", "delayed", "prioritized"] as const;

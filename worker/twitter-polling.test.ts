@@ -44,6 +44,8 @@ test("job targets are eligible once per 24 hours, including after a failed attem
   assert.equal(isLinkedinJobQueryDue(entry, until), true);
   const attempted = { ...entry, last_attempted_at: new Date(until * 1000).toISOString() };
   assert.equal(isLinkedinJobQueryDue(attempted, until + 3600), false);
+  assert.equal(isLinkedinJobQueryDue(attempted, until + 3600, true), true);
+  assert.equal(isLinkedinJobQueryDue(attempted, until - 1, true), false);
   assert.equal(isLinkedinJobQueryDue(attempted, until + LINKEDIN_JOB_INTERVAL_SECONDS - 1), false);
   assert.equal(isLinkedinJobQueryDue(attempted, until + LINKEDIN_JOB_INTERVAL_SECONDS), true);
   assert.equal(isLinkedinJobQueryDue({ ...entry, last_scraped_at: attempted.last_attempted_at }, until + 3600), false);

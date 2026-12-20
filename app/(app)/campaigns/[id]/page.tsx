@@ -14,6 +14,7 @@ import { CampaignTwitterSpend } from "@/components/admin/campaign-twitter-spend"
 import { CampaignLinkedinPollingDialog } from "@/components/admin/campaign-linkedin-polling-dialog";
 import { CampaignLinkedinJobs } from "@/components/campaigns/campaign-linkedin-jobs";
 import { CampaignLinkedinJobTargetsDialog } from "@/components/campaigns/campaign-linkedin-job-targets-dialog";
+import { CampaignLinkedinJobRunButton } from "@/components/campaigns/campaign-linkedin-job-run-button";
 import { linkedinJobQueriesSchema } from "@/lib/linkedin-query-input";
 import { CampaignContentTabs } from "@/components/campaigns/campaign-content-tabs";
 import { CampaignDetailLiveSections } from "@/components/campaigns/campaign-detail-live-sections";
@@ -280,6 +281,7 @@ export default async function CampaignDetailPage({
   const classifiedLeads = initialLeads.filter((lead) => lead.ai !== null && lead.score >= MIN_VISIBLE_LEAD_SCORE);
   const canExportLeads = isAdminAccount || canManage;
   const leadDateLabel = getLeadDateSelectionLabel(leadDateSelection, browserTimeZone);
+  const jobTargets = linkedinJobQueriesSchema.safeParse(campaign.linkedin_job_queries).data ?? [];
 
   return (
     <CampaignLeadFilterLoadingProvider filterKey={leadDateFilterKey}>
@@ -483,8 +485,14 @@ export default async function CampaignDetailPage({
       {!isTrialExpired ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CampaignContentTabs campaignId={campaign.id} tab={contentTab} dateFilter={leadDateFilter} />
-          {canManage ? <CampaignLinkedinJobTargetsDialog campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
-            targets={(linkedinJobQueriesSchema.safeParse(campaign.linkedin_job_queries).data ?? []).map(({ query, location }) => ({ query, location }))} /> : null}
+          {canManage ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <CampaignLinkedinJobTargetsDialog campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
+                targets={jobTargets.map(({ query, location }) => ({ query, location }))} />
+              <CampaignLinkedinJobRunButton campaignId={campaign.id} isActive={campaign.isActive}
+                configured={campaign.linkedin_jobs_enabled && campaign.enabledPlatforms.includes("LINKEDIN") && jobTargets.length > 0} />
+            </div>
+          ) : null}
         </div>
       ) : null}
       {showingJobs ? (

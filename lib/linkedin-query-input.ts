@@ -23,7 +23,9 @@ export function linkedinQueryKey(entry: LinkedinQuery) {
 
 export const LINKEDIN_JOB_INTERVAL_SECONDS = 24 * 60 * 60;
 
-export function isLinkedinJobQueryDue(entry: LinkedinJobQuery, until: number) {
+export function isLinkedinJobQueryDue(entry: LinkedinJobQuery, until: number, override = false) {
   const previousAttempt = entry.last_attempted_at ?? entry.last_scraped_at;
-  return !previousAttempt || Math.floor(Date.parse(previousAttempt) / 1000) <= until - LINKEDIN_JOB_INTERVAL_SECONDS;
+  if (!previousAttempt) return true;
+  const previousSeconds = Math.floor(Date.parse(previousAttempt) / 1000);
+  return override ? previousSeconds < until : previousSeconds <= until - LINKEDIN_JOB_INTERVAL_SECONDS;
 }

@@ -137,12 +137,11 @@ export function CampaignLeadInbox({
     .map((lead) => lead.id);
   const firstJustAddedLeadId = visibleJustAddedLeadIds[0] ?? null;
   const resolvedEmptyState = resolveCampaignLeadEmptyState({
+    leadCount: leads.length,
     mode: emptyStateMode,
     syncStatus,
   });
-  const isProcessing = syncStatus === "QUEUED" || syncStatus === "PROCESSING";
-  const shouldShowWaitingState = emptyStateMode === "WAITING"
-    || (emptyStateMode === "AUTO" && (isProcessing || (leads.length === 0 && resolvedEmptyState === "WAITING")));
+  const shouldShowWaitingState = resolvedEmptyState === "WAITING";
   const freshnessSummary = previousVisitAt
     ? newSinceVisitCount > 0
       ? `${newSinceVisitCount} new since your last visit.`

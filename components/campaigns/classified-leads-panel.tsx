@@ -105,13 +105,12 @@ export function ClassifiedLeadsPanel({
     () => filteredLeads.filter((lead) => lead.score >= MIN_COPY_LEAD_SCORE),
     [filteredLeads],
   );
-  const isProcessing = syncStatus === "QUEUED" || syncStatus === "PROCESSING";
   const resolvedEmptyState = resolveCampaignLeadEmptyState({
+    leadCount: classifiedLeads.length,
     mode: emptyStateMode,
     syncStatus,
   });
-  const shouldShowWaitingState = emptyStateMode === "WAITING"
-    || (emptyStateMode === "AUTO" && (isProcessing || (classifiedLeads.length === 0 && resolvedEmptyState === "WAITING")));
+  const shouldShowWaitingState = resolvedEmptyState === "WAITING";
 
   async function handleCopyVisibleLeads() {
     setIsCopying(true);

@@ -57,7 +57,7 @@ export async function CampaignLinkedinJobs({ campaignId, enabled, page, timeZone
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#3b3b3b] bg-[#141414] px-5 py-11 text-center">
           <BriefcaseBusiness aria-hidden="true" className="h-8 w-8 text-[#8cbeff]" />
           <p className="font-semibold text-white">{dateLabel === "Today" ? "No jobs posted today yet" : "No jobs in this period"}</p>
-          <p className="max-w-md text-sm leading-6 text-[#a3a3a3]">{enabled ? "New matching job listings will appear after the next hourly scrape." : "LinkedIn job scraping is currently disabled for this campaign."}</p>
+          <p className="max-w-md text-sm leading-6 text-[#a3a3a3]">{enabled ? "New matching job listings will appear after the next daily scrape." : "LinkedIn job scraping is currently disabled for this campaign."}</p>
         </div>
       )}
       {pages > 1 ? <nav aria-label="LinkedIn jobs pagination" className="flex items-center justify-between text-sm text-[#a3a3a3]">

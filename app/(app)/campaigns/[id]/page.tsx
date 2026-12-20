@@ -13,6 +13,8 @@ import { CampaignTwitterRunButton } from "@/components/admin/campaign-twitter-ru
 import { CampaignTwitterSpend } from "@/components/admin/campaign-twitter-spend";
 import { CampaignLinkedinPollingDialog } from "@/components/admin/campaign-linkedin-polling-dialog";
 import { CampaignLinkedinJobs } from "@/components/campaigns/campaign-linkedin-jobs";
+import { CampaignLinkedinJobTargetsDialog } from "@/components/campaigns/campaign-linkedin-job-targets-dialog";
+import { linkedinJobQueriesSchema } from "@/lib/linkedin-query-input";
 import { CampaignContentTabs } from "@/components/campaigns/campaign-content-tabs";
 import { CampaignDetailLiveSections } from "@/components/campaigns/campaign-detail-live-sections";
 import { CampaignLeadFilterLoadingProvider } from "@/components/campaigns/campaign-lead-filter-loading-provider";
@@ -349,7 +351,7 @@ export default async function CampaignDetailPage({
                   timeZone={browserTimeZone}
                 />
                 <CampaignLinkedinPollingDialog campaignId={campaign.id} postsEnabled={campaign.linkedin_posts_enabled}
-                  jobsEnabled={campaign.linkedin_jobs_enabled} postQueries={campaign.linkedin_post_queries} jobQueries={campaign.linkedin_job_queries} />
+                  postQueries={campaign.linkedin_post_queries} />
                 {sync?.status === "COMPLETED" || latestSemanticRun?.completedAt ? (
                   <Link className="w-full sm:w-auto" href={`/campaigns/${campaign.id}/analytics`}>
                     <Button
@@ -478,7 +480,13 @@ export default async function CampaignDetailPage({
       {publicViewStats ? <CampaignPublicViewStats stats={publicViewStats} /> : null}
 
       <div id="campaign-results" className="space-y-5 scroll-mt-5">
-      {!isTrialExpired ? <CampaignContentTabs campaignId={campaign.id} tab={contentTab} dateFilter={leadDateFilter} /> : null}
+      {!isTrialExpired ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <CampaignContentTabs campaignId={campaign.id} tab={contentTab} dateFilter={leadDateFilter} />
+          {canManage ? <CampaignLinkedinJobTargetsDialog campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
+            targets={(linkedinJobQueriesSchema.safeParse(campaign.linkedin_job_queries).data ?? []).map(({ query, location }) => ({ query, location }))} /> : null}
+        </div>
+      ) : null}
       {showingJobs ? (
         <CampaignLinkedinJobs campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
           page={Math.max(1, Math.min(10000, Number.parseInt(resolvedSearchParams.jobsPage ?? "1", 10) || 1))} timeZone={browserTimeZone}

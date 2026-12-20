@@ -105,7 +105,7 @@ export function evaluateHarvestRun(kind: LinkedinKind, status: string, rows: unk
 export function createHarvestClient(token: string, signal: AbortSignal, fetcher = fetch) {
   const apify = createTwitterApifyClient(token, signal, fetcher);
   return {
-    async start(kind: LinkedinKind, entries: LinkedinQuery[], since: number, maxItems: number) {
+    async start(kind: LinkedinKind, entries: LinkedinQuery[], since: number, maxItems: number, until = Math.floor(Date.now() / 1000)) {
       const searchQueries = entries.map((entry) => entry.query);
       if (kind === "jobs" && (entries.length !== 1 || !("location" in entries[0]))) throw new Error("A LinkedIn job search requires one query and location");
       const cap = kind === "posts" ? entries.length * (maxItems * 0.002 + 0.001) + 0.001 : maxItems * 0.001 + 0.002;
@@ -114,7 +114,7 @@ export function createHarvestClient(token: string, signal: AbortSignal, fetcher 
         maxPosts: maxItems, scrapeComments: false, scrapeReactions: false,
       } : {
         searchQueries, locations: [(entries[0] as LinkedinQuery & { location: string }).location],
-        postedLimit: getLinkedinJobDateFilter(since, Math.floor(Date.now() / 1000)), maxItems,
+        postedLimit: getLinkedinJobDateFilter(since, until), maxItems,
       };
       return apify.start(`harvestapi~linkedin-${kind === "posts" ? "post" : "job"}-search`,
         new URLSearchParams({ timeout: "600", maxTotalChargeUsd: cap.toFixed(5) }), input);

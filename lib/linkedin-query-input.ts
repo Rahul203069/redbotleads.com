@@ -11,6 +11,7 @@ export const linkedinJobQueriesSchema = z.array(z.object({
   query: z.string().trim().min(1).max(500),
   location: z.string().trim().min(1),
   last_scraped_at: checkpoint,
+  last_attempted_at: checkpoint.optional(),
 }));
 export type LinkedinPostQuery = z.infer<typeof linkedinPostQueriesSchema>[number];
 export type LinkedinJobQuery = z.infer<typeof linkedinJobQueriesSchema>[number];
@@ -18,4 +19,11 @@ export type LinkedinQuery = LinkedinPostQuery | LinkedinJobQuery;
 
 export function linkedinQueryKey(entry: LinkedinQuery) {
   return JSON.stringify([entry.query, "location" in entry ? entry.location : null]);
+}
+
+export const LINKEDIN_JOB_INTERVAL_SECONDS = 24 * 60 * 60;
+
+export function isLinkedinJobQueryDue(entry: LinkedinJobQuery, until: number) {
+  const previousAttempt = entry.last_attempted_at ?? entry.last_scraped_at;
+  return !previousAttempt || Math.floor(Date.parse(previousAttempt) / 1000) <= until - LINKEDIN_JOB_INTERVAL_SECONDS;
 }

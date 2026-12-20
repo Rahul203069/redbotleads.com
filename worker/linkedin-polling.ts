@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Job } from "bullmq";
 import { prisma } from "@/lib/prisma";
-import { linkedinJobQueriesSchema, linkedinPostQueriesSchema, linkedinQueryKey, type LinkedinQuery } from "@/lib/linkedin-query-input";
+import { isLinkedinJobQueryDue, LINKEDIN_JOB_INTERVAL_SECONDS, linkedinJobQueriesSchema, linkedinPostQueriesSchema, linkedinQueryKey, type LinkedinQuery } from "@/lib/linkedin-query-input";
 import type { Prisma } from "../generated/prisma/client";
 import { workerEnv } from "./config";
 import { workerLogger } from "./logger";
@@ -10,6 +10,26 @@ import type { TwitterPollingJobData } from "./queues";
 
 export const linkedinPostsFilter = { isActive: true, linkedin_posts_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
 export const linkedinJobsFilter = { isActive: true, linkedin_jobs_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
+
+async function claimDailyJobTargets(campaignId: string, until: number, resume: boolean) {
+  const attemptedAt = new Date(until * 1000).toISOString();
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Campaign" WHERE id = ${campaignId} FOR UPDATE`;
+    const campaign = await tx.campaign.findFirst({
+      where: { id: campaignId, ...linkedinJobsFilter },
+      select: { linkedin_job_queries: true },
+    });
+    if (!campaign) return [];
+    const current = linkedinJobQueriesSchema.parse(campaign.linkedin_job_queries);
+    const updated = current.map((entry) => isLinkedinJobQueryDue(entry, until)
+      ? { ...entry, last_attempted_at: attemptedAt } : entry);
+    if (updated.some((entry, index) => entry.last_attempted_at !== current[index].last_attempted_at)) {
+      await tx.campaign.update({ where: { id: campaignId }, data: { linkedin_job_queries: updated } });
+    }
+    return updated.filter((entry, index) => isLinkedinJobQueryDue(current[index], until)
+      || (resume && entry.last_attempted_at === attemptedAt));
+  });
+}
 
 function planBatches(entries: LinkedinQuery[], kind: LinkedinKind, until: number, initialSince: number) {
   const groups = new Map<number, LinkedinQuery[]>();
@@ -72,14 +92,17 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
     select: { linkedin_post_queries: true, linkedin_job_queries: true },
   });
   if (!campaign) return;
-  const entries = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : linkedinJobQueriesSchema.parse(campaign.linkedin_job_queries);
-  if (!entries.length) return;
   const state = data.linkedinState ??= { runs: {} };
   const stateField = kind === "posts" ? "postsUntil" : "jobsUntil";
+  const resume = state[stateField] !== undefined;
   const until = state[stateField] ??= Math.floor(Date.now() / 1000);
-  const initialSince = data.initialSince != null && data.initialSince < until ? data.initialSince : until - 3600;
-  const batches = planBatches(entries, kind, until, initialSince);
   await job.updateData(data);
+  const entries = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : await claimDailyJobTargets(data.campaignId, until, resume);
+  if (!entries.length) return;
+  const initialSince = kind === "jobs" ? Math.max(0, until - LINKEDIN_JOB_INTERVAL_SECONDS)
+    : data.initialSince != null && data.initialSince < until ? data.initialSince : until - 3600;
+  const batches = planBatches(entries, kind, until, initialSince);
+  if (!batches.length) return;
   const client = createHarvestClient(token, AbortSignal.any([shutdown, AbortSignal.timeout(20 * 60_000)]));
   const maxItems = Math.min(500, (kind === "posts" ? workerEnv.LINKEDIN_POST_MAX_ITEMS : workerEnv.LINKEDIN_JOB_MAX_ITEMS) * 2 ** job.attemptsMade);
   let incomplete = false;
@@ -89,7 +112,7 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
     try {
       let run = state.runs[key];
       if (!run || (run.retryAfterAttempt !== undefined && run.retryAfterAttempt < job.attemptsMade)) {
-        run = { id: await client.start(kind, batch.entries, batch.since, maxItems), maxItems };
+        run = { id: await client.start(kind, batch.entries, batch.since, maxItems, until), maxItems };
         state.runs[key] = run;
         await job.updateData(data);
       }

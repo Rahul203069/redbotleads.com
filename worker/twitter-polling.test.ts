@@ -5,7 +5,8 @@ import { createXquikClient, evaluateXquikResult } from "./xquik";
 import { recoverTwitterWindow } from "./twitter-apify";
 import { buildKaitoSearchTerm, createKaitoClient, evaluateKaitoResult, KAITO_MAX_ITEMS } from "./kaito";
 import { createKnowtenClient, evaluateKnowtenResult, KNOWTEN_MAX_ITEMS } from "./knowten";
-import { evaluateHarvestRun, getLinkedinJobDateFilter } from "./harvest-linkedin";
+import { createHarvestClient, evaluateHarvestRun, getLinkedinJobDateFilter } from "./harvest-linkedin";
+import { isLinkedinJobQueryDue, linkedinJobQueriesSchema, LINKEDIN_JOB_INTERVAL_SECONDS } from "../lib/linkedin-query-input";
 
 const until = 1797505200;
 const window = { since: until - 3600, until, queries: ["seo", "web design"] };
@@ -36,6 +37,28 @@ test("HarvestAPI job listings normalize title and company, and reject unsupporte
   assert.equal(evaluateHarvestRun("jobs", "SUCCEEDED", [], "[ERROR] Unsupported input", entries, window.since, window.until, 100).complete.size, 0);
   assert.equal(getLinkedinJobDateFilter(window.since, window.until), "24h");
   assert.equal(getLinkedinJobDateFilter(window.until - 2 * 86400, window.until), "week");
+});
+
+test("job targets are eligible once per 24 hours, including after a failed attempt", () => {
+  const [entry] = linkedinJobQueriesSchema.parse([{ query: "Freight coordinator", location: "United Kingdom" }]);
+  assert.equal(isLinkedinJobQueryDue(entry, until), true);
+  const attempted = { ...entry, last_attempted_at: new Date(until * 1000).toISOString() };
+  assert.equal(isLinkedinJobQueryDue(attempted, until + 3600), false);
+  assert.equal(isLinkedinJobQueryDue(attempted, until + LINKEDIN_JOB_INTERVAL_SECONDS - 1), false);
+  assert.equal(isLinkedinJobQueryDue(attempted, until + LINKEDIN_JOB_INTERVAL_SECONDS), true);
+  assert.equal(isLinkedinJobQueryDue({ ...entry, last_scraped_at: attempted.last_attempted_at }, until + 3600), false);
+});
+
+test("job targets use HarvestAPI's current title and location parameters with a 24-hour initial window", async () => {
+  const [entry] = linkedinJobQueriesSchema.parse([{ query: "Freight coordinator", location: "United Kingdom" }]);
+  const client = createHarvestClient("test", new AbortController().signal, async (input, init) => {
+    assert.match(String(input), /harvestapi~linkedin-job-search\/runs/);
+    assert.deepEqual(JSON.parse(String(init?.body)), {
+      searchQueries: ["Freight coordinator"], locations: ["United Kingdom"], postedLimit: "24h", maxItems: 100,
+    });
+    return Response.json({ data: { id: "job-run" } });
+  });
+  assert.equal(await client.start("jobs", [entry], until - LINKEDIN_JOB_INTERVAL_SECONDS, 100, until), "job-run");
 });
 
 test("new queries use the initial window, and checkpointed queries catch up with overlap", () => {

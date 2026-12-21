@@ -1,169 +1,207 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Bell, BriefcaseBusiness, Check, Menu, MessageSquareText, ScanSearch } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, ScanSearch, Sparkles } from "lucide-react";
 
 import { BrandLogo } from "@/components/app/brand-logo";
-import { LandingLeadPreview, LandingPlatformMark } from "@/components/landing-lead-preview";
-import styles from "./landing-page.module.css";
 
 export const metadata: Metadata = {
-  title: "Social lead discovery across Reddit, X and LinkedIn | Redleadsai",
-  description: "Find buyer intent in public conversations on Reddit, X and LinkedIn. Qualify leads with AI and discover LinkedIn job listings by title and location.",
+  title: "Find relevant conversations on Reddit and X | Redleadsai",
+  description:
+    "Find posts worth your attention on Reddit and X, understand the conversation, and show up with a useful response.",
 };
 
-const platforms = [
-  { source: "Reddit", title: "Community questions", copy: "Find people asking for advice, comparing tools and recommending service providers in relevant communities." },
-  { source: "X", title: "Public requests", copy: "Monitor public conversations for specific problems, requests and recommendations using Boolean searches." },
-  { source: "LinkedIn", title: "Professional buying signals", copy: "Find posts where businesses are seeking partners or services, and track companies hiring for your target roles." },
+const examples = [
+  {
+    platform: "Reddit",
+    place: "r/smallbusiness",
+    title: "How are you keeping client handoffs from getting lost?",
+    context: "A team is looking for a better way to manage a recurring problem.",
+    topic: "Operations",
+    logo: "/reddit-mark.png",
+  },
+  {
+    platform: "X",
+    place: "Public conversation",
+    title: "What tools actually make customer support easier for a small team?",
+    context: "Someone is asking for practical recommendations and real experience.",
+    topic: "Customer support",
+    logo: "/x-mark.svg",
+  },
+] as const;
+
+const features = [
+  {
+    icon: ScanSearch,
+    number: "01",
+    title: "Spot the right posts",
+    copy: "Find discussions connected to the problems your business solves, instead of hunting through a crowded feed.",
+  },
+  {
+    icon: Sparkles,
+    number: "02",
+    title: "Understand the context",
+    copy: "See what people are asking for and why a conversation may be relevant before you decide to take part.",
+  },
+  {
+    icon: MessageCircle,
+    number: "03",
+    title: "Join with something useful",
+    copy: "Bring your expertise to the discussion with a helpful response that fits the moment.",
+  },
 ] as const;
 
 const steps = [
-  { icon: ScanSearch, title: "Define your market", copy: "Set up a campaign with your offering, topics and search queries. Choose relevant sources and job targets." },
-  { icon: MessageSquareText, title: "Find the intent", copy: "Review posts matched to your campaign through semantic search and AI qualification. See a score, context and the original post." },
-  { icon: Bell, title: "Act on the opportunity", copy: "Review your qualified leads and follow up with useful advice. Connect Telegram to receive new qualifying opportunities." },
-];
+  ["01", "Set your focus", "Start with the topics and customer problems that matter to your business."],
+  ["02", "Review relevant posts", "Look at the conversation and decide where your knowledge can add value."],
+  ["03", "Join thoughtfully", "Respond in your own voice and make the exchange useful for the person who asked."],
+] as const;
+
+function PlatformMark({ platform, logo }: { platform: "Reddit" | "X"; logo: string }) {
+  return (
+    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${platform === "Reddit" ? "bg-white" : "bg-black"}`}>
+      <Image src={logo} alt="" width={platform === "Reddit" ? 29 : 24} height={platform === "Reddit" ? 29 : 24} className={platform === "Reddit" ? "h-[29px] w-[29px]" : "h-6 w-6"} />
+    </span>
+  );
+}
 
 export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <a href="#main" className={styles.skip}>Skip to content</a>
-      <header className={styles.header}>
-        <nav className={styles.nav} aria-label="Main navigation">
-          <Link href="/" className={styles.brand}><BrandLogo showMark className="text-xl font-medium" /></Link>
-          <div className={styles.navLinks}>
-            <a href="#sources">Sources</a>
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
+    <div className="min-h-screen overflow-hidden bg-[#050505] text-white selection:bg-brand-green/30">
+      <a href="#main" className="sr-only rounded-lg bg-brand-green px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]">
+        Skip to content
+      </a>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[850px] overflow-hidden">
+        <div className="absolute -left-40 -top-72 h-[660px] w-[660px] rounded-full bg-brand-green/[0.09] blur-[130px]" />
+        <div className="absolute -right-52 top-28 h-[660px] w-[660px] rounded-full bg-brand-green/[0.07] blur-[145px]" />
+      </div>
+
+      <header className="relative z-20 border-b border-white/10 bg-[#070807]/85 backdrop-blur-xl">
+        <nav aria-label="Main navigation" className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+          <Link href="/" aria-label="Redleadsai home" className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+            <BrandLogo showMark className="text-xl font-bold tracking-[-0.06em]" />
+          </Link>
+          <div className="hidden items-center gap-8 md:flex">
+            <a href="#features" className="rounded text-sm font-medium text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green">Why Redleadsai</a>
+            <a href="#how-it-works" className="rounded text-sm font-medium text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green">How it works</a>
           </div>
-          <div className={styles.navActions}>
-            <Link className={styles.signIn} href="/login">Sign in</Link>
-            <Link className={styles.navButton} href="/signup">Get started <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
-            <details className={styles.mobileMenu}>
-              <summary aria-label="Open navigation"><Menu size={18} strokeWidth={1.5} aria-hidden /></summary>
-              <div><a href="#sources">Sources</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><Link href="/login">Sign in</Link></div>
-            </details>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <Link href="/login" className="hidden rounded text-sm font-medium text-zinc-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green sm:inline-flex">Sign in</Link>
+            <Link href="/signup" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-green px-4 text-sm font-semibold text-black transition-colors hover:bg-brand-green-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green sm:px-5">
+              <span className="min-[420px]:hidden">Get started</span>
+              <span className="hidden min-[420px]:inline">Create workspace</span>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
         </nav>
       </header>
 
-      <main id="main">
-        <section className={styles.hero}>
-          <div className={styles.heroIntro}>
-            <div>
-              <div className={styles.eyebrow}><span aria-hidden /> Social lead discovery</div>
-              <h1>Find buyers while<br className={styles.desktopBreak} /> they&rsquo;re asking</h1>
+      <main id="main" className="relative z-10">
+        <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-20 sm:px-8 sm:pt-24 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:pb-32 lg:pt-32">
+          <div>
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-brand-green/25 bg-brand-green/[0.07] px-3 py-2 text-xs font-semibold text-brand-green sm:px-4">
+              <span className="flex items-center gap-1.5"><Image src="/reddit-mark.png" alt="" width={20} height={20} className="h-5 w-5" />Reddit</span>
+              <span aria-hidden="true" className="text-zinc-500">+</span>
+              <span className="flex items-center gap-1.5"><span className="grid h-5 w-5 place-items-center rounded bg-black"><Image src="/x-mark.svg" alt="" width={12} height={12} className="h-3 w-3" /></span>X</span>
+              <span className="ml-1 text-zinc-300">Conversation discovery</span>
             </div>
-            <div className={styles.heroAside}>
-              <p>Discover people looking for your product or service on Reddit, X and LinkedIn. Find the posts that matter, qualify buying intent and uncover hiring signals.</p>
-              <div className={styles.heroActions}>
-                <Link href="/signup" className={styles.primary}>Create workspace <ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link>
-                <a href="#preview" className={styles.secondary}>Explore the product <ArrowDownRight size={18} strokeWidth={1.5} aria-hidden /></a>
-              </div>
+            <h1 className="mt-7 max-w-[11ch] font-display text-5xl font-bold leading-[1.04] tracking-[-0.055em] sm:text-6xl lg:text-[5.3rem]">
+              Find the conversations <span className="text-brand-green">worth joining</span> on Reddit and X.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-zinc-300 sm:text-xl">
+              Spot posts where people are talking about problems your business can help solve. Understand the context, then show up with something useful to say.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href="/signup" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand-green px-7 text-sm font-bold text-black transition-colors hover:bg-brand-green-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green">
+                Create workspace <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+              <a href="#how-it-works" className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/15 px-7 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green">See how it works</a>
             </div>
+            <p className="mt-6 text-sm text-zinc-500">Useful conversations start with listening.</p>
           </div>
-          <div id="preview" className={styles.preview}>
-            <div className={styles.previewBar}>
-              <span>Discover leads across</span>
-              <div>{platforms.map(({ source }) => <span key={source}><LandingPlatformMark source={source} size={18} />{source}</span>)}</div>
+
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div aria-hidden="true" className="absolute inset-7 rounded-[48px] bg-brand-green/15 blur-[70px]" />
+            <div className="relative rounded-[30px] border border-white/10 bg-[#0c0e0d] p-4 shadow-[0_30px_100px_rgba(0,0,0,0.55)] sm:p-6">
+              <div className="border-b border-white/10 px-1 pb-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-green">A closer look</p>
+                <h2 className="mt-1 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">Conversations worth your attention</h2>
+              </div>
+              <div className="mt-5 space-y-3">
+                {examples.map((example) => (
+                  <article key={example.platform} className="rounded-2xl border border-white/10 bg-[#141715] p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <PlatformMark platform={example.platform} logo={example.logo} />
+                        <span><span className="block text-sm font-semibold text-white">{example.platform}</span><span className="block text-xs text-zinc-500">{example.place}</span></span>
+                      </div>
+                      <span className="rounded-full border border-brand-green/20 bg-brand-green/[0.07] px-3 py-1 text-xs font-medium text-brand-green">{example.topic}</span>
+                    </div>
+                    <h3 className="mt-5 text-base font-semibold leading-6 text-white sm:text-lg">{example.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-zinc-400">{example.context}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="px-1 pt-4 text-xs text-zinc-500">Illustrative examples of the conversations businesses look for.</p>
             </div>
-            <LandingLeadPreview />
           </div>
         </section>
 
-        <section id="sources" className={styles.sourceSection}>
-          <div className={styles.container}>
-            <div className={styles.sectionIntro}>
-              <h2>Where your buyers talk</h2>
-              <p>Three sources of public conversations, one place to find opportunities relevant to your business.</p>
+        <section id="features" className="scroll-mt-24 border-y border-white/10 bg-[#0b0d0b] py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-green">From noise to opportunity</p>
+              <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.04em] sm:text-5xl">Be part of the right conversation.</h2>
+              <p className="mt-5 text-lg leading-8 text-zinc-400">A relevant post is an invitation to be helpful. Find the right moment and respond with the context it deserves.</p>
             </div>
-            <div className={styles.platforms}>
-              {platforms.map(({ source, title, copy }) => (
-                <article key={source} className={styles.platform}>
-                  <div className={styles.platformName}><LandingPlatformMark source={source} size={24} /><span>{source}</span></div>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {features.map((feature) => (
+                <article key={feature.number} className="rounded-3xl border border-white/10 bg-[#121512] p-6 sm:p-8">
+                  <div className="flex items-start justify-between">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-brand-green/20 bg-brand-green/10 text-brand-green"><feature.icon aria-hidden="true" className="h-6 w-6" /></span>
+                    <span className="font-mono text-xs text-zinc-600">{feature.number}</span>
+                  </div>
+                  <h3 className="mt-9 font-display text-2xl font-semibold tracking-tight">{feature.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-zinc-400">{feature.copy}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="features" className={styles.featureSection}>
-          <div className={styles.container}>
-            <div className={styles.featureLead}>
-              <div className={styles.featureCopy}>
-                <div className={styles.eyebrow}><span aria-hidden /> Lead qualification</div>
-                <h2>Understand why a post is worth your time</h2>
-                <p>Redleadsai compares posts with your campaign’s focus and uses AI to identify buying intent. See the reasoning behind the lead score before you reach out.</p>
-                <ul className={styles.checks}>
-                  <li><Check size={18} strokeWidth={1.5} /> Semantic relevance matching</li>
-                  <li><Check size={18} strokeWidth={1.5} /> AI lead classification</li>
-                  <li><Check size={18} strokeWidth={1.5} /> Original source and context</li>
-                </ul>
-              </div>
-              <div className={styles.qualificationVisual} aria-label="Illustrative lead qualification">
-                <div className={styles.quoteHeader}><LandingPlatformMark source="LinkedIn" size={20} /> LinkedIn post <span>Illustrative example</span></div>
-                <blockquote>“Looking for a freight forwarder who can handle regular EU shipments. Any recommendations?”</blockquote>
-                <div className={styles.qualSteps}>
-                  <div><span className={styles.stepDot}><Check size={14} strokeWidth={1.5} /></span><div><strong>Relevant to campaign</strong><p>International freight forwarding</p></div></div>
-                  <div><span className={styles.stepDot}><Check size={14} strokeWidth={1.5} /></span><div><strong>Buying intent identified</strong><p>Actively requesting a service provider</p></div></div>
-                  <div className={styles.qualified}><span className={styles.stepDot}><Check size={14} strokeWidth={1.5} /></span><div><strong>Qualified lead</strong><p>Review the conversation and follow up</p></div><span className={styles.qualScore}>92<small>/100</small></span></div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.jobsFeature}>
-              <div className={styles.jobsVisual} aria-label="Illustrative LinkedIn job feed">
-                <div className={styles.jobsTop}><LandingPlatformMark source="LinkedIn" size={24} /><div><strong>Targeted job openings</strong><small>Example campaign</small></div><BriefcaseBusiness size={20} strokeWidth={1.5} /></div>
-                <div className={styles.targetRow}><span>Target titles</span><strong>Logistics &amp; import/export</strong></div>
-                <div className={styles.targetRow}><span>Locations</span><strong>Netherlands, United Kingdom</strong></div>
-                <div className={styles.jobList}>
-                  <div><div><strong>International Logistics Coordinator</strong><p>Netherlands</p></div><Check size={18} strokeWidth={1.5} /></div>
-                  <div><div><strong>Import Export Specialist</strong><p>United Kingdom</p></div><Check size={18} strokeWidth={1.5} /></div>
-                </div>
-                <div className={styles.sampleNote}>Example job matches</div>
-              </div>
-              <div className={styles.featureCopy}>
-                <div className={styles.eyebrow}><LandingPlatformMark source="LinkedIn" size={18} /> LinkedIn jobs</div>
-                <h2>Find companies hiring for the problems you solve</h2>
-                <p>Job openings can reveal business needs. Monitor LinkedIn jobs by specific titles and locations and review the matches in a separate campaign feed.</p>
-                <ul className={styles.checks}>
-                  <li><Check size={18} strokeWidth={1.5} /> Custom job titles and locations</li>
-                  <li><Check size={18} strokeWidth={1.5} /> Separate LinkedIn jobs feed</li>
-                </ul>
-              </div>
-            </div>
+        <section id="how-it-works" className="scroll-mt-24 mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-green">How it works</p>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.04em] sm:text-5xl">A simple path from discovery to dialogue.</h2>
+            <p className="mt-6 text-lg leading-8 text-zinc-400">Keep your attention on people and their questions, rather than on another endless feed.</p>
           </div>
+          <ol className="space-y-3">
+            {steps.map(([number, title, copy]) => (
+              <li key={number} className="flex gap-5 rounded-2xl border border-white/10 bg-[#111311] p-5 sm:gap-7 sm:p-7">
+                <span className="font-mono text-sm font-bold text-brand-green">{number}</span>
+                <div><h3 className="font-display text-xl font-semibold">{title}</h3><p className="mt-2 text-base leading-7 text-zinc-400">{copy}</p></div>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="how-it-works" className={styles.workflow}>
-          <div className={styles.container}>
-            <div className={styles.sectionIntro}><h2>From discovery to dialogue</h2><p>Give every campaign a clear focus, review meaningful results and connect with people at the right moment.</p></div>
-            <ol className={styles.steps}>
-              {steps.map((step, index) => (
-                <li key={step.title} className={styles.workflowStep}>
-                  <div><span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span><step.icon strokeWidth={1.5} size={20} aria-hidden /></div>
-                  <h3>{step.title}</h3><p>{step.copy}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className={styles.cta}>
-          <div className={styles.container}>
-            <div className={styles.ctaInner}>
-              <div><h2>Be part of the conversation</h2><p>Start discovering leads where your customers are already asking for help.</p></div>
-              <Link href="/signup" className={styles.primary}>Create workspace <ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link>
+        <section className="px-5 pb-20 sm:px-8 sm:pb-28">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[30px] border border-brand-green/20 bg-[#111a12] px-6 py-16 text-center sm:px-12 sm:py-20">
+            <div aria-hidden="true" className="absolute -right-32 -top-40 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-[100px]" />
+            <div className="relative mx-auto max-w-3xl">
+              <h2 className="font-display text-3xl font-bold tracking-[-0.04em] sm:text-5xl">Your next customer conversation could already be happening.</h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-zinc-300">Find the posts that matter. Bring your perspective to the discussion.</p>
+              <Link href="/signup" className="mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand-green px-8 text-sm font-bold text-black transition-colors hover:bg-brand-green-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green">
+                Create workspace <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.container}>
-          <Link href="/" className={styles.brand}><BrandLogo showMark className="text-lg font-medium" /></Link>
-          <div><a href="#sources">Sources</a><a href="#features">Features</a><Link href="/login">Sign in</Link></div>
+      <footer className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <BrandLogo showMark className="text-lg font-bold tracking-[-0.06em]" />
           <p>© {new Date().getFullYear()} Redleadsai. Platform marks belong to their respective owners.</p>
         </div>
       </footer>

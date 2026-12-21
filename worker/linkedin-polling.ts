@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { passive, recordBatch, type Batch } from "./linkedin-analytics";
 import type { Job } from "bullmq";
 import { prisma } from "@/lib/prisma";
 import { isLinkedinJobQueryDue, LINKEDIN_JOB_INTERVAL_SECONDS, linkedinJobQueriesSchema, linkedinPostQueriesSchema, linkedinQueryKey, type LinkedinQuery } from "@/lib/linkedin-query-input";
@@ -59,7 +60,7 @@ async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entri
       where: { id: campaignId, ...(kind === "posts" ? linkedinPostsFilter : linkedinJobsFilter) },
       select: { linkedin_post_queries: true, linkedin_job_queries: true },
     });
-    if (!campaign) return { created: 0, pending: 0 };
+    if (!campaign) return { created: 0, pending: 0, insertion: { fresh: new Set<string>(), eligible: new Set<string>() } };
     const current = kind === "posts" ? linkedinPostQueriesSchema.parse(campaign.linkedin_post_queries) : linkedinJobQueriesSchema.parse(campaign.linkedin_job_queries);
     const eligible = entries.filter((entry) => current.some((value) => linkedinQueryKey(value) === linkedinQueryKey(entry) && value.last_scraped_at === entry.last_scraped_at));
     const queries = new Set(eligible.map((entry) => entry.query));
@@ -68,8 +69,8 @@ async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entri
     await tx.sourceItem.createMany({ data: records.map(({ query: _query, rawJson, ...item }) => ({
       ...item, rawJson: rawJson as Prisma.InputJsonValue, platform: "LINKEDIN", collectionProvider: "harvestapi",
     })), skipDuplicates: true });
-    const sources = await tx.sourceItem.findMany({ where: { platform: "LINKEDIN", externalId: { in: records.map((record) => record.externalId) } }, select: { id: true } });
-    const inserted = await tx.sourceCandidate.createMany({ data: sources.map(({ id }) => ({ campaignId, sourceItemId: id,
+    const sources = await tx.sourceItem.findMany({ where: { platform: "LINKEDIN", externalId: { in: records.map((record) => record.externalId) } }, select: { id: true, externalId: true } });
+    const inserted = await tx.sourceCandidate.createManyAndReturn({ select: { sourceItemId: true }, data: sources.map(({ id }) => ({ campaignId, sourceItemId: id,
       ...(kind === "jobs" ? { dispatchedAt: new Date() } : {}),
     })), skipDuplicates: true });
     const completedKeys = new Set(eligible.filter((entry) => complete.has(entry.query)).map(linkedinQueryKey));
@@ -80,7 +81,10 @@ async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entri
       await tx.campaign.update({ where: { id: campaignId }, data: kind === "posts"
         ? { linkedin_post_queries: updated } : { linkedin_job_queries: updated } });
     }
-    return { created: inserted.count, pending: eligible.length - completedKeys.size };
+    const added = new Set(inserted.map(row => row.sourceItemId));
+    return { created: inserted.length, pending: eligible.length - completedKeys.size, insertion: {
+      fresh: new Set(sources.filter(row => added.has(row.id)).map(row => row.externalId)), eligible: queries,
+    } };
   }, { timeout: 60_000 });
 }
 
@@ -108,7 +112,12 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
   let incomplete = false;
   for (const batch of batches) {
     shutdown.throwIfAborted();
+    if (!(await prisma.campaign.findFirst({
+      where: { id: data.campaignId, ...(kind === "posts" ? linkedinPostsFilter : linkedinJobsFilter) }, select: { id: true },
+    }))) return;
     const key = createHash("sha256").update(JSON.stringify([kind, batch.since, until, batch.entries.map(linkedinQueryKey)])).digest("hex");
+    let audit: Batch | undefined;
+    let collected: Awaited<ReturnType<typeof client.collect>> | undefined;
     try {
       let run = state.runs[key];
       if (!run || (run.retryAfterAttempt !== undefined && run.retryAfterAttempt < job.attemptsMade)) {
@@ -116,8 +125,20 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
         state.runs[key] = run;
         await job.updateData(data);
       }
-      const result = await client.collect(run.id, kind, batch.entries, batch.since, until, run.maxItems);
+      if (kind === "posts") {
+        const batchInfo: Batch = {
+          id: run.id, campaignId: data.campaignId, attribution: "LIVE", maxPosts: run.maxItems,
+          since: new Date(batch.since * 1000), until: new Date(until * 1000), queries: batch.entries.map(e => e.query),
+        };
+        audit = batchInfo;
+        await passive(run.id, () => recordBatch(prisma, batchInfo));
+      }
+      const result = collected = await client.collect(run.id, kind, batch.entries, batch.since, until, run.maxItems);
       const saved = await saveLinkedinResults(data.campaignId, kind, batch.entries, result.items, result.complete, until);
+      if (audit) {
+        const info = audit;
+        await passive(run.id, () => recordBatch(prisma, info, result, saved.insertion));
+      }
       workerLogger.info({ campaignId: data.campaignId, kind, runId: run.id, queries: batch.entries.length, returned: result.returned,
         created: saved.created, pending: saved.pending, capped: result.capped }, "LinkedIn scrape batch checked");
       if (saved.pending > 0) {
@@ -127,7 +148,17 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
       }
     } catch (error) {
       incomplete = true;
-      workerLogger.warn({ campaignId: data.campaignId, kind, error }, "LinkedIn scrape batch failed; checkpoints retained");
+      if (audit) {
+        const info = audit;
+        await passive(info.id, async () => {
+          if (collected) await recordBatch(prisma, info, collected);
+          await prisma.linkedInScrapeRun.updateMany({
+            where: { id: info.id, campaignId: data.campaignId },
+            data: { errorStage: collected ? "SAVE" : "COLLECT" },
+          });
+        });
+      }
+      workerLogger.warn({ campaignId: data.campaignId, kind, runId: audit?.id, error }, "LinkedIn scrape batch failed; checkpoints retained");
     }
   }
   if (incomplete) throw new Error(`LinkedIn ${kind} left incomplete windows; previous checkpoints retained`);

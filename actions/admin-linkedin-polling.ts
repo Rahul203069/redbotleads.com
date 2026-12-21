@@ -6,7 +6,7 @@ import { canViewAnalytics } from "@/lib/beta-access";
 import { buildManageableCampaignWhere } from "@/lib/campaign-access";
 import { prisma } from "@/lib/prisma";
 import { linkedinPostQueriesSchema, linkedinJobQueriesSchema, linkedinQueryKey, type LinkedinQuery } from "@/lib/linkedin-query-input";
-import { enqueueManualCampaignPoll, pollLinkedinJobsJobName } from "@/worker/queues";
+import { enqueueManualCampaignPoll, pollLinkedinJobsJobName, twitterPollingQueue } from "@/worker/queues";
 
 function retainCheckpoints<T extends LinkedinQuery>(entries: T[], existing: LinkedinQuery[]) {
   const checkpoints = new Map(existing.map((entry) => [linkedinQueryKey(entry), entry.last_scraped_at]));
@@ -38,6 +38,7 @@ export async function saveAdminLinkedinPolling(campaignId: string, payload: stri
         ...(postsEnabled ? { enabledPlatforms: [...new Set([...campaign.enabledPlatforms, "LINKEDIN" as const])] } : {}),
       } });
     });
+    if (postsEnabled) await twitterPollingQueue.resume();
     revalidatePath(`/campaigns/${campaignId}`);
     return { ok: true, message: "LinkedIn scraping settings saved." };
   } catch (error) {
@@ -74,6 +75,7 @@ export async function saveLinkedinJobTargets(campaignId: string, targets: unknow
       return true;
     });
     if (!saved) return { ok: false, message: "You do not have permission to manage this campaign." };
+    if (enabled) await twitterPollingQueue.resume();
     revalidatePath(`/campaigns/${campaignId}`);
     return { ok: true, message: "LinkedIn job targets saved." };
   } catch (error) {

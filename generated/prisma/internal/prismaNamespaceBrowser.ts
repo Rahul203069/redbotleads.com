@@ -60,6 +60,10 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   RedditAccount: 'RedditAccount',
   Campaign: 'Campaign',
+  LinkedInScrapeRun: 'LinkedInScrapeRun',
+  LinkedInScrapeQuery: 'LinkedInScrapeQuery',
+  LinkedInScrapeResult: 'LinkedInScrapeResult',
+  LinkedInPostOutcome: 'LinkedInPostOutcome',
   CampaignPublicVisitor: 'CampaignPublicVisitor',
   CampaignClientAccess: 'CampaignClientAccess',
   CampaignClientActivityEvent: 'CampaignClientActivityEvent',
@@ -251,6 +255,71 @@ export const CampaignScalarFieldEnum = {
 } as const
 
 export type CampaignScalarFieldEnum = (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
+
+
+export const LinkedInScrapeRunScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  since: 'since',
+  until: 'until',
+  status: 'status',
+  attribution: 'attribution',
+  datasetId: 'datasetId',
+  returned: 'returned',
+  billedPosts: 'billedPosts',
+  costUsd: 'costUsd',
+  events: 'events',
+  errorStage: 'errorStage'
+} as const
+
+export type LinkedInScrapeRunScalarFieldEnum = (typeof LinkedInScrapeRunScalarFieldEnum)[keyof typeof LinkedInScrapeRunScalarFieldEnum]
+
+
+export const LinkedInScrapeQueryScalarFieldEnum = {
+  runId: 'runId',
+  queryKey: 'queryKey',
+  text: 'text',
+  maxPosts: 'maxPosts',
+  returned: 'returned',
+  status: 'status',
+  estimatedUsd: 'estimatedUsd'
+} as const
+
+export type LinkedInScrapeQueryScalarFieldEnum = (typeof LinkedInScrapeQueryScalarFieldEnum)[keyof typeof LinkedInScrapeQueryScalarFieldEnum]
+
+
+export const LinkedInScrapeResultScalarFieldEnum = {
+  runId: 'runId',
+  position: 'position',
+  queryKey: 'queryKey',
+  externalId: 'externalId',
+  publishedAt: 'publishedAt',
+  disposition: 'disposition'
+} as const
+
+export type LinkedInScrapeResultScalarFieldEnum = (typeof LinkedInScrapeResultScalarFieldEnum)[keyof typeof LinkedInScrapeResultScalarFieldEnum]
+
+
+export const LinkedInPostOutcomeScalarFieldEnum = {
+  campaignId: 'campaignId',
+  externalId: 'externalId',
+  sourceItemId: 'sourceItemId',
+  firstSeen: 'firstSeen',
+  semantic: 'semantic',
+  similarity: 'similarity',
+  threshold: 'threshold',
+  bestQuery: 'bestQuery',
+  classification: 'classification',
+  score: 'score',
+  qualified: 'qualified',
+  model: 'model',
+  tokens: 'tokens',
+  costUsd: 'costUsd'
+} as const
+
+export type LinkedInPostOutcomeScalarFieldEnum = (typeof LinkedInPostOutcomeScalarFieldEnum)[keyof typeof LinkedInPostOutcomeScalarFieldEnum]
 
 
 export const CampaignPublicVisitorScalarFieldEnum = {

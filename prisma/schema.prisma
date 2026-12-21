@@ -336,6 +336,8 @@ model RedditAccount {
 }
 
 model Campaign {
+  linkedinScrapeRuns LinkedInScrapeRun[]
+  linkedinPostOutcomes LinkedInPostOutcome[]
   enabledPlatforms SourcePlatform[] @default([REDDIT])
   xRepliesEnabled Boolean @default(false)
   twitter_enabled Boolean @default(false)
@@ -396,6 +398,80 @@ model Campaign {
 
   @@index([userId, isActive])
   @@index([redditAccountId])
+}
+
+
+// Retain compact observations independently of the short-lived source items.
+model LinkedInScrapeRun {
+  id          String   @id
+  campaignId  String
+  startedAt   DateTime
+  finishedAt  DateTime?
+  since       DateTime?
+  until       DateTime?
+  status      String
+  attribution String
+  datasetId   String?
+  returned    Int?
+  billedPosts Int?
+  costUsd     Decimal? @db.Decimal(14, 8)
+  events      Json?
+  errorStage  String?
+  queries     LinkedInScrapeQuery[]
+  results     LinkedInScrapeResult[]
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, startedAt])
+  @@index([startedAt])
+}
+
+model LinkedInScrapeQuery {
+  runId        String
+  queryKey     String
+  text         String
+  maxPosts     Int
+  returned     Int?
+  status       String
+  estimatedUsd Decimal? @db.Decimal(14, 8)
+  run          LinkedInScrapeRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, queryKey])
+  @@index([queryKey])
+}
+
+model LinkedInScrapeResult {
+  runId       String
+  position    Int
+  queryKey    String?
+  externalId  String?
+  publishedAt DateTime?
+  disposition String
+  run         LinkedInScrapeRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, position])
+  @@index([externalId])
+}
+
+model LinkedInPostOutcome {
+  campaignId   String
+  externalId   String
+  sourceItemId String
+  firstSeen    DateTime
+  semantic     String?
+  similarity   Float?
+  threshold    Float?
+  bestQuery    String?
+  classification String @default("PENDING")
+  score        Int?
+  qualified    Boolean?
+  model        String?
+  tokens       Int?
+  costUsd      Decimal? @db.Decimal(14, 8)
+  campaign     Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@id([campaignId, externalId])
+  @@index([firstSeen])
+  @@index([campaignId, sourceItemId])
 }
 
 model CampaignPublicVisitor {

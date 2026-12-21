@@ -31,6 +31,8 @@ export type DbMaintenanceConfig = {
 };
 
 export type DbMaintenanceStats = {
+  linkedinRunsDeleted: number;
+  linkedinOutcomesDeleted: number;
   aiUsageEventsDeleted: number;
   campaignInitialRssPollEventsDeleted: number;
   campaignRunsDeleted: number;
@@ -127,6 +129,8 @@ export async function runDbMaintenance(options?: {
 
 function createInitialStats(startedAt: Date, dryRun: boolean): MutableMaintenanceStats {
   return {
+    linkedinRunsDeleted: 0,
+    linkedinOutcomesDeleted: 0,
     aiUsageEventsDeleted: 0,
     campaignInitialRssPollEventsDeleted: 0,
     campaignRunsDeleted: 0,
@@ -179,6 +183,9 @@ async function collectDryRunStats(
   const runCutoff = subtractDays(now, config.runRetentionDays);
   const aiUsageCutoff = subtractDays(now, config.aiUsageRetentionDays);
 
+  const analyticsCutoff = subtractDays(now, 90);
+  stats.linkedinRunsDeleted = await countRowsBefore(db, "LinkedInScrapeRun", "startedAt", analyticsCutoff);
+  stats.linkedinOutcomesDeleted = await countRowsBefore(db, "LinkedInPostOutcome", "firstSeen", analyticsCutoff);
   stats.sourceItemsDeleted = await queryCount(
     db,
     Prisma.sql`
@@ -418,6 +425,13 @@ async function runCleanupBatches(
       SELECT COUNT(*)::int AS "count"
       FROM "deleted"
     `,
+  });
+  const retention = { db, stats, deadlineMs, batchSize: config.batchSize, cutoff: subtractDays(now, 90) };
+  stats.linkedinRunsDeleted = await deleteRowsBefore({
+    ...retention, table: "LinkedInScrapeRun", orderColumn: "startedAt", whereColumn: "startedAt",
+  });
+  stats.linkedinOutcomesDeleted = await deleteRowsBefore({
+    ...retention, table: "LinkedInPostOutcome", orderColumn: "firstSeen", whereColumn: "firstSeen",
   });
   stats.aiUsageEventsDeleted = await deleteRowsBefore({
     db,

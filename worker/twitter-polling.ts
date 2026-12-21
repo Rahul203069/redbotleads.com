@@ -13,6 +13,7 @@ import {
   enqueueTwitterCandidateEmbeddings,
   enqueueSourceItemSemanticMatch,
   pollTwitterQueryJobName,
+  pollXOnlyJobName,
   pollLinkedinJobsJobName,
   scheduleTwitterPollsJobName,
   twitterPollingQueue,
@@ -117,6 +118,10 @@ async function scrapeCampaign(job: Job<TwitterPollingJobData>, token: string, sh
   let providerRetryAt: number | undefined;
   const scrape = async (window: TwitterWindow) => {
     signal.throwIfAborted();
+    if (!(await prisma.campaign.findFirst({ where: { id: data.campaignId, ...twitterCampaignFilter }, select: { id: true } }))) {
+      deferRemainingBatches = true;
+      throw new Error("X scraping paused");
+    }
     if (deferRemainingBatches) throw new Error("Twitter provider retry deferred");
     const key = createHash("sha256").update(JSON.stringify([window.since, window.until, window.queries])).digest("hex");
     let savedRun = state.runs[key];
@@ -312,8 +317,8 @@ async function runOutbox(signal: AbortSignal) {
 }
 
 async function main() {
-  const token = workerEnv.APIFY_TOKEN;
-  if (!token) throw new Error("APIFY_TOKEN is required to start the Twitter poller");
+  const token = process.env.APIFY_ACCOUNTS ?? workerEnv.APIFY_TOKEN;
+  if (!token) throw new Error("Configure APIFY_ACCOUNTS or APIFY_TOKEN");
   const shutdown = new AbortController();
   const concurrency = workerEnv.TWITTER_WORKER_CONCURRENCY;
   await twitterPollingQueue.setGlobalConcurrency(concurrency);
@@ -329,6 +334,10 @@ async function main() {
 
   const worker = new Worker<TwitterPollingJobData>(twitterPollingQueueName, async (job, jobToken) => {
     if (job.name === scheduleTwitterPollsJobName) await scheduleCampaigns(job);
+    if (job.name === pollXOnlyJobName) {
+      await scrapeCampaign(job, token, shutdown.signal, jobToken);
+      return;
+    }
     if (job.name === pollLinkedinJobsJobName) {
       await scrapeLinkedinCampaign(job, "jobs", token, shutdown.signal, true);
       return;

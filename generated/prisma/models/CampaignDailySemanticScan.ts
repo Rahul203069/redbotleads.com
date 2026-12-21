@@ -569,14 +569,6 @@ export type EnumCampaignDailySemanticScanStatusFieldUpdateOperationsInput = {
   set?: $Enums.CampaignDailySemanticScanStatus
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput = {
   create?: Prisma.XOR<Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput, Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput> | Prisma.CampaignDailySemanticScanCreateWithoutSourceItemInput[] | Prisma.CampaignDailySemanticScanUncheckedCreateWithoutSourceItemInput[]
   connectOrCreate?: Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput | Prisma.CampaignDailySemanticScanCreateOrConnectWithoutSourceItemInput[]

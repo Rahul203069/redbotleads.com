@@ -19,6 +19,14 @@ export type LinkedinItem = {
   rawJson: Record<string, unknown>;
 };
 
+export type Observation = {
+  position: number;
+  query?: string;
+  externalId?: string;
+  publishedAt?: Date;
+  disposition: string;
+};
+const identity = z.object({ query: z.object({ search: z.string() }) });
 const nullableText = z.string().nullish();
 const postRow = z.object({
   id: z.string().regex(/^\d+$/), linkedinUrl: z.string().url(), content: z.string().min(1),
@@ -33,7 +41,7 @@ const jobRow = z.object({
   query: z.object({ search: z.string(), location: nullableText }),
 });
 
-const normalizedSearch = (query: string) => query.replace(/\\"/g, '"');
+export const normalizedSearch = (query: string) => query.replace(/\\"/g, '"');
 
 export function getLinkedinJobDateFilter(since: number, now: number) {
   const age = now - since;
@@ -45,7 +53,17 @@ export function evaluateHarvestRun(kind: LinkedinKind, status: string, rows: unk
   const counts = new Map<string, number>();
   const completed = new Map<string, number>();
   let invalid = false;
-  for (const row of rows) {
+  const observations: Observation[] = [];
+  for (const [index, row] of rows.entries()) {
+    const observation: Observation = { position: index + 1, disposition: "INVALID" };
+    if (kind === "posts") {
+      observations.push(observation);
+      const partial = identity.safeParse(row);
+      if (partial.success) {
+        const search = normalizedSearch(partial.data.query.search);
+        if (entries.some(e => e.query === search)) observation.query = search;
+      }
+    }
     if (!row || typeof row !== "object" || Array.isArray(row)) { invalid = true; continue; }
     const parsed = kind === "posts" ? postRow.safeParse(row) : jobRow.safeParse(row);
     if (!parsed.success) { invalid = true; continue; }
@@ -56,7 +74,13 @@ export function evaluateHarvestRun(kind: LinkedinKind, status: string, rows: unk
     if ("content" in data) {
       const date = new Date(data.postedAt.date);
       if (!Number.isFinite(date.getTime())) { invalid = true; continue; }
-      if (date.getTime() < since * 1000 || date.getTime() >= until * 1000) continue;
+      observation.externalId = "urn:li:activity:" + data.id;
+      observation.publishedAt = date;
+      if (date.getTime() < since * 1000 || date.getTime() >= until * 1000) {
+        observation.disposition = "OUTSIDE_WINDOW";
+        continue;
+      }
+      observation.disposition = "ELIGIBLE";
       items.push({ externalId: `urn:li:activity:${data.id}`, query, type: "POST", title: null, body: data.content,
         author: data.author?.name ?? null, authorProfileUrl: data.author?.linkedinUrl ?? null,
         companyName: data.author?.type === "company" ? data.author.name ?? null : null,
@@ -99,7 +123,7 @@ export function evaluateHarvestRun(kind: LinkedinKind, status: string, rows: unk
     const count = completed.get(entry.query);
     return !failed && count !== undefined && count === (counts.get(entry.query) ?? 0) && count < effectiveLimit;
   }).map((entry) => entry.query));
-  return { items, complete, capped: [...completed.values()].some((count) => count >= effectiveLimit), invalid, returned: rows.length };
+  return { observations, completed, effectiveLimit, items, complete, capped: [...completed.values()].some((count) => count >= effectiveLimit), invalid, returned: rows.length };
 }
 
 export function createHarvestClient(token: string, signal: AbortSignal, fetcher = fetch) {
@@ -122,7 +146,7 @@ export function createHarvestClient(token: string, signal: AbortSignal, fetcher 
     async collect(runId: string, kind: LinkedinKind, entries: LinkedinQuery[], since: number, until: number, maxItems: number) {
       const run = await apify.wait(runId);
       const [rows, log] = await Promise.all([apify.dataset(run.defaultDatasetId), apify.logs(runId)]);
-      return evaluateHarvestRun(kind, run.status, rows, `${log}\n${run.statusMessage ?? ""}`, entries, since, until, maxItems);
+      return { run, ...evaluateHarvestRun(kind, run.status, rows, `${log}\n${run.statusMessage ?? ""}`, entries, since, until, maxItems) };
     },
   };
 }

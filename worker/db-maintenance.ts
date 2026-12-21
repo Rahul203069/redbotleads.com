@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { refreshLinkedinOutcomes } from "@/lib/linkedin-outcomes";
 
 import { prisma } from "@/lib/prisma";
 import {
@@ -72,6 +73,11 @@ async function runOnceWithLogging(
   shouldVacuum: boolean,
 ) {
   try {
+    if (!isDryRun) {
+      await refreshLinkedinOutcomes(prisma).catch(error => {
+        workerLogger.warn({ error }, "LinkedIn analytics refresh failed; retry next maintenance cycle");
+      });
+    }
     const stats = await runDbMaintenance({
       config,
       dryRun: isDryRun,
@@ -91,6 +97,8 @@ function logMaintenanceStats(stats: DbMaintenanceStats) {
 
   workerLogger.info(
     {
+      linkedinRunsDeleted: stats.linkedinRunsDeleted,
+      linkedinOutcomesDeleted: stats.linkedinOutcomesDeleted,
       aiUsageEventsDeleted: stats.aiUsageEventsDeleted,
       campaignInitialRssPollEventsDeleted: stats.campaignInitialRssPollEventsDeleted,
       campaignRunsDeleted: stats.campaignRunsDeleted,

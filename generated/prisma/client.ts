@@ -87,6 +87,26 @@ export type RedditAccount = Prisma.RedditAccountModel
  */
 export type Campaign = Prisma.CampaignModel
 /**
+ * Model LinkedInScrapeRun
+ * 
+ */
+export type LinkedInScrapeRun = Prisma.LinkedInScrapeRunModel
+/**
+ * Model LinkedInScrapeQuery
+ * 
+ */
+export type LinkedInScrapeQuery = Prisma.LinkedInScrapeQueryModel
+/**
+ * Model LinkedInScrapeResult
+ * 
+ */
+export type LinkedInScrapeResult = Prisma.LinkedInScrapeResultModel
+/**
+ * Model LinkedInPostOutcome
+ * 
+ */
+export type LinkedInPostOutcome = Prisma.LinkedInPostOutcomeModel
+/**
  * Model CampaignPublicVisitor
  * 
  */

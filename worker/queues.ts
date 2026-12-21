@@ -24,6 +24,7 @@ export const dailySemanticCampaignJobName = "DAILY_SEMANTIC_CAMPAIGN";
 export const semanticPlaygroundRunJobName = "SEMANTIC_PLAYGROUND_RUN";
 export const pollSubredditRssJobName = "POLL_SUBREDDIT_RSS";
 export const pollTwitterQueryJobName = "POLL_TWITTER_QUERY";
+export const pollXOnlyJobName = "POLL_X_ONLY";
 export const pollLinkedinJobsJobName = "POLL_LINKEDIN_JOBS";
 export const scheduleTwitterPollsJobName = "SCHEDULE_TWITTER_POLLS";
 export const matchCampaignRssPollRunJobName = "MATCH_CAMPAIGN_RSS_POLL_RUN";
@@ -32,7 +33,7 @@ export type IngestionJobName = typeof initialIngestJobName | typeof dailyIngestJ
 export type DailySemanticJobName = typeof dailySemanticCampaignJobName;
 export type SemanticPlaygroundJobName = typeof semanticPlaygroundRunJobName;
 export type RssPollingJobName = typeof pollSubredditRssJobName | typeof matchCampaignRssPollRunJobName;
-export type TwitterPollingJobName = typeof pollTwitterQueryJobName | typeof pollLinkedinJobsJobName | typeof scheduleTwitterPollsJobName;
+export type TwitterPollingJobName = typeof pollTwitterQueryJobName | typeof pollXOnlyJobName | typeof pollLinkedinJobsJobName | typeof scheduleTwitterPollsJobName;
 export type EmbeddingJobName = "EMBED_LEAD" | "EMBED_LEAD_BATCH" | "EMBED_SOURCE_ITEM";
 export type SemanticJobName = "SEMANTIC_MATCH_LEAD" | "SEMANTIC_MATCH_SOURCE_ITEM";
 export type ClassificationJobName = "CLASSIFY_LEAD" | "GENERATE_REPLIES";
@@ -188,7 +189,7 @@ export const nuvecaRssPollingQueue = new Queue(nuvecaRssPollingQueueName, {
   connection: workerRedisConnection,
 });
 
-export async function enqueueManualCampaignPoll(campaignId: string, jobName: typeof pollTwitterQueryJobName | typeof pollLinkedinJobsJobName) {
+export async function enqueueManualCampaignPoll(campaignId: string, jobName: typeof pollTwitterQueryJobName | typeof pollXOnlyJobName | typeof pollLinkedinJobsJobName) {
   await withTimeout(
     twitterPollingQueue.waitUntilReady(),
     redisQueueTimeoutMs,

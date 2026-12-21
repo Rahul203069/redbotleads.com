@@ -6,7 +6,7 @@ import { BarChart3, CalendarCheck2, CalendarDays, Clock3, Mail, MessageCircle, P
 import { DailyLeadsDateFilter } from "@/components/admin/daily-leads-date-filter";
 import { CampaignActiveToggle } from "@/components/admin/campaign-active-toggle";
 import { CampaignNotificationsToggle } from "@/components/admin/campaign-notifications-toggle";
-import { CampaignRssPollingToggle } from "@/components/admin/campaign-rss-polling-toggle";
+import { CampaignSourcePolling } from "@/components/admin/campaign-source-polling";
 import { CampaignTwitterScrapingControl } from "@/components/admin/campaign-twitter-scraping-control";
 import { CampaignTwitterQueriesDialog } from "@/components/admin/campaign-twitter-queries-dialog";
 import { CampaignTwitterRunButton } from "@/components/admin/campaign-twitter-run-button";
@@ -322,13 +322,12 @@ export default async function CampaignDetailPage({
                   initialNotificationsPaused={campaign.notificationsPaused}
                   presentation="page"
                 />
-                <CampaignRssPollingToggle
-                  campaignId={campaign.id}
-                  campaignName={displayName}
-                  initialRssPollingEnabled={campaign.rssPollingEnabled}
-                  presentation="page"
-                  subredditCount={campaign.subreddits.length}
-                />
+                <CampaignSourcePolling campaignId={campaign.id} enabled={{
+                  reddit: campaign.rssPollingEnabled,
+                  x: campaign.twitter_enabled,
+                  "linkedin-posts": campaign.linkedin_posts_enabled,
+                  "linkedin-jobs": campaign.linkedin_jobs_enabled,
+                }} />
                 <CampaignTwitterScrapingControl
                   campaignId={campaign.id}
                   campaignName={displayName}

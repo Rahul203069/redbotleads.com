@@ -376,6 +376,8 @@ export type CampaignWhereInput = {
   redditAccountId?: Prisma.StringNullableFilter<"Campaign"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunListRelationFilter
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   redditAccount?: Prisma.XOR<Prisma.RedditAccountNullableScalarRelationFilter, Prisma.RedditAccountWhereInput> | null
   leads?: Prisma.LeadListRelationFilter
@@ -425,6 +427,8 @@ export type CampaignOrderByWithRelationInput = {
   redditAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunOrderByRelationAggregateInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   redditAccount?: Prisma.RedditAccountOrderByWithRelationInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
@@ -477,6 +481,8 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   redditAccountId?: Prisma.StringNullableFilter<"Campaign"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunListRelationFilter
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   redditAccount?: Prisma.XOR<Prisma.RedditAccountNullableScalarRelationFilter, Prisma.RedditAccountWhereInput> | null
   leads?: Prisma.LeadListRelationFilter
@@ -594,6 +600,8 @@ export type CampaignCreateInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -643,6 +651,8 @@ export type CampaignUncheckedCreateInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -688,6 +698,8 @@ export type CampaignUpdateInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -737,6 +749,8 @@ export type CampaignUncheckedUpdateInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -1112,6 +1126,34 @@ export type EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput = {
   set?: $Enums.CampaignSemanticSearchScope
 }
 
+export type CampaignCreateNestedOneWithoutLinkedinScrapeRunsInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinScrapeRunsInput, Prisma.CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutLinkedinScrapeRunsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutLinkedinScrapeRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinScrapeRunsInput, Prisma.CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutLinkedinScrapeRunsInput
+  upsert?: Prisma.CampaignUpsertWithoutLinkedinScrapeRunsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutLinkedinScrapeRunsInput, Prisma.CampaignUpdateWithoutLinkedinScrapeRunsInput>, Prisma.CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput>
+}
+
+export type CampaignCreateNestedOneWithoutLinkedinPostOutcomesInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinPostOutcomesInput, Prisma.CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutLinkedinPostOutcomesInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutLinkedinPostOutcomesNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinPostOutcomesInput, Prisma.CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutLinkedinPostOutcomesInput
+  upsert?: Prisma.CampaignUpsertWithoutLinkedinPostOutcomesInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutLinkedinPostOutcomesInput, Prisma.CampaignUpdateWithoutLinkedinPostOutcomesInput>, Prisma.CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput>
+}
+
 export type CampaignCreateNestedOneWithoutPublicVisitorsInput = {
   create?: Prisma.XOR<Prisma.CampaignCreateWithoutPublicVisitorsInput, Prisma.CampaignUncheckedCreateWithoutPublicVisitorsInput>
   connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutPublicVisitorsInput
@@ -1365,6 +1407,8 @@ export type CampaignCreateWithoutUserInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
@@ -1412,6 +1456,8 @@ export type CampaignUncheckedCreateWithoutUserInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -1517,6 +1563,8 @@ export type CampaignCreateWithoutRedditAccountInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
@@ -1564,6 +1612,8 @@ export type CampaignUncheckedCreateWithoutRedditAccountInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -1608,6 +1658,422 @@ export type CampaignUpdateManyWithWhereWithoutRedditAccountInput = {
   data: Prisma.XOR<Prisma.CampaignUpdateManyMutationInput, Prisma.CampaignUncheckedUpdateManyWithoutRedditAccountInput>
 }
 
+export type CampaignCreateWithoutLinkedinScrapeRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
+  user: Prisma.UserCreateNestedOneWithoutCampaignsInput
+  redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  userId: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  redditAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunUncheckedCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutLinkedinScrapeRunsInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinScrapeRunsInput, Prisma.CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput>
+}
+
+export type CampaignUpsertWithoutLinkedinScrapeRunsInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutLinkedinScrapeRunsInput, Prisma.CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinScrapeRunsInput, Prisma.CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutLinkedinScrapeRunsInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutLinkedinScrapeRunsInput, Prisma.CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput>
+}
+
+export type CampaignUpdateWithoutLinkedinScrapeRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
+  redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUncheckedUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignCreateWithoutLinkedinPostOutcomesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  user: Prisma.UserCreateNestedOneWithoutCampaignsInput
+  redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput = {
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  userId: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  redditAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunUncheckedCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutLinkedinPostOutcomesInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinPostOutcomesInput, Prisma.CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput>
+}
+
+export type CampaignUpsertWithoutLinkedinPostOutcomesInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutLinkedinPostOutcomesInput, Prisma.CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutLinkedinPostOutcomesInput, Prisma.CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutLinkedinPostOutcomesInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutLinkedinPostOutcomesInput, Prisma.CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput>
+}
+
+export type CampaignUpdateWithoutLinkedinPostOutcomesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
+  redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput = {
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUncheckedUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
 export type CampaignCreateWithoutPublicVisitorsInput = {
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
@@ -1635,6 +2101,8 @@ export type CampaignCreateWithoutPublicVisitorsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -1683,6 +2151,8 @@ export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -1743,6 +2213,8 @@ export type CampaignUpdateWithoutPublicVisitorsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -1791,6 +2263,8 @@ export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -1835,6 +2309,8 @@ export type CampaignCreateWithoutClientAccessesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -1883,6 +2359,8 @@ export type CampaignUncheckedCreateWithoutClientAccessesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -1943,6 +2421,8 @@ export type CampaignUpdateWithoutClientAccessesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -1991,6 +2471,8 @@ export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2035,6 +2517,8 @@ export type CampaignCreateWithoutClientActivityEventsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -2083,6 +2567,8 @@ export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -2143,6 +2629,8 @@ export type CampaignUpdateWithoutClientActivityEventsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -2191,6 +2679,8 @@ export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2235,6 +2725,8 @@ export type CampaignCreateWithoutLeadViewStatesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -2283,6 +2775,8 @@ export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -2343,6 +2837,8 @@ export type CampaignUpdateWithoutLeadViewStatesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -2391,6 +2887,8 @@ export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2435,6 +2933,8 @@ export type CampaignCreateWithoutRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -2483,6 +2983,8 @@ export type CampaignUncheckedCreateWithoutRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -2543,6 +3045,8 @@ export type CampaignUpdateWithoutRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -2591,6 +3095,8 @@ export type CampaignUncheckedUpdateWithoutRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2635,6 +3141,8 @@ export type CampaignCreateWithoutInitialRssPollEventsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -2683,6 +3191,8 @@ export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -2743,6 +3253,8 @@ export type CampaignUpdateWithoutInitialRssPollEventsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -2791,6 +3303,8 @@ export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2835,6 +3349,8 @@ export type CampaignCreateWithoutAiUsageEventsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -2883,6 +3399,8 @@ export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -2943,6 +3461,8 @@ export type CampaignUpdateWithoutAiUsageEventsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -2991,6 +3511,8 @@ export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3035,6 +3557,8 @@ export type CampaignCreateWithoutSemanticQueriesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -3083,6 +3607,8 @@ export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
@@ -3143,6 +3669,8 @@ export type CampaignUpdateWithoutSemanticQueriesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -3191,6 +3719,8 @@ export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3235,6 +3765,8 @@ export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -3283,6 +3815,8 @@ export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -3343,6 +3877,8 @@ export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -3391,6 +3927,8 @@ export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3435,6 +3973,8 @@ export type CampaignCreateWithoutDailySemanticScansInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -3483,6 +4023,8 @@ export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -3543,6 +4085,8 @@ export type CampaignUpdateWithoutDailySemanticScansInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -3591,6 +4135,8 @@ export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3635,6 +4181,8 @@ export type CampaignCreateWithoutSyncInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -3683,6 +4231,8 @@ export type CampaignUncheckedCreateWithoutSyncInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
@@ -3743,6 +4293,8 @@ export type CampaignUpdateWithoutSyncInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -3791,6 +4343,8 @@ export type CampaignUncheckedUpdateWithoutSyncInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3835,6 +4389,8 @@ export type CampaignCreateWithoutSourceCandidatesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -3883,6 +4439,8 @@ export type CampaignUncheckedCreateWithoutSourceCandidatesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -3943,6 +4501,8 @@ export type CampaignUpdateWithoutSourceCandidatesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -3991,6 +4551,8 @@ export type CampaignUncheckedUpdateWithoutSourceCandidatesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4035,6 +4597,8 @@ export type CampaignCreateWithoutLeadsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
@@ -4083,6 +4647,8 @@ export type CampaignUncheckedCreateWithoutLeadsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
@@ -4143,6 +4709,8 @@ export type CampaignUpdateWithoutLeadsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
@@ -4191,6 +4759,8 @@ export type CampaignUncheckedUpdateWithoutLeadsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4235,6 +4805,8 @@ export type CampaignCreateWithoutOutreachSettingsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -4283,6 +4855,8 @@ export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -4343,6 +4917,8 @@ export type CampaignUpdateWithoutOutreachSettingsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -4391,6 +4967,8 @@ export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4435,6 +5013,8 @@ export type CampaignCreateWithoutOutreachRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -4483,6 +5063,8 @@ export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -4543,6 +5125,8 @@ export type CampaignUpdateWithoutOutreachRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -4591,6 +5175,8 @@ export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4635,6 +5221,8 @@ export type CampaignCreateWithoutOutreachAttemptsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
   user: Prisma.UserCreateNestedOneWithoutCampaignsInput
   redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
   leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
@@ -4683,6 +5271,8 @@ export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
   sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
@@ -4743,6 +5333,8 @@ export type CampaignUpdateWithoutOutreachAttemptsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
@@ -4791,6 +5383,8 @@ export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4865,6 +5459,8 @@ export type CampaignUpdateWithoutUserInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
@@ -4912,6 +5508,8 @@ export type CampaignUncheckedUpdateWithoutUserInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -5017,6 +5615,8 @@ export type CampaignUpdateWithoutRedditAccountInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
@@ -5064,6 +5664,8 @@ export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
   sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
   semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
@@ -5118,6 +5720,8 @@ export type CampaignUncheckedUpdateManyWithoutRedditAccountInput = {
  */
 
 export type CampaignCountOutputType = {
+  linkedinScrapeRuns: number
+  linkedinPostOutcomes: number
   leads: number
   semanticQueries: number
   dailySemanticScans: number
@@ -5135,6 +5739,8 @@ export type CampaignCountOutputType = {
 }
 
 export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  linkedinScrapeRuns?: boolean | CampaignCountOutputTypeCountLinkedinScrapeRunsArgs
+  linkedinPostOutcomes?: boolean | CampaignCountOutputTypeCountLinkedinPostOutcomesArgs
   leads?: boolean | CampaignCountOutputTypeCountLeadsArgs
   semanticQueries?: boolean | CampaignCountOutputTypeCountSemanticQueriesArgs
   dailySemanticScans?: boolean | CampaignCountOutputTypeCountDailySemanticScansArgs
@@ -5159,6 +5765,20 @@ export type CampaignCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the CampaignCountOutputType
    */
   select?: Prisma.CampaignCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountLinkedinScrapeRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LinkedInScrapeRunWhereInput
+}
+
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountLinkedinPostOutcomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LinkedInPostOutcomeWhereInput
 }
 
 /**
@@ -5289,6 +5909,8 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   redditAccountId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  linkedinScrapeRuns?: boolean | Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs>
+  linkedinPostOutcomes?: boolean | Prisma.Campaign$linkedinPostOutcomesArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   redditAccount?: boolean | Prisma.Campaign$redditAccountArgs<ExtArgs>
   leads?: boolean | Prisma.Campaign$leadsArgs<ExtArgs>
@@ -5409,6 +6031,8 @@ export type CampaignSelectScalar = {
 
 export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"enabledPlatforms" | "xRepliesEnabled" | "twitter_enabled" | "twitter_queries" | "linkedin_posts_enabled" | "linkedin_post_queries" | "linkedin_jobs_enabled" | "linkedin_job_queries" | "id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
 export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  linkedinScrapeRuns?: boolean | Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs>
+  linkedinPostOutcomes?: boolean | Prisma.Campaign$linkedinPostOutcomesArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   redditAccount?: boolean | Prisma.Campaign$redditAccountArgs<ExtArgs>
   leads?: boolean | Prisma.Campaign$leadsArgs<ExtArgs>
@@ -5441,6 +6065,8 @@ export type CampaignIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Campaign"
   objects: {
+    linkedinScrapeRuns: Prisma.$LinkedInScrapeRunPayload<ExtArgs>[]
+    linkedinPostOutcomes: Prisma.$LinkedInPostOutcomePayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     redditAccount: Prisma.$RedditAccountPayload<ExtArgs> | null
     leads: Prisma.$LeadPayload<ExtArgs>[]
@@ -5883,6 +6509,8 @@ readonly fields: CampaignFieldRefs;
  */
 export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  linkedinScrapeRuns<T extends Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedInScrapeRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  linkedinPostOutcomes<T extends Prisma.Campaign$linkedinPostOutcomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$linkedinPostOutcomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedInPostOutcomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   redditAccount<T extends Prisma.Campaign$redditAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$redditAccountArgs<ExtArgs>>): Prisma.Prisma__RedditAccountClient<runtime.Types.Result.GetResult<Prisma.$RedditAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   leads<T extends Prisma.Campaign$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6351,6 +6979,54 @@ export type CampaignDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Campaigns to delete.
    */
   limit?: number
+}
+
+/**
+ * Campaign.linkedinScrapeRuns
+ */
+export type Campaign$linkedinScrapeRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LinkedInScrapeRun
+   */
+  select?: Prisma.LinkedInScrapeRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LinkedInScrapeRun
+   */
+  omit?: Prisma.LinkedInScrapeRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LinkedInScrapeRunInclude<ExtArgs> | null
+  where?: Prisma.LinkedInScrapeRunWhereInput
+  orderBy?: Prisma.LinkedInScrapeRunOrderByWithRelationInput | Prisma.LinkedInScrapeRunOrderByWithRelationInput[]
+  cursor?: Prisma.LinkedInScrapeRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LinkedInScrapeRunScalarFieldEnum | Prisma.LinkedInScrapeRunScalarFieldEnum[]
+}
+
+/**
+ * Campaign.linkedinPostOutcomes
+ */
+export type Campaign$linkedinPostOutcomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LinkedInPostOutcome
+   */
+  select?: Prisma.LinkedInPostOutcomeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LinkedInPostOutcome
+   */
+  omit?: Prisma.LinkedInPostOutcomeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LinkedInPostOutcomeInclude<ExtArgs> | null
+  where?: Prisma.LinkedInPostOutcomeWhereInput
+  orderBy?: Prisma.LinkedInPostOutcomeOrderByWithRelationInput | Prisma.LinkedInPostOutcomeOrderByWithRelationInput[]
+  cursor?: Prisma.LinkedInPostOutcomeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LinkedInPostOutcomeScalarFieldEnum | Prisma.LinkedInPostOutcomeScalarFieldEnum[]
 }
 
 /**

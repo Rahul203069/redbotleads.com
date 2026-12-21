@@ -14,6 +14,7 @@ export async function getCampaignIngestionTarget(campaignId: string) {
   return prisma.campaign.findFirst({
     where: {
       enabledPlatforms: { has: "REDDIT" },
+      rssPollingEnabled: true,
       id: campaignId,
     },
     select: {

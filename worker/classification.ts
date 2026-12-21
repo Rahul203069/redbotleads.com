@@ -202,6 +202,9 @@ async function runClassification(data: ClassificationJobData, jobId: string) {
       campaignId: lead.campaignId,
       campaignRunId: data.campaignRunId,
       userId: lead.user.id,
+      usageMetadata: lead.sourceItem.platform === "LINKEDIN" ? {
+        platform: "LINKEDIN", sourceItemId: lead.sourceItemId, leadId: lead.id,
+      } : undefined,
     }).catch(async (error: unknown) => {
       if (isSystemicClassificationError(error)) {
         throw error;

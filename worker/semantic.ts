@@ -1,3 +1,4 @@
+import { passive } from "./linkedin-analytics";
 import { normalizeSourceItemJobData } from "@/lib/source-job-payload";
 import "dotenv/config";
 
@@ -75,6 +76,7 @@ async function runSourceItemSemanticMatch(
     select: {
       id: true,
       platform: true,
+      externalId: true,
       type: true,
       subreddit: true,
       createdUtc: true,
@@ -172,6 +174,18 @@ async function runSourceItemSemanticMatch(
     return { skipped: true, reason: "no_usable_campaign_semantic_embeddings" };
   }
 
+  if (candidate.platform === "LINKEDIN") {
+    const identity = { campaignId: campaign.id, externalId: candidate.externalId };
+    const decision = {
+      threshold: semanticMatchThreshold, similarity: bestMatch.similarity, bestQuery: bestMatch.queryText,
+      semantic: bestMatch.similarity < semanticMatchThreshold ? "NO_MATCH" : "MATCHED",
+    };
+    await passive(candidate.id, () => prisma.linkedInPostOutcome.upsert({
+      where: { campaignId_externalId: identity },
+      create: { ...identity, ...decision, sourceItemId: candidate.id, firstSeen: new Date() },
+      update: decision,
+    }));
+  }
   if (bestMatch.similarity < semanticMatchThreshold) {
     await upsertDailySemanticScan({
       campaignId: campaign.id,

@@ -13,7 +13,7 @@ import { canViewAnalytics } from "@/lib/beta-access";
 import { enqueueScheduledSemanticCampaigns } from "@/lib/daily-semantic";
 import { HOURLY_SEMANTIC_CRON_PATH } from "@/lib/semantic-cron-paths";
 import { prisma } from "@/lib/prisma";
-import { classificationQueue } from "@/worker/queues";
+import { classificationQueue, rssPollingQueue, nuvecaRssPollingQueue, ingestionQueue } from "@/worker/queues";
 
 const CLASSIFICATION_ERROR_MODEL = "classification-error";
 const UNSUPPORTED_TEMPERATURE_ERROR_TEXT = "Unsupported value: 'temperature'";
@@ -508,6 +508,7 @@ export async function setAdminCampaignRssPollingState(
         subreddits: true,
       },
     });
+    if (campaign.rssPollingEnabled) await Promise.all([rssPollingQueue.resume(), nuvecaRssPollingQueue.resume(), ingestionQueue.resume()]);
     const subredditCount = campaign.subreddits.length;
     const subredditLabel = `subreddit${subredditCount === 1 ? "" : "s"}`;
 

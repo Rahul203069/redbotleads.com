@@ -4,7 +4,7 @@ import { getDisabledDailyRssSubredditSet } from "./subreddit-polling-settings";
 export async function getDailyRssSubredditPool() {
   const campaigns = await prisma.campaign.findMany({
     where: {
-      isActive: true,
+      rssPollingEnabled: true,
       subreddits: {
         isEmpty: false,
       },

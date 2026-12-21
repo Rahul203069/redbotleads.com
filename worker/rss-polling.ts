@@ -1,6 +1,7 @@
 import "dotenv/config";
 
 import { Prisma } from "../generated/prisma/client";
+import { getDailyRssSubredditPool } from "@/lib/daily-rss-subreddit-pool";
 import { getNuvecaRssSubredditPool } from "@/lib/nuveca-rss";
 import { prisma } from "@/lib/prisma";
 import {
@@ -72,6 +73,9 @@ async function runSubredditRssPoll(data: PollSubredditRssJobData, jobId: string)
     return { skipped: true, reason: "missing_subreddit" };
   }
 
+  if (!(await getDailyRssSubredditPool()).enabledSubreddits.includes(subreddit)) {
+    return { skipped: true, reason: "no_enabled_campaign" };
+  }
   const nuvecaPool = await getNuvecaRssSubredditPool();
   if (nuvecaPool.enabledSubreddits.includes(subreddit)) {
     await enqueueSubredditRssPoll(data, { dedicated: true });

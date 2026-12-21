@@ -393,6 +393,10 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   RedditAccount: 'RedditAccount',
   Campaign: 'Campaign',
+  LinkedInScrapeRun: 'LinkedInScrapeRun',
+  LinkedInScrapeQuery: 'LinkedInScrapeQuery',
+  LinkedInScrapeResult: 'LinkedInScrapeResult',
+  LinkedInPostOutcome: 'LinkedInPostOutcome',
   CampaignPublicVisitor: 'CampaignPublicVisitor',
   CampaignClientAccess: 'CampaignClientAccess',
   CampaignClientActivityEvent: 'CampaignClientActivityEvent',
@@ -437,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
+    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "linkedInScrapeRun" | "linkedInScrapeQuery" | "linkedInScrapeResult" | "linkedInPostOutcome" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1104,6 +1108,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CampaignCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CampaignCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkedInScrapeRun: {
+      payload: Prisma.$LinkedInScrapeRunPayload<ExtArgs>
+      fields: Prisma.LinkedInScrapeRunFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkedInScrapeRunFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkedInScrapeRunFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>
+        }
+        findFirst: {
+          args: Prisma.LinkedInScrapeRunFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkedInScrapeRunFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>
+        }
+        findMany: {
+          args: Prisma.LinkedInScrapeRunFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>[]
+        }
+        create: {
+          args: Prisma.LinkedInScrapeRunCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>
+        }
+        createMany: {
+          args: Prisma.LinkedInScrapeRunCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkedInScrapeRunCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>[]
+        }
+        delete: {
+          args: Prisma.LinkedInScrapeRunDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>
+        }
+        update: {
+          args: Prisma.LinkedInScrapeRunUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkedInScrapeRunDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkedInScrapeRunUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkedInScrapeRunUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkedInScrapeRunUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeRunPayload>
+        }
+        aggregate: {
+          args: Prisma.LinkedInScrapeRunAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkedInScrapeRun>
+        }
+        groupBy: {
+          args: Prisma.LinkedInScrapeRunGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInScrapeRunGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkedInScrapeRunCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInScrapeRunCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkedInScrapeQuery: {
+      payload: Prisma.$LinkedInScrapeQueryPayload<ExtArgs>
+      fields: Prisma.LinkedInScrapeQueryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkedInScrapeQueryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkedInScrapeQueryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>
+        }
+        findFirst: {
+          args: Prisma.LinkedInScrapeQueryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkedInScrapeQueryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>
+        }
+        findMany: {
+          args: Prisma.LinkedInScrapeQueryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>[]
+        }
+        create: {
+          args: Prisma.LinkedInScrapeQueryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>
+        }
+        createMany: {
+          args: Prisma.LinkedInScrapeQueryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkedInScrapeQueryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>[]
+        }
+        delete: {
+          args: Prisma.LinkedInScrapeQueryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>
+        }
+        update: {
+          args: Prisma.LinkedInScrapeQueryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkedInScrapeQueryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkedInScrapeQueryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkedInScrapeQueryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkedInScrapeQueryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeQueryPayload>
+        }
+        aggregate: {
+          args: Prisma.LinkedInScrapeQueryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkedInScrapeQuery>
+        }
+        groupBy: {
+          args: Prisma.LinkedInScrapeQueryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInScrapeQueryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkedInScrapeQueryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInScrapeQueryCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkedInScrapeResult: {
+      payload: Prisma.$LinkedInScrapeResultPayload<ExtArgs>
+      fields: Prisma.LinkedInScrapeResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkedInScrapeResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkedInScrapeResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>
+        }
+        findFirst: {
+          args: Prisma.LinkedInScrapeResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkedInScrapeResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>
+        }
+        findMany: {
+          args: Prisma.LinkedInScrapeResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>[]
+        }
+        create: {
+          args: Prisma.LinkedInScrapeResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>
+        }
+        createMany: {
+          args: Prisma.LinkedInScrapeResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkedInScrapeResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>[]
+        }
+        delete: {
+          args: Prisma.LinkedInScrapeResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>
+        }
+        update: {
+          args: Prisma.LinkedInScrapeResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkedInScrapeResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkedInScrapeResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkedInScrapeResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkedInScrapeResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInScrapeResultPayload>
+        }
+        aggregate: {
+          args: Prisma.LinkedInScrapeResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkedInScrapeResult>
+        }
+        groupBy: {
+          args: Prisma.LinkedInScrapeResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInScrapeResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkedInScrapeResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInScrapeResultCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkedInPostOutcome: {
+      payload: Prisma.$LinkedInPostOutcomePayload<ExtArgs>
+      fields: Prisma.LinkedInPostOutcomeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkedInPostOutcomeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkedInPostOutcomeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>
+        }
+        findFirst: {
+          args: Prisma.LinkedInPostOutcomeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkedInPostOutcomeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>
+        }
+        findMany: {
+          args: Prisma.LinkedInPostOutcomeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>[]
+        }
+        create: {
+          args: Prisma.LinkedInPostOutcomeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>
+        }
+        createMany: {
+          args: Prisma.LinkedInPostOutcomeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkedInPostOutcomeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>[]
+        }
+        delete: {
+          args: Prisma.LinkedInPostOutcomeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>
+        }
+        update: {
+          args: Prisma.LinkedInPostOutcomeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkedInPostOutcomeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkedInPostOutcomeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkedInPostOutcomeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkedInPostOutcomeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPostOutcomePayload>
+        }
+        aggregate: {
+          args: Prisma.LinkedInPostOutcomeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkedInPostOutcome>
+        }
+        groupBy: {
+          args: Prisma.LinkedInPostOutcomeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInPostOutcomeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkedInPostOutcomeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInPostOutcomeCountAggregateOutputType> | number
         }
       }
     }
@@ -3438,6 +3738,71 @@ export const CampaignScalarFieldEnum = {
 export type CampaignScalarFieldEnum = (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
 
 
+export const LinkedInScrapeRunScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  since: 'since',
+  until: 'until',
+  status: 'status',
+  attribution: 'attribution',
+  datasetId: 'datasetId',
+  returned: 'returned',
+  billedPosts: 'billedPosts',
+  costUsd: 'costUsd',
+  events: 'events',
+  errorStage: 'errorStage'
+} as const
+
+export type LinkedInScrapeRunScalarFieldEnum = (typeof LinkedInScrapeRunScalarFieldEnum)[keyof typeof LinkedInScrapeRunScalarFieldEnum]
+
+
+export const LinkedInScrapeQueryScalarFieldEnum = {
+  runId: 'runId',
+  queryKey: 'queryKey',
+  text: 'text',
+  maxPosts: 'maxPosts',
+  returned: 'returned',
+  status: 'status',
+  estimatedUsd: 'estimatedUsd'
+} as const
+
+export type LinkedInScrapeQueryScalarFieldEnum = (typeof LinkedInScrapeQueryScalarFieldEnum)[keyof typeof LinkedInScrapeQueryScalarFieldEnum]
+
+
+export const LinkedInScrapeResultScalarFieldEnum = {
+  runId: 'runId',
+  position: 'position',
+  queryKey: 'queryKey',
+  externalId: 'externalId',
+  publishedAt: 'publishedAt',
+  disposition: 'disposition'
+} as const
+
+export type LinkedInScrapeResultScalarFieldEnum = (typeof LinkedInScrapeResultScalarFieldEnum)[keyof typeof LinkedInScrapeResultScalarFieldEnum]
+
+
+export const LinkedInPostOutcomeScalarFieldEnum = {
+  campaignId: 'campaignId',
+  externalId: 'externalId',
+  sourceItemId: 'sourceItemId',
+  firstSeen: 'firstSeen',
+  semantic: 'semantic',
+  similarity: 'similarity',
+  threshold: 'threshold',
+  bestQuery: 'bestQuery',
+  classification: 'classification',
+  score: 'score',
+  qualified: 'qualified',
+  model: 'model',
+  tokens: 'tokens',
+  costUsd: 'costUsd'
+} as const
+
+export type LinkedInPostOutcomeScalarFieldEnum = (typeof LinkedInPostOutcomeScalarFieldEnum)[keyof typeof LinkedInPostOutcomeScalarFieldEnum]
+
+
 export const CampaignPublicVisitorScalarFieldEnum = {
   id: 'id',
   campaignId: 'campaignId',
@@ -4195,16 +4560,16 @@ export type ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel> = Fie
 
 
 /**
- * Reference to a field of type 'CampaignClientActivityEventType'
+ * Reference to a field of type 'Decimal'
  */
-export type EnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType'>
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
     
 
 
 /**
- * Reference to a field of type 'CampaignClientActivityEventType[]'
+ * Reference to a field of type 'Decimal[]'
  */
-export type ListEnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType[]'>
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -4219,6 +4584,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CampaignClientActivityEventType'
+ */
+export type EnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType'>
+    
+
+
+/**
+ * Reference to a field of type 'CampaignClientActivityEventType[]'
+ */
+export type ListEnumCampaignClientActivityEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignClientActivityEventType[]'>
     
 
 
@@ -4563,6 +4942,10 @@ export type GlobalOmitConfig = {
   verificationToken?: Prisma.VerificationTokenOmit
   redditAccount?: Prisma.RedditAccountOmit
   campaign?: Prisma.CampaignOmit
+  linkedInScrapeRun?: Prisma.LinkedInScrapeRunOmit
+  linkedInScrapeQuery?: Prisma.LinkedInScrapeQueryOmit
+  linkedInScrapeResult?: Prisma.LinkedInScrapeResultOmit
+  linkedInPostOutcome?: Prisma.LinkedInPostOutcomeOmit
   campaignPublicVisitor?: Prisma.CampaignPublicVisitorOmit
   campaignClientAccess?: Prisma.CampaignClientAccessOmit
   campaignClientActivityEvent?: Prisma.CampaignClientActivityEventOmit

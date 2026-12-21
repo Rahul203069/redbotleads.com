@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseApifyAccounts, ApifyHttpError, isCreditLimit, orderedAccounts, accountExhausted, accountSelected, splitApifyRunRef } from "./apify-accounts";
 
 import { splitTwitterWindow, type TwitterWindow } from "./twitter-poll-state";
 
@@ -11,6 +12,10 @@ const runSchema = z.object({ data: z.object({
   startedAt: z.iso.datetime({ offset: true }).nullish(),
   finishedAt: z.iso.datetime({ offset: true }).nullish(),
   defaultDatasetId: z.string(),
+  // Billing is optional. A change in provider metadata must never fail a scrape.
+  usageTotalUsd: z.number().optional().catch(undefined),
+  chargedEventCounts: z.record(z.string(), z.number()).optional().catch(undefined),
+  pricingInfo: z.unknown().optional(),
   defaultKeyValueStoreId: z.string(),
 }) });
 const activeStatuses = new Set(["READY", "RUNNING", "TIMING-OUT", "ABORTING"]);
@@ -143,43 +148,76 @@ export function normalizeTwitterRows(rows: unknown[], window: TwitterWindow, sin
 }
 
 export function createTwitterApifyClient(token: string, signal: AbortSignal, fetcher = fetch) {
-  async function request(path: string, init?: RequestInit, optional = false, raw = false): Promise<unknown> {
+  const accounts = parseApifyAccounts(token);
+  const datasetAccounts = new Map<string, string>();
+  const storeAccounts = new Map<string, string>();
+  const accountFor = (name?: string) => {
+    const account = name ? accounts.find(a => a.name === name) : accounts[0];
+    if (!account) throw new Error(`Apify account ${name} is no longer configured`);
+    return account;
+  };
+  async function request(path: string, init?: RequestInit, optional = false, raw = false, name?: string): Promise<unknown> {
+    const storeId = path.match(/^\/key-value-stores\/([^/]+)\//)?.[1];
+    const account = accountFor(name ?? (storeId ? storeAccounts.get(decodeURIComponent(storeId)) : undefined));
     const response = await fetcher(`${APIFY_API}${path}`, {
       ...init,
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${account.token}`, "Content-Type": "application/json" },
       signal: AbortSignal.any([signal, AbortSignal.timeout(40_000)]),
     });
     if (optional && response.status === 404) return undefined;
-    if (!response.ok) throw new Error(`Apify returned HTTP ${response.status} for ${init?.method ?? "GET"} ${path.split("?")[0]}`);
+    if (!response.ok) {
+      const body = await response.text().catch(() => "");
+      throw new ApifyHttpError(response.status, account.name, path.split("?")[0], isCreditLimit(response.status, body));
+    }
     return raw ? response.text() : response.json();
   }
 
   return {
     request,
     async start(actor: string, options: URLSearchParams, input: Record<string, unknown>) {
-      const response = await request(`/acts/${actor}/runs?${options}`, {
-        method: "POST", body: JSON.stringify(input),
-      });
-      return z.object({ data: z.object({ id: z.string() }) }).parse(response).data.id;
+      const candidates = orderedAccounts(accounts);
+      for (const account of candidates) {
+        try {
+          const response = await request(`/acts/${actor}/runs?${options}`, {
+            method: "POST", body: JSON.stringify(input),
+          }, false, false, account.name);
+          const id = z.object({ data: z.object({ id: z.string() }) }).parse(response).data.id;
+          if (accounts.length === 1 && account.name === "default") return id;
+          accountSelected(account.name);
+          return `${account.name}~${id}`;
+        } catch (error) {
+          if (!(error instanceof ApifyHttpError) || !error.creditLimit || accounts.length === 1) throw error;
+          accountExhausted(account.name);
+        }
+      }
+      throw new Error(`Apify credits exhausted for configured accounts: ${accounts.map(a => a.name).join(", ")}`);
     },
     async wait(runId: string) {
+      const {id, name} = splitApifyRunRef(runId);
       let run;
       do {
-        run = runSchema.parse(await request(`/actor-runs/${encodeURIComponent(runId)}?waitForFinish=30`)).data;
+        run = runSchema.parse(await request(`/actor-runs/${encodeURIComponent(id)}?waitForFinish=30`, undefined, false, false, name)).data;
       } while (activeStatuses.has(run.status));
+      const account = accountFor(name);
+      if (run.status !== "SUCCEEDED" && isCreditLimit(403, run.statusMessage ?? "") && accounts.length > 1) {
+        accountExhausted(account.name);
+      }
+      datasetAccounts.set(run.defaultDatasetId, account.name);
+      storeAccounts.set(run.defaultKeyValueStoreId, account.name);
       return run;
     },
     async dataset(datasetId: string) {
       const rows: unknown[] = [];
       const path = `/datasets/${encodeURIComponent(datasetId)}/items`;
       for (let offset = 0; ; offset += PAGE_SIZE) {
-        const page = z.array(z.unknown()).parse(await request(`${path}?limit=${PAGE_SIZE}&offset=${offset}`));
+        const page = z.array(z.unknown()).parse(await request(`${path}?limit=${PAGE_SIZE}&offset=${offset}`, undefined, false, false, datasetAccounts.get(datasetId)));
         rows.push(...page);
         if (page.length < PAGE_SIZE) return rows;
       }
     },
     async logs(runId: string) {
-      return z.string().parse(await request(`/logs/${encodeURIComponent(runId)}`, undefined, false, true));
+      const {id, name} = splitApifyRunRef(runId);
+      return z.string().parse(await request(`/logs/${encodeURIComponent(id)}`, undefined, false, true, name));
     },
   };
 }

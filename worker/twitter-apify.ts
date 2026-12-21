@@ -186,7 +186,20 @@ export function createTwitterApifyClient(token: string, signal: AbortSignal, fet
           accountSelected(account.name);
           return `${account.name}~${id}`;
         } catch (error) {
-          if (!(error instanceof ApifyHttpError) || !error.creditLimit || accounts.length === 1) throw error;
+          if (!(error instanceof ApifyHttpError) || accounts.length === 1) throw error;
+          let exhausted = error.creditLimit;
+          if (!exhausted && error.status === 403) {
+            // Some exhausted accounts return a generic forbidden error. Confirm their
+            // actual usage against the monthly account limit before rotating.
+            const limits = await request("/users/me/limits", undefined, false, false, account.name)
+              .then(value => z.object({ data: z.object({
+                limits: z.object({ maxMonthlyUsageUsd: z.number().finite() }),
+                current: z.object({ monthlyUsageUsd: z.number().finite() }),
+              }) }).parse(value).data)
+              .catch(() => null);
+            exhausted = limits !== null && limits.current.monthlyUsageUsd >= limits.limits.maxMonthlyUsageUsd;
+          }
+          if (!exhausted) throw error;
           accountExhausted(account.name);
         }
       }

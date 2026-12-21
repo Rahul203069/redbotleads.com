@@ -35,3 +35,37 @@ test("ordinary failures are never treated as exhausted credit",()=>{
   assert.equal(isCreditLimit(402,"Payment required"),true);
 });
 
+
+test("a generic 403 rotates only when account limits confirm exhausted credits", async () => {
+  const calls: string[] = [];
+  const client = createTwitterApifyClient(JSON.stringify({ exhausted: "exhausted-token", funded: "funded-token" }),
+    new AbortController().signal, async (url, init) => {
+      const path = new URL(String(url)).pathname;
+      const account = new Headers(init?.headers).get("authorization")?.split(" ")[1];
+      calls.push(`${account}:${path}`);
+      if (path.endsWith("/users/me/limits")) {
+        return Response.json({ data: { limits: { maxMonthlyUsageUsd: 5 }, current: { monthlyUsageUsd: 5.1012 } } });
+      }
+      if (account === "exhausted-token") return new Response("Forbidden", { status: 403 });
+      return Response.json({ data: { id: "fresh" } });
+    });
+  assert.equal(await client.start("actor", new URLSearchParams(), {}), "funded~fresh");
+  assert.deepEqual(calls, [
+    "exhausted-token:/v2/acts/actor/runs",
+    "exhausted-token:/v2/users/me/limits",
+    "funded-token:/v2/acts/actor/runs",
+  ]);
+});
+
+test("an account with credits retains its forbidden error", async () => {
+  const client = createTwitterApifyClient(JSON.stringify({ denied: "denied-token", other: "other-token" }),
+    new AbortController().signal, async (url, init) => {
+      const account = new Headers(init?.headers).get("authorization");
+      assert.equal(account, "Bearer denied-token");
+      if (String(url).endsWith("/users/me/limits")) {
+        return Response.json({ data: { limits: { maxMonthlyUsageUsd: 10 }, current: { monthlyUsageUsd: 1 } } });
+      }
+      return new Response("Permission denied", { status: 403 });
+    });
+  await assert.rejects(client.start("actor", new URLSearchParams(), {}), /HTTP 403/);
+});

@@ -33,7 +33,8 @@ export function isCreditLimit(status: number, body: string): boolean {
 const exhaustedUntil = new Map<string, number>();
 let preferred: string | undefined;
 export function orderedAccounts(accounts: Account[]) {
-  return [...accounts].sort((a,b) => Number(b.name === preferred) - Number(a.name === preferred))
+  const index = Math.max(0, accounts.findIndex(account => account.name === preferred));
+  return [...accounts.slice(index), ...accounts.slice(0, index)]
     .filter(a => (exhaustedUntil.get(a.name) ?? 0) <= Date.now());
 }
 export function accountExhausted(account: string) {

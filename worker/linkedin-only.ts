@@ -56,7 +56,7 @@ async function schedule(job: Job<TwitterPollingJobData>, owner: string, target: 
   });
   const initialSince = Math.floor(Date.now() / 1000) - 3600;
   for (const campaign of campaigns.filter(c => linkedinWorkerSlot(c.id) === owner)) await target.add(pollName, { campaignId: campaign.id, initialSince }, {
-    jobId: `linkedin-${job.id}-${campaign.id}`, deduplication: { id: campaign.id },
+    jobId: `linkedin-${job.id?.replaceAll(":", "-")}-${campaign.id}`, deduplication: { id: campaign.id },
     attempts: 3, backoff: { type: "fixed", delay: 15 * 60_000 }, removeOnComplete: 100, removeOnFail: 50,
   });
 }

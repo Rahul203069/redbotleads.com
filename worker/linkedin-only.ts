@@ -141,6 +141,8 @@ async function main() {
       const kind = linkedinFailureKind(error);
       if (kind === "blocked") {
         apiReady = false; apiCheckUntil = Date.now() + 15 * 60_000;
+        await redis.set(`linkedin-account-blocked-${slot}`, "1");
+        await redis.set(`linkedin-heartbeat-${slot}`, "blocked", "EX", 90);
         return defer(15 * 60_000);
       }
       // A transient failure may move once; authorization/quota failures never do.
@@ -184,9 +186,12 @@ async function main() {
     monitoring = true;
     try {
       await accountReady();
+      if (apiReady) await redis.del(`linkedin-account-blocked-${slot}`);
+      else await redis.set(`linkedin-account-blocked-${slot}`, "1");
       await redis.set(`linkedin-heartbeat-${slot}`, apiReady ? "ready" : "blocked", "EX", 90);
       const peer = await redis.get(`linkedin-heartbeat-${peerSlot}`);
-      const takeover = !peer && apiReady && Date.now() - startedAt > 120_000;
+      const peerBlocked = await redis.get(`linkedin-account-blocked-${peerSlot}`);
+      const takeover = !peer && !peerBlocked && apiReady && Date.now() - startedAt > 120_000;
       if (takeover !== takingOver) {
         takingOver = takeover;
         workerLogger.info({ peerSlot, takingOver }, "LinkedIn standby ownership changed");

@@ -1,5 +1,5 @@
 export const SHOPHUNTER_ADMIN_EMAIL = "shophunter508@gmail.com";
-export const BETA_OWNER_EMAILS = ["rs3296472t@gmail.com", SHOPHUNTER_ADMIN_EMAIL] as const;
+export const BETA_OWNER_EMAILS = ["rs3296472t@gmail.com", SHOPHUNTER_ADMIN_EMAIL, "rs3296471t@gmail.com"] as const;
 export const ANALYTICS_OWNER_EMAILS = BETA_OWNER_EMAILS;
 
 const OWNER_EMAILS = new Set<string>(BETA_OWNER_EMAILS);

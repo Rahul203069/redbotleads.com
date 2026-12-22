@@ -1,9 +1,15 @@
 # LinkedIn-only small workers
 
 One image serves Seoul (`54.116.214.125`, slot `seoul`) and Tokyo
-(`13.159.38.157`, slot `tokyo`). Each consumes only its regional LinkedIn queue,
-with concurrency one. A stable campaign hash assigns work to exactly one region
-so saved Actor run IDs stay with their originating account on retries.
+(`13.159.38.157`, slot `tokyo`). A stable campaign hash assigns a primary region.
+Each host also monitors the other queue as standby. After a 90-second missing
+heartbeat (and a two-minute startup grace), the healthy host consumes both queues,
+with one scrape at a time and a shared campaign lease. Recovery pauses standby.
+Known transient network/provider errors can hand a job to the other account once.
+Account changes wait twenty minutes for remote Actors to drain, discard old-account
+Actor IDs, and retain query windows and database checkpoints. Authorization,
+credit and rate-limit failures defer on the original account and never trigger
+cross-account handoff. A blocked heartbeat never activates standby.
 
 The image collects LinkedIn posts and job listings through the existing HarvestAPI
 Actors, saves source candidates/checkpoints, and hands post candidates to the

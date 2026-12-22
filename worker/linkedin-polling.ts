@@ -7,6 +7,7 @@ import type { Prisma } from "../generated/prisma/client";
 import { workerEnv } from "./config";
 import { workerLogger } from "./logger";
 import { createHarvestClient, type LinkedinItem, type LinkedinKind } from "./harvest-linkedin";
+import { linkedinFailureKind } from "./linkedin-failover";
 import type { TwitterPollingJobData } from "./queues";
 
 export const linkedinPostsFilter = { isActive: true, linkedin_posts_enabled: true, enabledPlatforms: { has: "LINKEDIN" } } satisfies Prisma.CampaignWhereInput;
@@ -110,6 +111,7 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
   const client = createHarvestClient(token, AbortSignal.any([shutdown, AbortSignal.timeout(20 * 60_000)]));
   const maxItems = Math.min(500, (kind === "posts" ? workerEnv.LINKEDIN_POST_MAX_ITEMS : workerEnv.LINKEDIN_JOB_MAX_ITEMS) * 2 ** job.attemptsMade);
   let incomplete = false;
+  const failures: unknown[] = [];
   for (const batch of batches) {
     shutdown.throwIfAborted();
     if (!(await prisma.campaign.findFirst({
@@ -148,6 +150,7 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
       }
     } catch (error) {
       incomplete = true;
+      failures.push(error);
       if (audit) {
         const info = audit;
         await passive(info.id, async () => {
@@ -159,7 +162,11 @@ export async function scrapeLinkedinCampaign(job: Job<TwitterPollingJobData>, ki
         });
       }
       workerLogger.warn({ campaignId: data.campaignId, kind, runId: audit?.id, error }, "LinkedIn scrape batch failed; checkpoints retained");
+      if (linkedinFailureKind(error) === "blocked" || shutdown.aborted) break;
     }
   }
-  if (incomplete) throw new Error(`LinkedIn ${kind} left incomplete windows; previous checkpoints retained`);
+  if (incomplete) {
+    if (failures.length) throw new AggregateError(failures, `LinkedIn ${kind} left incomplete windows; previous checkpoints retained`);
+    throw new Error(`LinkedIn ${kind} left incomplete windows; previous checkpoints retained`);
+  }
 }

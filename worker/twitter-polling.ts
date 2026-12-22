@@ -2,7 +2,7 @@ import "dotenv/config";
 
 import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
-import { DelayedError, Job, Worker } from "bullmq";
+import { DelayedError, Job, Worker, Queue } from "bullmq";
 
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "../generated/prisma/client";
@@ -36,6 +36,21 @@ import { createKnowtenClient, KNOWTEN_MAX_ITEMS } from "./knowten";
 import { recoverTwitterWindow, type CollectedTweet } from "./twitter-apify";
 import { linkedinJobsFilter, linkedinPostsFilter, scrapeLinkedinCampaign } from "./linkedin-polling";
 
+import { linkedinWorkerQueue, linkedinWorkerSlot } from "./linkedin-worker-routing";
+
+const dedicatedLinkedin = process.env.LINKEDIN_DEDICATED_WORKERS === "true";
+const linkedinQueues = new Map<string, Queue>();
+async function relayLinkedin(job: Job<TwitterPollingJobData>, jobsOnly = false) {
+  if (!("campaignId" in job.data)) return;
+  const name = linkedinWorkerQueue(linkedinWorkerSlot(job.data.campaignId));
+  let queue = linkedinQueues.get(name);
+  if (!queue) { queue = new Queue(name, { connection: workerRedisConnection }); linkedinQueues.set(name, queue); }
+  await queue.add(jobsOnly ? "POLL_LINKEDIN_JOBS" : "POLL_LINKEDIN_CAMPAIGN", {
+    campaignId: job.data.campaignId, initialSince: job.data.initialSince,
+  }, { jobId: `relay-${job.id}`, deduplication: { id: job.data.campaignId }, attempts: 3,
+    backoff: { type: "fixed", delay: 900000 }, removeOnComplete: 100, removeOnFail: 50 });
+}
+
 const CAMPAIGN_TIMEOUT_MS = 20 * 60_000;
 const MAX_ACTOR_STARTS_PER_ATTEMPT = 64;
 const OUTBOX_INTERVAL_MS = 5000;
@@ -49,7 +64,7 @@ const twitterCampaignFilter = {
 
 async function scheduleCampaigns(job: Job<TwitterPollingJobData>) {
   const candidates = await prisma.campaign.findMany({
-    where: { OR: [twitterCampaignFilter, linkedinPostsFilter, linkedinJobsFilter] },
+    where: { OR: dedicatedLinkedin ? [twitterCampaignFilter] : [twitterCampaignFilter, linkedinPostsFilter, linkedinJobsFilter] },
     select: { id: true, twitter_enabled: true, twitter_queries: true, linkedin_posts_enabled: true, linkedin_post_queries: true, linkedin_jobs_enabled: true, linkedin_job_queries: true },
   });
   const scheduledAt = Math.floor(Date.now() / 1000);
@@ -277,7 +292,7 @@ async function runOutbox(signal: AbortSignal) {
       const candidates = await prisma.sourceCandidate.findMany({
         where: { dispatchedAt: null, nextDispatchAt: { lte: new Date() }, OR: [
           { campaign: twitterCampaignFilter, sourceItem: { platform: "X" } },
-          { campaign: linkedinPostsFilter, sourceItem: { platform: "LINKEDIN", type: "POST" } },
+          ...(!dedicatedLinkedin ? [{ campaign: linkedinPostsFilter, sourceItem: { platform: "LINKEDIN" as const, type: "POST" as const } }] : []),
         ] },
         orderBy: [{ nextDispatchAt: "asc" }, { id: "asc" }],
         take: DB_BATCH_SIZE,
@@ -339,10 +354,15 @@ async function main() {
       return;
     }
     if (job.name === pollLinkedinJobsJobName) {
+      if (dedicatedLinkedin) return relayLinkedin(job, true);
       await scrapeLinkedinCampaign(job, "jobs", token, shutdown.signal, true);
       return;
     }
     if (job.name === pollTwitterQueryJobName) {
+      if (dedicatedLinkedin) {
+        await relayLinkedin(job);
+        return scrapeCampaign(job, token, shutdown.signal, jobToken);
+      }
       const failures: unknown[] = [];
       // Execute each enabled ingestion stage in order. An ordinary failure in
       // one source must not prevent the other sources from collecting results.
@@ -369,6 +389,7 @@ async function main() {
     if (shutdown.signal.aborted) return;
     shutdown.abort();
     await Promise.allSettled([worker.close(), outbox]);
+    await Promise.allSettled([...linkedinQueues.values()].map(queue => queue.close()));
     await prisma.$disconnect();
     process.exit(0);
   };

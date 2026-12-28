@@ -27,18 +27,24 @@ export type AggregateCampaign = {
 }
 
 export type CampaignAvgAggregateOutputType = {
+  googleAlertsFreshDays: number | null
   recentDays: number | null
   notificationEpoch: number | null
   minScoreToAlert: number | null
 }
 
 export type CampaignSumAggregateOutputType = {
+  googleAlertsFreshDays: number | null
   recentDays: number | null
   notificationEpoch: number | null
   minScoreToAlert: number | null
 }
 
 export type CampaignMinAggregateOutputType = {
+  google_alerts_enabled: boolean | null
+  googleAlertsPolicy: string | null
+  googleAlertsFreshDays: number | null
+  googleAlertsTenders: boolean | null
   xRepliesEnabled: boolean | null
   twitter_enabled: boolean | null
   linkedin_posts_enabled: boolean | null
@@ -62,6 +68,10 @@ export type CampaignMinAggregateOutputType = {
 }
 
 export type CampaignMaxAggregateOutputType = {
+  google_alerts_enabled: boolean | null
+  googleAlertsPolicy: string | null
+  googleAlertsFreshDays: number | null
+  googleAlertsTenders: boolean | null
   xRepliesEnabled: boolean | null
   twitter_enabled: boolean | null
   linkedin_posts_enabled: boolean | null
@@ -85,6 +95,10 @@ export type CampaignMaxAggregateOutputType = {
 }
 
 export type CampaignCountAggregateOutputType = {
+  google_alerts_enabled: number
+  googleAlertsPolicy: number
+  googleAlertsFreshDays: number
+  googleAlertsTenders: number
   enabledPlatforms: number
   xRepliesEnabled: number
   twitter_enabled: number
@@ -118,18 +132,24 @@ export type CampaignCountAggregateOutputType = {
 
 
 export type CampaignAvgAggregateInputType = {
+  googleAlertsFreshDays?: true
   recentDays?: true
   notificationEpoch?: true
   minScoreToAlert?: true
 }
 
 export type CampaignSumAggregateInputType = {
+  googleAlertsFreshDays?: true
   recentDays?: true
   notificationEpoch?: true
   minScoreToAlert?: true
 }
 
 export type CampaignMinAggregateInputType = {
+  google_alerts_enabled?: true
+  googleAlertsPolicy?: true
+  googleAlertsFreshDays?: true
+  googleAlertsTenders?: true
   xRepliesEnabled?: true
   twitter_enabled?: true
   linkedin_posts_enabled?: true
@@ -153,6 +173,10 @@ export type CampaignMinAggregateInputType = {
 }
 
 export type CampaignMaxAggregateInputType = {
+  google_alerts_enabled?: true
+  googleAlertsPolicy?: true
+  googleAlertsFreshDays?: true
+  googleAlertsTenders?: true
   xRepliesEnabled?: true
   twitter_enabled?: true
   linkedin_posts_enabled?: true
@@ -176,6 +200,10 @@ export type CampaignMaxAggregateInputType = {
 }
 
 export type CampaignCountAggregateInputType = {
+  google_alerts_enabled?: true
+  googleAlertsPolicy?: true
+  googleAlertsFreshDays?: true
+  googleAlertsTenders?: true
   enabledPlatforms?: true
   xRepliesEnabled?: true
   twitter_enabled?: true
@@ -294,6 +322,10 @@ export type CampaignGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type CampaignGroupByOutputType = {
+  google_alerts_enabled: boolean
+  googleAlertsPolicy: string | null
+  googleAlertsFreshDays: number
+  googleAlertsTenders: boolean
   enabledPlatforms: $Enums.SourcePlatform[]
   xRepliesEnabled: boolean
   twitter_enabled: boolean
@@ -348,6 +380,10 @@ export type CampaignWhereInput = {
   AND?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
   OR?: Prisma.CampaignWhereInput[]
   NOT?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
+  google_alerts_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  googleAlertsPolicy?: Prisma.StringNullableFilter<"Campaign"> | string | null
+  googleAlertsFreshDays?: Prisma.IntFilter<"Campaign"> | number
+  googleAlertsTenders?: Prisma.BoolFilter<"Campaign"> | boolean
   enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
   xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
@@ -376,6 +412,8 @@ export type CampaignWhereInput = {
   redditAccountId?: Prisma.StringNullableFilter<"Campaign"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedListRelationFilter
+  googleOpportunities?: Prisma.GoogleAlertOpportunityListRelationFilter
   linkedinPollStates?: Prisma.LinkedInPollStateListRelationFilter
   linkedinPollGaps?: Prisma.LinkedInPollGapListRelationFilter
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunListRelationFilter
@@ -401,6 +439,10 @@ export type CampaignWhereInput = {
 }
 
 export type CampaignOrderByWithRelationInput = {
+  google_alerts_enabled?: Prisma.SortOrder
+  googleAlertsPolicy?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleAlertsFreshDays?: Prisma.SortOrder
+  googleAlertsTenders?: Prisma.SortOrder
   enabledPlatforms?: Prisma.SortOrder
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
@@ -429,6 +471,8 @@ export type CampaignOrderByWithRelationInput = {
   redditAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  googleFeeds?: Prisma.GoogleAlertFeedOrderByRelationAggregateInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityOrderByRelationAggregateInput
   linkedinPollStates?: Prisma.LinkedInPollStateOrderByRelationAggregateInput
   linkedinPollGaps?: Prisma.LinkedInPollGapOrderByRelationAggregateInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunOrderByRelationAggregateInput
@@ -458,6 +502,10 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
   OR?: Prisma.CampaignWhereInput[]
   NOT?: Prisma.CampaignWhereInput | Prisma.CampaignWhereInput[]
+  google_alerts_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  googleAlertsPolicy?: Prisma.StringNullableFilter<"Campaign"> | string | null
+  googleAlertsFreshDays?: Prisma.IntFilter<"Campaign"> | number
+  googleAlertsTenders?: Prisma.BoolFilter<"Campaign"> | boolean
   enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
   xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
@@ -485,6 +533,8 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   redditAccountId?: Prisma.StringNullableFilter<"Campaign"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Campaign"> | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedListRelationFilter
+  googleOpportunities?: Prisma.GoogleAlertOpportunityListRelationFilter
   linkedinPollStates?: Prisma.LinkedInPollStateListRelationFilter
   linkedinPollGaps?: Prisma.LinkedInPollGapListRelationFilter
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunListRelationFilter
@@ -510,6 +560,10 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
 }, "id">
 
 export type CampaignOrderByWithAggregationInput = {
+  google_alerts_enabled?: Prisma.SortOrder
+  googleAlertsPolicy?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleAlertsFreshDays?: Prisma.SortOrder
+  googleAlertsTenders?: Prisma.SortOrder
   enabledPlatforms?: Prisma.SortOrder
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
@@ -549,6 +603,10 @@ export type CampaignScalarWhereWithAggregatesInput = {
   AND?: Prisma.CampaignScalarWhereWithAggregatesInput | Prisma.CampaignScalarWhereWithAggregatesInput[]
   OR?: Prisma.CampaignScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CampaignScalarWhereWithAggregatesInput | Prisma.CampaignScalarWhereWithAggregatesInput[]
+  google_alerts_enabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
+  googleAlertsPolicy?: Prisma.StringNullableWithAggregatesFilter<"Campaign"> | string | null
+  googleAlertsFreshDays?: Prisma.IntWithAggregatesFilter<"Campaign"> | number
+  googleAlertsTenders?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
   enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
   xRepliesEnabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolWithAggregatesFilter<"Campaign"> | boolean
@@ -580,6 +638,10 @@ export type CampaignScalarWhereWithAggregatesInput = {
 }
 
 export type CampaignCreateInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -606,6 +668,8 @@ export type CampaignCreateInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -631,6 +695,10 @@ export type CampaignCreateInput = {
 }
 
 export type CampaignUncheckedCreateInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -659,6 +727,8 @@ export type CampaignUncheckedCreateInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -682,6 +752,10 @@ export type CampaignUncheckedCreateInput = {
 }
 
 export type CampaignUpdateInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -708,6 +782,8 @@ export type CampaignUpdateInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -733,6 +809,10 @@ export type CampaignUpdateInput = {
 }
 
 export type CampaignUncheckedUpdateInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -761,6 +841,8 @@ export type CampaignUncheckedUpdateInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -784,6 +866,10 @@ export type CampaignUncheckedUpdateInput = {
 }
 
 export type CampaignCreateManyInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -815,6 +901,10 @@ export type CampaignCreateManyInput = {
 }
 
 export type CampaignUpdateManyMutationInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -844,6 +934,10 @@ export type CampaignUpdateManyMutationInput = {
 }
 
 export type CampaignUncheckedUpdateManyInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -906,6 +1000,10 @@ export type StringNullableListFilter<$PrismaModel = never> = {
 }
 
 export type CampaignCountOrderByAggregateInput = {
+  google_alerts_enabled?: Prisma.SortOrder
+  googleAlertsPolicy?: Prisma.SortOrder
+  googleAlertsFreshDays?: Prisma.SortOrder
+  googleAlertsTenders?: Prisma.SortOrder
   enabledPlatforms?: Prisma.SortOrder
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
@@ -937,12 +1035,17 @@ export type CampaignCountOrderByAggregateInput = {
 }
 
 export type CampaignAvgOrderByAggregateInput = {
+  googleAlertsFreshDays?: Prisma.SortOrder
   recentDays?: Prisma.SortOrder
   notificationEpoch?: Prisma.SortOrder
   minScoreToAlert?: Prisma.SortOrder
 }
 
 export type CampaignMaxOrderByAggregateInput = {
+  google_alerts_enabled?: Prisma.SortOrder
+  googleAlertsPolicy?: Prisma.SortOrder
+  googleAlertsFreshDays?: Prisma.SortOrder
+  googleAlertsTenders?: Prisma.SortOrder
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
   linkedin_posts_enabled?: Prisma.SortOrder
@@ -966,6 +1069,10 @@ export type CampaignMaxOrderByAggregateInput = {
 }
 
 export type CampaignMinOrderByAggregateInput = {
+  google_alerts_enabled?: Prisma.SortOrder
+  googleAlertsPolicy?: Prisma.SortOrder
+  googleAlertsFreshDays?: Prisma.SortOrder
+  googleAlertsTenders?: Prisma.SortOrder
   xRepliesEnabled?: Prisma.SortOrder
   twitter_enabled?: Prisma.SortOrder
   linkedin_posts_enabled?: Prisma.SortOrder
@@ -989,6 +1096,7 @@ export type CampaignMinOrderByAggregateInput = {
 }
 
 export type CampaignSumOrderByAggregateInput = {
+  googleAlertsFreshDays?: Prisma.SortOrder
   recentDays?: Prisma.SortOrder
   notificationEpoch?: Prisma.SortOrder
   minScoreToAlert?: Prisma.SortOrder
@@ -1422,7 +1530,39 @@ export type CampaignUpdateOneRequiredWithoutOutreachAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutOutreachAttemptsInput, Prisma.CampaignUpdateWithoutOutreachAttemptsInput>, Prisma.CampaignUncheckedUpdateWithoutOutreachAttemptsInput>
 }
 
+export type CampaignCreateNestedOneWithoutGoogleFeedsInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleFeedsInput, Prisma.CampaignUncheckedCreateWithoutGoogleFeedsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutGoogleFeedsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutGoogleFeedsNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleFeedsInput, Prisma.CampaignUncheckedCreateWithoutGoogleFeedsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutGoogleFeedsInput
+  upsert?: Prisma.CampaignUpsertWithoutGoogleFeedsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutGoogleFeedsInput, Prisma.CampaignUpdateWithoutGoogleFeedsInput>, Prisma.CampaignUncheckedUpdateWithoutGoogleFeedsInput>
+}
+
+export type CampaignCreateNestedOneWithoutGoogleOpportunitiesInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleOpportunitiesInput, Prisma.CampaignUncheckedCreateWithoutGoogleOpportunitiesInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutGoogleOpportunitiesInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutGoogleOpportunitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleOpportunitiesInput, Prisma.CampaignUncheckedCreateWithoutGoogleOpportunitiesInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutGoogleOpportunitiesInput
+  upsert?: Prisma.CampaignUpsertWithoutGoogleOpportunitiesInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutGoogleOpportunitiesInput, Prisma.CampaignUpdateWithoutGoogleOpportunitiesInput>, Prisma.CampaignUncheckedUpdateWithoutGoogleOpportunitiesInput>
+}
+
 export type CampaignCreateWithoutUserInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1449,6 +1589,8 @@ export type CampaignCreateWithoutUserInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -1473,6 +1615,10 @@ export type CampaignCreateWithoutUserInput = {
 }
 
 export type CampaignUncheckedCreateWithoutUserInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1500,6 +1646,8 @@ export type CampaignUncheckedCreateWithoutUserInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -1552,6 +1700,10 @@ export type CampaignScalarWhereInput = {
   AND?: Prisma.CampaignScalarWhereInput | Prisma.CampaignScalarWhereInput[]
   OR?: Prisma.CampaignScalarWhereInput[]
   NOT?: Prisma.CampaignScalarWhereInput | Prisma.CampaignScalarWhereInput[]
+  google_alerts_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
+  googleAlertsPolicy?: Prisma.StringNullableFilter<"Campaign"> | string | null
+  googleAlertsFreshDays?: Prisma.IntFilter<"Campaign"> | number
+  googleAlertsTenders?: Prisma.BoolFilter<"Campaign"> | boolean
   enabledPlatforms?: Prisma.EnumSourcePlatformNullableListFilter<"Campaign">
   xRepliesEnabled?: Prisma.BoolFilter<"Campaign"> | boolean
   twitter_enabled?: Prisma.BoolFilter<"Campaign"> | boolean
@@ -1583,6 +1735,10 @@ export type CampaignScalarWhereInput = {
 }
 
 export type CampaignCreateWithoutRedditAccountInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1609,6 +1765,8 @@ export type CampaignCreateWithoutRedditAccountInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -1633,6 +1791,10 @@ export type CampaignCreateWithoutRedditAccountInput = {
 }
 
 export type CampaignUncheckedCreateWithoutRedditAccountInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1660,6 +1822,8 @@ export type CampaignUncheckedCreateWithoutRedditAccountInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -1709,6 +1873,10 @@ export type CampaignUpdateManyWithWhereWithoutRedditAccountInput = {
 }
 
 export type CampaignCreateWithoutLinkedinPollStatesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1735,6 +1903,8 @@ export type CampaignCreateWithoutLinkedinPollStatesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
@@ -1759,6 +1929,10 @@ export type CampaignCreateWithoutLinkedinPollStatesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLinkedinPollStatesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1787,6 +1961,8 @@ export type CampaignUncheckedCreateWithoutLinkedinPollStatesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
@@ -1825,6 +2001,10 @@ export type CampaignUpdateToOneWithWhereWithoutLinkedinPollStatesInput = {
 }
 
 export type CampaignUpdateWithoutLinkedinPollStatesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1851,6 +2031,8 @@ export type CampaignUpdateWithoutLinkedinPollStatesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
@@ -1875,6 +2057,10 @@ export type CampaignUpdateWithoutLinkedinPollStatesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLinkedinPollStatesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1903,6 +2089,8 @@ export type CampaignUncheckedUpdateWithoutLinkedinPollStatesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
@@ -1925,6 +2113,10 @@ export type CampaignUncheckedUpdateWithoutLinkedinPollStatesInput = {
 }
 
 export type CampaignCreateWithoutLinkedinPollGapsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -1951,6 +2143,8 @@ export type CampaignCreateWithoutLinkedinPollGapsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
@@ -1975,6 +2169,10 @@ export type CampaignCreateWithoutLinkedinPollGapsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLinkedinPollGapsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2003,6 +2201,8 @@ export type CampaignUncheckedCreateWithoutLinkedinPollGapsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
@@ -2041,6 +2241,10 @@ export type CampaignUpdateToOneWithWhereWithoutLinkedinPollGapsInput = {
 }
 
 export type CampaignUpdateWithoutLinkedinPollGapsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2067,6 +2271,8 @@ export type CampaignUpdateWithoutLinkedinPollGapsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
@@ -2091,6 +2297,10 @@ export type CampaignUpdateWithoutLinkedinPollGapsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLinkedinPollGapsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2119,6 +2329,8 @@ export type CampaignUncheckedUpdateWithoutLinkedinPollGapsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2141,6 +2353,10 @@ export type CampaignUncheckedUpdateWithoutLinkedinPollGapsInput = {
 }
 
 export type CampaignCreateWithoutLinkedinScrapeRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2167,6 +2383,8 @@ export type CampaignCreateWithoutLinkedinScrapeRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
@@ -2191,6 +2409,10 @@ export type CampaignCreateWithoutLinkedinScrapeRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2219,6 +2441,8 @@ export type CampaignUncheckedCreateWithoutLinkedinScrapeRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
@@ -2257,6 +2481,10 @@ export type CampaignUpdateToOneWithWhereWithoutLinkedinScrapeRunsInput = {
 }
 
 export type CampaignUpdateWithoutLinkedinScrapeRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2283,6 +2511,8 @@ export type CampaignUpdateWithoutLinkedinScrapeRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
@@ -2307,6 +2537,10 @@ export type CampaignUpdateWithoutLinkedinScrapeRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2335,6 +2569,8 @@ export type CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2357,6 +2593,10 @@ export type CampaignUncheckedUpdateWithoutLinkedinScrapeRunsInput = {
 }
 
 export type CampaignCreateWithoutLinkedinPostOutcomesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2383,6 +2623,8 @@ export type CampaignCreateWithoutLinkedinPostOutcomesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -2407,6 +2649,10 @@ export type CampaignCreateWithoutLinkedinPostOutcomesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2435,6 +2681,8 @@ export type CampaignUncheckedCreateWithoutLinkedinPostOutcomesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -2473,6 +2721,10 @@ export type CampaignUpdateToOneWithWhereWithoutLinkedinPostOutcomesInput = {
 }
 
 export type CampaignUpdateWithoutLinkedinPostOutcomesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2499,6 +2751,8 @@ export type CampaignUpdateWithoutLinkedinPostOutcomesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -2523,6 +2777,10 @@ export type CampaignUpdateWithoutLinkedinPostOutcomesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2551,6 +2809,8 @@ export type CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2573,6 +2833,10 @@ export type CampaignUncheckedUpdateWithoutLinkedinPostOutcomesInput = {
 }
 
 export type CampaignCreateWithoutPublicVisitorsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2599,6 +2863,8 @@ export type CampaignCreateWithoutPublicVisitorsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -2623,6 +2889,10 @@ export type CampaignCreateWithoutPublicVisitorsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2651,6 +2921,8 @@ export type CampaignUncheckedCreateWithoutPublicVisitorsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -2689,6 +2961,10 @@ export type CampaignUpdateToOneWithWhereWithoutPublicVisitorsInput = {
 }
 
 export type CampaignUpdateWithoutPublicVisitorsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2715,6 +2991,8 @@ export type CampaignUpdateWithoutPublicVisitorsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -2739,6 +3017,10 @@ export type CampaignUpdateWithoutPublicVisitorsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2767,6 +3049,8 @@ export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -2789,6 +3073,10 @@ export type CampaignUncheckedUpdateWithoutPublicVisitorsInput = {
 }
 
 export type CampaignCreateWithoutClientAccessesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2815,6 +3103,8 @@ export type CampaignCreateWithoutClientAccessesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -2839,6 +3129,10 @@ export type CampaignCreateWithoutClientAccessesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutClientAccessesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -2867,6 +3161,8 @@ export type CampaignUncheckedCreateWithoutClientAccessesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -2905,6 +3201,10 @@ export type CampaignUpdateToOneWithWhereWithoutClientAccessesInput = {
 }
 
 export type CampaignUpdateWithoutClientAccessesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2931,6 +3231,8 @@ export type CampaignUpdateWithoutClientAccessesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -2955,6 +3257,10 @@ export type CampaignUpdateWithoutClientAccessesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2983,6 +3289,8 @@ export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3005,6 +3313,10 @@ export type CampaignUncheckedUpdateWithoutClientAccessesInput = {
 }
 
 export type CampaignCreateWithoutClientActivityEventsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3031,6 +3343,8 @@ export type CampaignCreateWithoutClientActivityEventsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -3055,6 +3369,10 @@ export type CampaignCreateWithoutClientActivityEventsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3083,6 +3401,8 @@ export type CampaignUncheckedCreateWithoutClientActivityEventsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -3121,6 +3441,10 @@ export type CampaignUpdateToOneWithWhereWithoutClientActivityEventsInput = {
 }
 
 export type CampaignUpdateWithoutClientActivityEventsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3147,6 +3471,8 @@ export type CampaignUpdateWithoutClientActivityEventsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -3171,6 +3497,10 @@ export type CampaignUpdateWithoutClientActivityEventsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3199,6 +3529,8 @@ export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3221,6 +3553,10 @@ export type CampaignUncheckedUpdateWithoutClientActivityEventsInput = {
 }
 
 export type CampaignCreateWithoutLeadViewStatesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3247,6 +3583,8 @@ export type CampaignCreateWithoutLeadViewStatesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -3271,6 +3609,10 @@ export type CampaignCreateWithoutLeadViewStatesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3299,6 +3641,8 @@ export type CampaignUncheckedCreateWithoutLeadViewStatesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -3337,6 +3681,10 @@ export type CampaignUpdateToOneWithWhereWithoutLeadViewStatesInput = {
 }
 
 export type CampaignUpdateWithoutLeadViewStatesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3363,6 +3711,8 @@ export type CampaignUpdateWithoutLeadViewStatesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -3387,6 +3737,10 @@ export type CampaignUpdateWithoutLeadViewStatesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3415,6 +3769,8 @@ export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3437,6 +3793,10 @@ export type CampaignUncheckedUpdateWithoutLeadViewStatesInput = {
 }
 
 export type CampaignCreateWithoutRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3463,6 +3823,8 @@ export type CampaignCreateWithoutRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -3487,6 +3849,10 @@ export type CampaignCreateWithoutRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3515,6 +3881,8 @@ export type CampaignUncheckedCreateWithoutRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -3553,6 +3921,10 @@ export type CampaignUpdateToOneWithWhereWithoutRunsInput = {
 }
 
 export type CampaignUpdateWithoutRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3579,6 +3951,8 @@ export type CampaignUpdateWithoutRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -3603,6 +3977,10 @@ export type CampaignUpdateWithoutRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3631,6 +4009,8 @@ export type CampaignUncheckedUpdateWithoutRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3653,6 +4033,10 @@ export type CampaignUncheckedUpdateWithoutRunsInput = {
 }
 
 export type CampaignCreateWithoutInitialRssPollEventsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3679,6 +4063,8 @@ export type CampaignCreateWithoutInitialRssPollEventsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -3703,6 +4089,10 @@ export type CampaignCreateWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3731,6 +4121,8 @@ export type CampaignUncheckedCreateWithoutInitialRssPollEventsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -3769,6 +4161,10 @@ export type CampaignUpdateToOneWithWhereWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignUpdateWithoutInitialRssPollEventsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3795,6 +4191,8 @@ export type CampaignUpdateWithoutInitialRssPollEventsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -3819,6 +4217,10 @@ export type CampaignUpdateWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3847,6 +4249,8 @@ export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -3869,6 +4273,10 @@ export type CampaignUncheckedUpdateWithoutInitialRssPollEventsInput = {
 }
 
 export type CampaignCreateWithoutAiUsageEventsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3895,6 +4303,8 @@ export type CampaignCreateWithoutAiUsageEventsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -3919,6 +4329,10 @@ export type CampaignCreateWithoutAiUsageEventsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -3947,6 +4361,8 @@ export type CampaignUncheckedCreateWithoutAiUsageEventsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -3985,6 +4401,10 @@ export type CampaignUpdateToOneWithWhereWithoutAiUsageEventsInput = {
 }
 
 export type CampaignUpdateWithoutAiUsageEventsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4011,6 +4431,8 @@ export type CampaignUpdateWithoutAiUsageEventsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -4035,6 +4457,10 @@ export type CampaignUpdateWithoutAiUsageEventsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4063,6 +4489,8 @@ export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4085,6 +4513,10 @@ export type CampaignUncheckedUpdateWithoutAiUsageEventsInput = {
 }
 
 export type CampaignCreateWithoutSemanticQueriesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4111,6 +4543,8 @@ export type CampaignCreateWithoutSemanticQueriesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -4135,6 +4569,10 @@ export type CampaignCreateWithoutSemanticQueriesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4163,6 +4601,8 @@ export type CampaignUncheckedCreateWithoutSemanticQueriesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -4201,6 +4641,10 @@ export type CampaignUpdateToOneWithWhereWithoutSemanticQueriesInput = {
 }
 
 export type CampaignUpdateWithoutSemanticQueriesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4227,6 +4671,8 @@ export type CampaignUpdateWithoutSemanticQueriesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -4251,6 +4697,10 @@ export type CampaignUpdateWithoutSemanticQueriesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4279,6 +4729,8 @@ export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4301,6 +4753,10 @@ export type CampaignUncheckedUpdateWithoutSemanticQueriesInput = {
 }
 
 export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4327,6 +4783,8 @@ export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -4351,6 +4809,10 @@ export type CampaignCreateWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4379,6 +4841,8 @@ export type CampaignUncheckedCreateWithoutSemanticPlaygroundRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -4417,6 +4881,10 @@ export type CampaignUpdateToOneWithWhereWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4443,6 +4911,8 @@ export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -4467,6 +4937,10 @@ export type CampaignUpdateWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4495,6 +4969,8 @@ export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4517,6 +4993,10 @@ export type CampaignUncheckedUpdateWithoutSemanticPlaygroundRunsInput = {
 }
 
 export type CampaignCreateWithoutDailySemanticScansInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4543,6 +5023,8 @@ export type CampaignCreateWithoutDailySemanticScansInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -4567,6 +5049,10 @@ export type CampaignCreateWithoutDailySemanticScansInput = {
 }
 
 export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4595,6 +5081,8 @@ export type CampaignUncheckedCreateWithoutDailySemanticScansInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -4633,6 +5121,10 @@ export type CampaignUpdateToOneWithWhereWithoutDailySemanticScansInput = {
 }
 
 export type CampaignUpdateWithoutDailySemanticScansInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4659,6 +5151,8 @@ export type CampaignUpdateWithoutDailySemanticScansInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -4683,6 +5177,10 @@ export type CampaignUpdateWithoutDailySemanticScansInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4711,6 +5209,8 @@ export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4733,6 +5233,10 @@ export type CampaignUncheckedUpdateWithoutDailySemanticScansInput = {
 }
 
 export type CampaignCreateWithoutSyncInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4759,6 +5263,8 @@ export type CampaignCreateWithoutSyncInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -4783,6 +5289,10 @@ export type CampaignCreateWithoutSyncInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSyncInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4811,6 +5321,8 @@ export type CampaignUncheckedCreateWithoutSyncInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -4849,6 +5361,10 @@ export type CampaignUpdateToOneWithWhereWithoutSyncInput = {
 }
 
 export type CampaignUpdateWithoutSyncInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4875,6 +5391,8 @@ export type CampaignUpdateWithoutSyncInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -4899,6 +5417,10 @@ export type CampaignUpdateWithoutSyncInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSyncInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4927,6 +5449,8 @@ export type CampaignUncheckedUpdateWithoutSyncInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -4949,6 +5473,10 @@ export type CampaignUncheckedUpdateWithoutSyncInput = {
 }
 
 export type CampaignCreateWithoutSourceCandidatesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -4975,6 +5503,8 @@ export type CampaignCreateWithoutSourceCandidatesInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -4999,6 +5529,10 @@ export type CampaignCreateWithoutSourceCandidatesInput = {
 }
 
 export type CampaignUncheckedCreateWithoutSourceCandidatesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5027,6 +5561,8 @@ export type CampaignUncheckedCreateWithoutSourceCandidatesInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -5065,6 +5601,10 @@ export type CampaignUpdateToOneWithWhereWithoutSourceCandidatesInput = {
 }
 
 export type CampaignUpdateWithoutSourceCandidatesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5091,6 +5631,8 @@ export type CampaignUpdateWithoutSourceCandidatesInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -5115,6 +5657,10 @@ export type CampaignUpdateWithoutSourceCandidatesInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutSourceCandidatesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5143,6 +5689,8 @@ export type CampaignUncheckedUpdateWithoutSourceCandidatesInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -5165,6 +5713,10 @@ export type CampaignUncheckedUpdateWithoutSourceCandidatesInput = {
 }
 
 export type CampaignCreateWithoutLeadsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5191,6 +5743,8 @@ export type CampaignCreateWithoutLeadsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -5215,6 +5769,10 @@ export type CampaignCreateWithoutLeadsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutLeadsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5243,6 +5801,8 @@ export type CampaignUncheckedCreateWithoutLeadsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -5281,6 +5841,10 @@ export type CampaignUpdateToOneWithWhereWithoutLeadsInput = {
 }
 
 export type CampaignUpdateWithoutLeadsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5307,6 +5871,8 @@ export type CampaignUpdateWithoutLeadsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -5331,6 +5897,10 @@ export type CampaignUpdateWithoutLeadsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutLeadsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5359,6 +5929,8 @@ export type CampaignUncheckedUpdateWithoutLeadsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -5381,6 +5953,10 @@ export type CampaignUncheckedUpdateWithoutLeadsInput = {
 }
 
 export type CampaignCreateWithoutOutreachSettingsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5407,6 +5983,8 @@ export type CampaignCreateWithoutOutreachSettingsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -5431,6 +6009,10 @@ export type CampaignCreateWithoutOutreachSettingsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5459,6 +6041,8 @@ export type CampaignUncheckedCreateWithoutOutreachSettingsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -5497,6 +6081,10 @@ export type CampaignUpdateToOneWithWhereWithoutOutreachSettingsInput = {
 }
 
 export type CampaignUpdateWithoutOutreachSettingsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5523,6 +6111,8 @@ export type CampaignUpdateWithoutOutreachSettingsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -5547,6 +6137,10 @@ export type CampaignUpdateWithoutOutreachSettingsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5575,6 +6169,8 @@ export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -5597,6 +6193,10 @@ export type CampaignUncheckedUpdateWithoutOutreachSettingsInput = {
 }
 
 export type CampaignCreateWithoutOutreachRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5623,6 +6223,8 @@ export type CampaignCreateWithoutOutreachRunsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -5647,6 +6249,10 @@ export type CampaignCreateWithoutOutreachRunsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5675,6 +6281,8 @@ export type CampaignUncheckedCreateWithoutOutreachRunsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -5713,6 +6321,10 @@ export type CampaignUpdateToOneWithWhereWithoutOutreachRunsInput = {
 }
 
 export type CampaignUpdateWithoutOutreachRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5739,6 +6351,8 @@ export type CampaignUpdateWithoutOutreachRunsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -5763,6 +6377,10 @@ export type CampaignUpdateWithoutOutreachRunsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5791,6 +6409,8 @@ export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -5813,6 +6433,10 @@ export type CampaignUncheckedUpdateWithoutOutreachRunsInput = {
 }
 
 export type CampaignCreateWithoutOutreachAttemptsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5839,6 +6463,8 @@ export type CampaignCreateWithoutOutreachAttemptsInput = {
   semanticSearchScope?: $Enums.CampaignSemanticSearchScope
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
@@ -5863,6 +6489,10 @@ export type CampaignCreateWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -5891,6 +6521,8 @@ export type CampaignUncheckedCreateWithoutOutreachAttemptsInput = {
   redditAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
@@ -5929,6 +6561,10 @@ export type CampaignUpdateToOneWithWhereWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignUpdateWithoutOutreachAttemptsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5955,6 +6591,8 @@ export type CampaignUpdateWithoutOutreachAttemptsInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -5979,6 +6617,10 @@ export type CampaignUpdateWithoutOutreachAttemptsInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6007,6 +6649,8 @@ export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -6028,7 +6672,491 @@ export type CampaignUncheckedUpdateWithoutOutreachAttemptsInput = {
   sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
+export type CampaignCreateWithoutGoogleFeedsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  googleOpportunities?: Prisma.GoogleAlertOpportunityCreateNestedManyWithoutCampaignInput
+  linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
+  user: Prisma.UserCreateNestedOneWithoutCampaignsInput
+  redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutGoogleFeedsInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  userId: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  redditAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunUncheckedCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutGoogleFeedsInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleFeedsInput, Prisma.CampaignUncheckedCreateWithoutGoogleFeedsInput>
+}
+
+export type CampaignUpsertWithoutGoogleFeedsInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutGoogleFeedsInput, Prisma.CampaignUncheckedUpdateWithoutGoogleFeedsInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleFeedsInput, Prisma.CampaignUncheckedCreateWithoutGoogleFeedsInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutGoogleFeedsInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutGoogleFeedsInput, Prisma.CampaignUncheckedUpdateWithoutGoogleFeedsInput>
+}
+
+export type CampaignUpdateWithoutGoogleFeedsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
+  linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
+  redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutGoogleFeedsInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUncheckedUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignCreateWithoutGoogleOpportunitiesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedCreateNestedManyWithoutCampaignInput
+  linkedinPollStates?: Prisma.LinkedInPollStateCreateNestedManyWithoutCampaignInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapCreateNestedManyWithoutCampaignInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeCreateNestedManyWithoutCampaignInput
+  user: Prisma.UserCreateNestedOneWithoutCampaignsInput
+  redditAccount?: Prisma.RedditAccountCreateNestedOneWithoutCampaignsInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutGoogleOpportunitiesInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
+  enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: boolean
+  twitter_enabled?: boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  userId: string
+  name: string
+  leadType: $Enums.LeadType
+  description?: string | null
+  keywords?: Prisma.CampaignCreatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignCreatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignCreatesubredditsInput | string[]
+  regions?: Prisma.CampaignCreateregionsInput | string[]
+  recentDays?: number
+  isActive?: boolean
+  rssPollingEnabled?: boolean
+  notificationsPaused?: boolean
+  notificationEpoch?: number
+  minScoreToAlert?: number
+  sourceMode?: $Enums.SourceMode
+  semanticSearchScope?: $Enums.CampaignSemanticSearchScope
+  redditAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPollStates?: Prisma.LinkedInPollStateUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedCreateNestedManyWithoutCampaignInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedCreateNestedManyWithoutCampaignInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCampaignInput
+  sync?: Prisma.CampaignSyncUncheckedCreateNestedOneWithoutCampaignInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedCreateNestedManyWithoutCampaignInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutCampaignInput
+  runs?: Prisma.CampaignRunUncheckedCreateNestedManyWithoutCampaignInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedCreateNestedManyWithoutCampaignInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedCreateNestedManyWithoutCampaignInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedCreateNestedManyWithoutCampaignInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedCreateNestedManyWithoutCampaignInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedCreateNestedManyWithoutCampaignInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedCreateNestedManyWithoutCampaignInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedCreateNestedManyWithoutCampaignInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedCreateNestedOneWithoutCampaignInput
+  outreachRuns?: Prisma.OutreachRunUncheckedCreateNestedManyWithoutCampaignInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutCampaignInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutGoogleOpportunitiesInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleOpportunitiesInput, Prisma.CampaignUncheckedCreateWithoutGoogleOpportunitiesInput>
+}
+
+export type CampaignUpsertWithoutGoogleOpportunitiesInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutGoogleOpportunitiesInput, Prisma.CampaignUncheckedUpdateWithoutGoogleOpportunitiesInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutGoogleOpportunitiesInput, Prisma.CampaignUncheckedCreateWithoutGoogleOpportunitiesInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutGoogleOpportunitiesInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutGoogleOpportunitiesInput, Prisma.CampaignUncheckedUpdateWithoutGoogleOpportunitiesInput>
+}
+
+export type CampaignUpdateWithoutGoogleOpportunitiesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUpdateManyWithoutCampaignNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignsNestedInput
+  redditAccount?: Prisma.RedditAccountUpdateOneWithoutCampaignsNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutGoogleOpportunitiesInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
+  xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  twitter_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_posts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_post_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  linkedin_jobs_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedin_job_queries?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  leadType?: Prisma.EnumLeadTypeFieldUpdateOperationsInput | $Enums.LeadType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.CampaignUpdatekeywordsInput | string[]
+  negativeKeywords?: Prisma.CampaignUpdatenegativeKeywordsInput | string[]
+  subreddits?: Prisma.CampaignUpdatesubredditsInput | string[]
+  regions?: Prisma.CampaignUpdateregionsInput | string[]
+  recentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rssPollingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationsPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationEpoch?: Prisma.IntFieldUpdateOperationsInput | number
+  minScoreToAlert?: Prisma.IntFieldUpdateOperationsInput | number
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
+  redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
+  linkedinPostOutcomes?: Prisma.LinkedInPostOutcomeUncheckedUpdateManyWithoutCampaignNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCampaignNestedInput
+  sync?: Prisma.CampaignSyncUncheckedUpdateOneWithoutCampaignNestedInput
+  semanticQueries?: Prisma.CampaignSemanticQueryUncheckedUpdateManyWithoutCampaignNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutCampaignNestedInput
+  runs?: Prisma.CampaignRunUncheckedUpdateManyWithoutCampaignNestedInput
+  aiUsageEvents?: Prisma.AiUsageEventUncheckedUpdateManyWithoutCampaignNestedInput
+  initialRssPollEvents?: Prisma.CampaignInitialRssPollEventUncheckedUpdateManyWithoutCampaignNestedInput
+  semanticPlaygroundRuns?: Prisma.CampaignSemanticPlaygroundRunUncheckedUpdateManyWithoutCampaignNestedInput
+  clientAccesses?: Prisma.CampaignClientAccessUncheckedUpdateManyWithoutCampaignNestedInput
+  clientActivityEvents?: Prisma.CampaignClientActivityEventUncheckedUpdateManyWithoutCampaignNestedInput
+  leadViewStates?: Prisma.CampaignLeadViewStateUncheckedUpdateManyWithoutCampaignNestedInput
+  publicVisitors?: Prisma.CampaignPublicVisitorUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachSettings?: Prisma.CampaignOutreachSettingsUncheckedUpdateOneWithoutCampaignNestedInput
+  outreachRuns?: Prisma.OutreachRunUncheckedUpdateManyWithoutCampaignNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutCampaignNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
 export type CampaignCreateManyUserInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -6059,6 +7187,10 @@ export type CampaignCreateManyUserInput = {
 }
 
 export type CampaignUpdateWithoutUserInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6085,6 +7217,8 @@ export type CampaignUpdateWithoutUserInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -6109,6 +7243,10 @@ export type CampaignUpdateWithoutUserInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutUserInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6136,6 +7274,8 @@ export type CampaignUncheckedUpdateWithoutUserInput = {
   redditAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -6159,6 +7299,10 @@ export type CampaignUncheckedUpdateWithoutUserInput = {
 }
 
 export type CampaignUncheckedUpdateManyWithoutUserInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6189,6 +7333,10 @@ export type CampaignUncheckedUpdateManyWithoutUserInput = {
 }
 
 export type CampaignCreateManyRedditAccountInput = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: string | null
+  googleAlertsFreshDays?: number
+  googleAlertsTenders?: boolean
   enabledPlatforms?: Prisma.CampaignCreateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -6219,6 +7367,10 @@ export type CampaignCreateManyRedditAccountInput = {
 }
 
 export type CampaignUpdateWithoutRedditAccountInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6245,6 +7397,8 @@ export type CampaignUpdateWithoutRedditAccountInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUpdateManyWithoutCampaignNestedInput
@@ -6269,6 +7423,10 @@ export type CampaignUpdateWithoutRedditAccountInput = {
 }
 
 export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6296,6 +7454,8 @@ export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
   semanticSearchScope?: Prisma.EnumCampaignSemanticSearchScopeFieldUpdateOperationsInput | $Enums.CampaignSemanticSearchScope
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  googleFeeds?: Prisma.GoogleAlertFeedUncheckedUpdateManyWithoutCampaignNestedInput
+  googleOpportunities?: Prisma.GoogleAlertOpportunityUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollStates?: Prisma.LinkedInPollStateUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinPollGaps?: Prisma.LinkedInPollGapUncheckedUpdateManyWithoutCampaignNestedInput
   linkedinScrapeRuns?: Prisma.LinkedInScrapeRunUncheckedUpdateManyWithoutCampaignNestedInput
@@ -6319,6 +7479,10 @@ export type CampaignUncheckedUpdateWithoutRedditAccountInput = {
 }
 
 export type CampaignUncheckedUpdateManyWithoutRedditAccountInput = {
+  google_alerts_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleAlertsPolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAlertsFreshDays?: Prisma.IntFieldUpdateOperationsInput | number
+  googleAlertsTenders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   enabledPlatforms?: Prisma.CampaignUpdateenabledPlatformsInput | $Enums.SourcePlatform[]
   xRepliesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitter_enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6354,6 +7518,8 @@ export type CampaignUncheckedUpdateManyWithoutRedditAccountInput = {
  */
 
 export type CampaignCountOutputType = {
+  googleFeeds: number
+  googleOpportunities: number
   linkedinPollStates: number
   linkedinPollGaps: number
   linkedinScrapeRuns: number
@@ -6375,6 +7541,8 @@ export type CampaignCountOutputType = {
 }
 
 export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  googleFeeds?: boolean | CampaignCountOutputTypeCountGoogleFeedsArgs
+  googleOpportunities?: boolean | CampaignCountOutputTypeCountGoogleOpportunitiesArgs
   linkedinPollStates?: boolean | CampaignCountOutputTypeCountLinkedinPollStatesArgs
   linkedinPollGaps?: boolean | CampaignCountOutputTypeCountLinkedinPollGapsArgs
   linkedinScrapeRuns?: boolean | CampaignCountOutputTypeCountLinkedinScrapeRunsArgs
@@ -6403,6 +7571,20 @@ export type CampaignCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the CampaignCountOutputType
    */
   select?: Prisma.CampaignCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountGoogleFeedsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoogleAlertFeedWhereInput
+}
+
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountGoogleOpportunitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoogleAlertOpportunityWhereInput
 }
 
 /**
@@ -6533,6 +7715,10 @@ export type CampaignCountOutputTypeCountSourceCandidatesArgs<ExtArgs extends run
 
 
 export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: boolean
+  googleAlertsFreshDays?: boolean
+  googleAlertsTenders?: boolean
   enabledPlatforms?: boolean
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -6561,6 +7747,8 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   redditAccountId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  googleFeeds?: boolean | Prisma.Campaign$googleFeedsArgs<ExtArgs>
+  googleOpportunities?: boolean | Prisma.Campaign$googleOpportunitiesArgs<ExtArgs>
   linkedinPollStates?: boolean | Prisma.Campaign$linkedinPollStatesArgs<ExtArgs>
   linkedinPollGaps?: boolean | Prisma.Campaign$linkedinPollGapsArgs<ExtArgs>
   linkedinScrapeRuns?: boolean | Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs>
@@ -6587,6 +7775,10 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }, ExtArgs["result"]["campaign"]>
 
 export type CampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: boolean
+  googleAlertsFreshDays?: boolean
+  googleAlertsTenders?: boolean
   enabledPlatforms?: boolean
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -6620,6 +7812,10 @@ export type CampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }, ExtArgs["result"]["campaign"]>
 
 export type CampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: boolean
+  googleAlertsFreshDays?: boolean
+  googleAlertsTenders?: boolean
   enabledPlatforms?: boolean
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -6653,6 +7849,10 @@ export type CampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }, ExtArgs["result"]["campaign"]>
 
 export type CampaignSelectScalar = {
+  google_alerts_enabled?: boolean
+  googleAlertsPolicy?: boolean
+  googleAlertsFreshDays?: boolean
+  googleAlertsTenders?: boolean
   enabledPlatforms?: boolean
   xRepliesEnabled?: boolean
   twitter_enabled?: boolean
@@ -6683,8 +7883,10 @@ export type CampaignSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"enabledPlatforms" | "xRepliesEnabled" | "twitter_enabled" | "twitter_queries" | "linkedin_posts_enabled" | "linkedin_post_queries" | "linkedin_jobs_enabled" | "linkedin_job_queries" | "id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
+export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"google_alerts_enabled" | "googleAlertsPolicy" | "googleAlertsFreshDays" | "googleAlertsTenders" | "enabledPlatforms" | "xRepliesEnabled" | "twitter_enabled" | "twitter_queries" | "linkedin_posts_enabled" | "linkedin_post_queries" | "linkedin_jobs_enabled" | "linkedin_job_queries" | "id" | "userId" | "name" | "leadType" | "description" | "keywords" | "negativeKeywords" | "subreddits" | "regions" | "recentDays" | "isActive" | "rssPollingEnabled" | "notificationsPaused" | "notificationEpoch" | "minScoreToAlert" | "sourceMode" | "semanticSearchScope" | "redditAccountId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
 export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  googleFeeds?: boolean | Prisma.Campaign$googleFeedsArgs<ExtArgs>
+  googleOpportunities?: boolean | Prisma.Campaign$googleOpportunitiesArgs<ExtArgs>
   linkedinPollStates?: boolean | Prisma.Campaign$linkedinPollStatesArgs<ExtArgs>
   linkedinPollGaps?: boolean | Prisma.Campaign$linkedinPollGapsArgs<ExtArgs>
   linkedinScrapeRuns?: boolean | Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs>
@@ -6721,6 +7923,8 @@ export type CampaignIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Campaign"
   objects: {
+    googleFeeds: Prisma.$GoogleAlertFeedPayload<ExtArgs>[]
+    googleOpportunities: Prisma.$GoogleAlertOpportunityPayload<ExtArgs>[]
     linkedinPollStates: Prisma.$LinkedInPollStatePayload<ExtArgs>[]
     linkedinPollGaps: Prisma.$LinkedInPollGapPayload<ExtArgs>[]
     linkedinScrapeRuns: Prisma.$LinkedInScrapeRunPayload<ExtArgs>[]
@@ -6745,6 +7949,10 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     sourceCandidates: Prisma.$SourceCandidatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    google_alerts_enabled: boolean
+    googleAlertsPolicy: string | null
+    googleAlertsFreshDays: number
+    googleAlertsTenders: boolean
     enabledPlatforms: $Enums.SourcePlatform[]
     xRepliesEnabled: boolean
     twitter_enabled: boolean
@@ -6856,8 +8064,8 @@ export interface CampaignDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 Campaigns
    * const campaigns = await prisma.campaign.findMany({ take: 10 })
    * 
-   * // Only select the `xRepliesEnabled`
-   * const campaignWithXRepliesEnabledOnly = await prisma.campaign.findMany({ select: { xRepliesEnabled: true } })
+   * // Only select the `google_alerts_enabled`
+   * const campaignWithGoogle_alerts_enabledOnly = await prisma.campaign.findMany({ select: { google_alerts_enabled: true } })
    * 
    */
   findMany<T extends CampaignFindManyArgs>(args?: Prisma.SelectSubset<T, CampaignFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -6901,9 +8109,9 @@ export interface CampaignDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many Campaigns and only return the `xRepliesEnabled`
-   * const campaignWithXRepliesEnabledOnly = await prisma.campaign.createManyAndReturn({
-   *   select: { xRepliesEnabled: true },
+   * // Create many Campaigns and only return the `google_alerts_enabled`
+   * const campaignWithGoogle_alerts_enabledOnly = await prisma.campaign.createManyAndReturn({
+   *   select: { google_alerts_enabled: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -6992,9 +8200,9 @@ export interface CampaignDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more Campaigns and only return the `xRepliesEnabled`
-   * const campaignWithXRepliesEnabledOnly = await prisma.campaign.updateManyAndReturn({
-   *   select: { xRepliesEnabled: true },
+   * // Update zero or more Campaigns and only return the `google_alerts_enabled`
+   * const campaignWithGoogle_alerts_enabledOnly = await prisma.campaign.updateManyAndReturn({
+   *   select: { google_alerts_enabled: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -7167,6 +8375,8 @@ readonly fields: CampaignFieldRefs;
  */
 export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  googleFeeds<T extends Prisma.Campaign$googleFeedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$googleFeedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoogleAlertFeedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  googleOpportunities<T extends Prisma.Campaign$googleOpportunitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$googleOpportunitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoogleAlertOpportunityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   linkedinPollStates<T extends Prisma.Campaign$linkedinPollStatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$linkedinPollStatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedInPollStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   linkedinPollGaps<T extends Prisma.Campaign$linkedinPollGapsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$linkedinPollGapsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedInPollGapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   linkedinScrapeRuns<T extends Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$linkedinScrapeRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedInScrapeRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7218,6 +8428,10 @@ export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Campaign model
  */
 export interface CampaignFieldRefs {
+  readonly google_alerts_enabled: Prisma.FieldRef<"Campaign", 'Boolean'>
+  readonly googleAlertsPolicy: Prisma.FieldRef<"Campaign", 'String'>
+  readonly googleAlertsFreshDays: Prisma.FieldRef<"Campaign", 'Int'>
+  readonly googleAlertsTenders: Prisma.FieldRef<"Campaign", 'Boolean'>
   readonly enabledPlatforms: Prisma.FieldRef<"Campaign", 'SourcePlatform[]'>
   readonly xRepliesEnabled: Prisma.FieldRef<"Campaign", 'Boolean'>
   readonly twitter_enabled: Prisma.FieldRef<"Campaign", 'Boolean'>
@@ -7639,6 +8853,54 @@ export type CampaignDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Campaigns to delete.
    */
   limit?: number
+}
+
+/**
+ * Campaign.googleFeeds
+ */
+export type Campaign$googleFeedsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoogleAlertFeed
+   */
+  select?: Prisma.GoogleAlertFeedSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoogleAlertFeed
+   */
+  omit?: Prisma.GoogleAlertFeedOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoogleAlertFeedInclude<ExtArgs> | null
+  where?: Prisma.GoogleAlertFeedWhereInput
+  orderBy?: Prisma.GoogleAlertFeedOrderByWithRelationInput | Prisma.GoogleAlertFeedOrderByWithRelationInput[]
+  cursor?: Prisma.GoogleAlertFeedWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoogleAlertFeedScalarFieldEnum | Prisma.GoogleAlertFeedScalarFieldEnum[]
+}
+
+/**
+ * Campaign.googleOpportunities
+ */
+export type Campaign$googleOpportunitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoogleAlertOpportunity
+   */
+  select?: Prisma.GoogleAlertOpportunitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoogleAlertOpportunity
+   */
+  omit?: Prisma.GoogleAlertOpportunityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoogleAlertOpportunityInclude<ExtArgs> | null
+  where?: Prisma.GoogleAlertOpportunityWhereInput
+  orderBy?: Prisma.GoogleAlertOpportunityOrderByWithRelationInput | Prisma.GoogleAlertOpportunityOrderByWithRelationInput[]
+  cursor?: Prisma.GoogleAlertOpportunityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoogleAlertOpportunityScalarFieldEnum | Prisma.GoogleAlertOpportunityScalarFieldEnum[]
 }
 
 /**

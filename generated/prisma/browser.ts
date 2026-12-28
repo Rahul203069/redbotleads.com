@@ -242,3 +242,23 @@ export type TrackedThread = Prisma.TrackedThreadModel
  * 
  */
 export type IngestCursor = Prisma.IngestCursorModel
+/**
+ * Model GoogleAlertFeed
+ * 
+ */
+export type GoogleAlertFeed = Prisma.GoogleAlertFeedModel
+/**
+ * Model GoogleAlertPollRun
+ * 
+ */
+export type GoogleAlertPollRun = Prisma.GoogleAlertPollRunModel
+/**
+ * Model GoogleAlertOpportunity
+ * 
+ */
+export type GoogleAlertOpportunity = Prisma.GoogleAlertOpportunityModel
+/**
+ * Model GoogleAlertDelivery
+ * 
+ */
+export type GoogleAlertDelivery = Prisma.GoogleAlertDeliveryModel

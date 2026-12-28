@@ -95,7 +95,11 @@ export const ModelName = {
   OutreachAttempt: 'OutreachAttempt',
   Subreddit: 'Subreddit',
   TrackedThread: 'TrackedThread',
-  IngestCursor: 'IngestCursor'
+  IngestCursor: 'IngestCursor',
+  GoogleAlertFeed: 'GoogleAlertFeed',
+  GoogleAlertPollRun: 'GoogleAlertPollRun',
+  GoogleAlertOpportunity: 'GoogleAlertOpportunity',
+  GoogleAlertDelivery: 'GoogleAlertDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -249,6 +253,10 @@ export type LinkedInPollGapScalarFieldEnum = (typeof LinkedInPollGapScalarFieldE
 
 
 export const CampaignScalarFieldEnum = {
+  google_alerts_enabled: 'google_alerts_enabled',
+  googleAlertsPolicy: 'googleAlertsPolicy',
+  googleAlertsFreshDays: 'googleAlertsFreshDays',
+  googleAlertsTenders: 'googleAlertsTenders',
   enabledPlatforms: 'enabledPlatforms',
   xRepliesEnabled: 'xRepliesEnabled',
   twitter_enabled: 'twitter_enabled',
@@ -648,6 +656,11 @@ export type CampaignSyncScalarFieldEnum = (typeof CampaignSyncScalarFieldEnum)[k
 
 
 export const GoogleAlertEntryScalarFieldEnum = {
+  opportunityId: 'opportunityId',
+  feedDate: 'feedDate',
+  title: 'title',
+  snippet: 'snippet',
+  baseline: 'baseline',
   source: 'source',
   sourceUrl: 'sourceUrl',
   sourceDomain: 'sourceDomain',
@@ -915,6 +928,89 @@ export const IngestCursorScalarFieldEnum = {
 } as const
 
 export type IngestCursorScalarFieldEnum = (typeof IngestCursorScalarFieldEnum)[keyof typeof IngestCursorScalarFieldEnum]
+
+
+export const GoogleAlertFeedScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  category: 'category',
+  query: 'query',
+  encryptedUrl: 'encryptedUrl',
+  fingerprint: 'fingerprint',
+  active: 'active',
+  minutes: 'minutes',
+  nextPoll: 'nextPoll',
+  lastAttempt: 'lastAttempt',
+  lastSuccess: 'lastSuccess',
+  baselineAt: 'baselineAt',
+  failures: 'failures',
+  lastError: 'lastError',
+  etag: 'etag',
+  modified: 'modified',
+  lease: 'lease',
+  expires: 'expires',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GoogleAlertFeedScalarFieldEnum = (typeof GoogleAlertFeedScalarFieldEnum)[keyof typeof GoogleAlertFeedScalarFieldEnum]
+
+
+export const GoogleAlertPollRunScalarFieldEnum = {
+  id: 'id',
+  feedId: 'feedId',
+  at: 'at',
+  status: 'status',
+  entries: 'entries',
+  duplicates: 'duplicates',
+  quarantine: 'quarantine'
+} as const
+
+export type GoogleAlertPollRunScalarFieldEnum = (typeof GoogleAlertPollRunScalarFieldEnum)[keyof typeof GoogleAlertPollRunScalarFieldEnum]
+
+
+export const GoogleAlertOpportunityScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  feedId: 'feedId',
+  canonical: 'canonical',
+  urlHash: 'urlHash',
+  domain: 'domain',
+  title: 'title',
+  snippet: 'snippet',
+  published: 'published',
+  discovered: 'discovered',
+  linkedinId: 'linkedinId',
+  state: 'state',
+  reason: 'reason',
+  extraction: 'extraction',
+  method: 'method',
+  analysis: 'analysis',
+  model: 'model',
+  promptVersion: 'promptVersion',
+  classified: 'classified',
+  attempts: 'attempts',
+  next: 'next',
+  lease: 'lease'
+} as const
+
+export type GoogleAlertOpportunityScalarFieldEnum = (typeof GoogleAlertOpportunityScalarFieldEnum)[keyof typeof GoogleAlertOpportunityScalarFieldEnum]
+
+
+export const GoogleAlertDeliveryScalarFieldEnum = {
+  id: 'id',
+  opportunityId: 'opportunityId',
+  channel: 'channel',
+  recipient: 'recipient',
+  epoch: 'epoch',
+  state: 'state',
+  attempts: 'attempts',
+  next: 'next',
+  sentAt: 'sentAt',
+  messageId: 'messageId'
+} as const
+
+export type GoogleAlertDeliveryScalarFieldEnum = (typeof GoogleAlertDeliveryScalarFieldEnum)[keyof typeof GoogleAlertDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {

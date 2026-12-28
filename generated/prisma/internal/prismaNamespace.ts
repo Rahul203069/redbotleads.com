@@ -428,7 +428,11 @@ export const ModelName = {
   OutreachAttempt: 'OutreachAttempt',
   Subreddit: 'Subreddit',
   TrackedThread: 'TrackedThread',
-  IngestCursor: 'IngestCursor'
+  IngestCursor: 'IngestCursor',
+  GoogleAlertFeed: 'GoogleAlertFeed',
+  GoogleAlertPollRun: 'GoogleAlertPollRun',
+  GoogleAlertOpportunity: 'GoogleAlertOpportunity',
+  GoogleAlertDelivery: 'GoogleAlertDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -444,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "linkedInPollState" | "linkedInPollGap" | "campaign" | "linkedInScrapeRun" | "linkedInScrapeQuery" | "linkedInScrapeResult" | "linkedInPostOutcome" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "googleAlertEntry" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
+    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "linkedInPollState" | "linkedInPollGap" | "campaign" | "linkedInScrapeRun" | "linkedInScrapeQuery" | "linkedInScrapeResult" | "linkedInPostOutcome" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "googleAlertEntry" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor" | "googleAlertFeed" | "googleAlertPollRun" | "googleAlertOpportunity" | "googleAlertDelivery"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3778,6 +3782,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GoogleAlertFeed: {
+      payload: Prisma.$GoogleAlertFeedPayload<ExtArgs>
+      fields: Prisma.GoogleAlertFeedFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GoogleAlertFeedFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GoogleAlertFeedFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>
+        }
+        findFirst: {
+          args: Prisma.GoogleAlertFeedFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GoogleAlertFeedFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>
+        }
+        findMany: {
+          args: Prisma.GoogleAlertFeedFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>[]
+        }
+        create: {
+          args: Prisma.GoogleAlertFeedCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>
+        }
+        createMany: {
+          args: Prisma.GoogleAlertFeedCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GoogleAlertFeedCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>[]
+        }
+        delete: {
+          args: Prisma.GoogleAlertFeedDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>
+        }
+        update: {
+          args: Prisma.GoogleAlertFeedUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>
+        }
+        deleteMany: {
+          args: Prisma.GoogleAlertFeedDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GoogleAlertFeedUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GoogleAlertFeedUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>[]
+        }
+        upsert: {
+          args: Prisma.GoogleAlertFeedUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertFeedPayload>
+        }
+        aggregate: {
+          args: Prisma.GoogleAlertFeedAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGoogleAlertFeed>
+        }
+        groupBy: {
+          args: Prisma.GoogleAlertFeedGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertFeedGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GoogleAlertFeedCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertFeedCountAggregateOutputType> | number
+        }
+      }
+    }
+    GoogleAlertPollRun: {
+      payload: Prisma.$GoogleAlertPollRunPayload<ExtArgs>
+      fields: Prisma.GoogleAlertPollRunFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GoogleAlertPollRunFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GoogleAlertPollRunFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>
+        }
+        findFirst: {
+          args: Prisma.GoogleAlertPollRunFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GoogleAlertPollRunFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>
+        }
+        findMany: {
+          args: Prisma.GoogleAlertPollRunFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>[]
+        }
+        create: {
+          args: Prisma.GoogleAlertPollRunCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>
+        }
+        createMany: {
+          args: Prisma.GoogleAlertPollRunCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GoogleAlertPollRunCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>[]
+        }
+        delete: {
+          args: Prisma.GoogleAlertPollRunDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>
+        }
+        update: {
+          args: Prisma.GoogleAlertPollRunUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>
+        }
+        deleteMany: {
+          args: Prisma.GoogleAlertPollRunDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GoogleAlertPollRunUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GoogleAlertPollRunUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>[]
+        }
+        upsert: {
+          args: Prisma.GoogleAlertPollRunUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertPollRunPayload>
+        }
+        aggregate: {
+          args: Prisma.GoogleAlertPollRunAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGoogleAlertPollRun>
+        }
+        groupBy: {
+          args: Prisma.GoogleAlertPollRunGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertPollRunGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GoogleAlertPollRunCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertPollRunCountAggregateOutputType> | number
+        }
+      }
+    }
+    GoogleAlertOpportunity: {
+      payload: Prisma.$GoogleAlertOpportunityPayload<ExtArgs>
+      fields: Prisma.GoogleAlertOpportunityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GoogleAlertOpportunityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GoogleAlertOpportunityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>
+        }
+        findFirst: {
+          args: Prisma.GoogleAlertOpportunityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GoogleAlertOpportunityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>
+        }
+        findMany: {
+          args: Prisma.GoogleAlertOpportunityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>[]
+        }
+        create: {
+          args: Prisma.GoogleAlertOpportunityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>
+        }
+        createMany: {
+          args: Prisma.GoogleAlertOpportunityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GoogleAlertOpportunityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>[]
+        }
+        delete: {
+          args: Prisma.GoogleAlertOpportunityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>
+        }
+        update: {
+          args: Prisma.GoogleAlertOpportunityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>
+        }
+        deleteMany: {
+          args: Prisma.GoogleAlertOpportunityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GoogleAlertOpportunityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GoogleAlertOpportunityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>[]
+        }
+        upsert: {
+          args: Prisma.GoogleAlertOpportunityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertOpportunityPayload>
+        }
+        aggregate: {
+          args: Prisma.GoogleAlertOpportunityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGoogleAlertOpportunity>
+        }
+        groupBy: {
+          args: Prisma.GoogleAlertOpportunityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertOpportunityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GoogleAlertOpportunityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertOpportunityCountAggregateOutputType> | number
+        }
+      }
+    }
+    GoogleAlertDelivery: {
+      payload: Prisma.$GoogleAlertDeliveryPayload<ExtArgs>
+      fields: Prisma.GoogleAlertDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GoogleAlertDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GoogleAlertDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.GoogleAlertDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GoogleAlertDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.GoogleAlertDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.GoogleAlertDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.GoogleAlertDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GoogleAlertDeliveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>[]
+        }
+        delete: {
+          args: Prisma.GoogleAlertDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>
+        }
+        update: {
+          args: Prisma.GoogleAlertDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.GoogleAlertDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GoogleAlertDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GoogleAlertDeliveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.GoogleAlertDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.GoogleAlertDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGoogleAlertDelivery>
+        }
+        groupBy: {
+          args: Prisma.GoogleAlertDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GoogleAlertDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertDeliveryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3952,6 +4252,10 @@ export type LinkedInPollGapScalarFieldEnum = (typeof LinkedInPollGapScalarFieldE
 
 
 export const CampaignScalarFieldEnum = {
+  google_alerts_enabled: 'google_alerts_enabled',
+  googleAlertsPolicy: 'googleAlertsPolicy',
+  googleAlertsFreshDays: 'googleAlertsFreshDays',
+  googleAlertsTenders: 'googleAlertsTenders',
   enabledPlatforms: 'enabledPlatforms',
   xRepliesEnabled: 'xRepliesEnabled',
   twitter_enabled: 'twitter_enabled',
@@ -4351,6 +4655,11 @@ export type CampaignSyncScalarFieldEnum = (typeof CampaignSyncScalarFieldEnum)[k
 
 
 export const GoogleAlertEntryScalarFieldEnum = {
+  opportunityId: 'opportunityId',
+  feedDate: 'feedDate',
+  title: 'title',
+  snippet: 'snippet',
+  baseline: 'baseline',
   source: 'source',
   sourceUrl: 'sourceUrl',
   sourceDomain: 'sourceDomain',
@@ -4618,6 +4927,89 @@ export const IngestCursorScalarFieldEnum = {
 } as const
 
 export type IngestCursorScalarFieldEnum = (typeof IngestCursorScalarFieldEnum)[keyof typeof IngestCursorScalarFieldEnum]
+
+
+export const GoogleAlertFeedScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  category: 'category',
+  query: 'query',
+  encryptedUrl: 'encryptedUrl',
+  fingerprint: 'fingerprint',
+  active: 'active',
+  minutes: 'minutes',
+  nextPoll: 'nextPoll',
+  lastAttempt: 'lastAttempt',
+  lastSuccess: 'lastSuccess',
+  baselineAt: 'baselineAt',
+  failures: 'failures',
+  lastError: 'lastError',
+  etag: 'etag',
+  modified: 'modified',
+  lease: 'lease',
+  expires: 'expires',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GoogleAlertFeedScalarFieldEnum = (typeof GoogleAlertFeedScalarFieldEnum)[keyof typeof GoogleAlertFeedScalarFieldEnum]
+
+
+export const GoogleAlertPollRunScalarFieldEnum = {
+  id: 'id',
+  feedId: 'feedId',
+  at: 'at',
+  status: 'status',
+  entries: 'entries',
+  duplicates: 'duplicates',
+  quarantine: 'quarantine'
+} as const
+
+export type GoogleAlertPollRunScalarFieldEnum = (typeof GoogleAlertPollRunScalarFieldEnum)[keyof typeof GoogleAlertPollRunScalarFieldEnum]
+
+
+export const GoogleAlertOpportunityScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  feedId: 'feedId',
+  canonical: 'canonical',
+  urlHash: 'urlHash',
+  domain: 'domain',
+  title: 'title',
+  snippet: 'snippet',
+  published: 'published',
+  discovered: 'discovered',
+  linkedinId: 'linkedinId',
+  state: 'state',
+  reason: 'reason',
+  extraction: 'extraction',
+  method: 'method',
+  analysis: 'analysis',
+  model: 'model',
+  promptVersion: 'promptVersion',
+  classified: 'classified',
+  attempts: 'attempts',
+  next: 'next',
+  lease: 'lease'
+} as const
+
+export type GoogleAlertOpportunityScalarFieldEnum = (typeof GoogleAlertOpportunityScalarFieldEnum)[keyof typeof GoogleAlertOpportunityScalarFieldEnum]
+
+
+export const GoogleAlertDeliveryScalarFieldEnum = {
+  id: 'id',
+  opportunityId: 'opportunityId',
+  channel: 'channel',
+  recipient: 'recipient',
+  epoch: 'epoch',
+  state: 'state',
+  attempts: 'attempts',
+  next: 'next',
+  sentAt: 'sentAt',
+  messageId: 'messageId'
+} as const
+
+export type GoogleAlertDeliveryScalarFieldEnum = (typeof GoogleAlertDeliveryScalarFieldEnum)[keyof typeof GoogleAlertDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -5240,6 +5632,10 @@ export type GlobalOmitConfig = {
   subreddit?: Prisma.SubredditOmit
   trackedThread?: Prisma.TrackedThreadOmit
   ingestCursor?: Prisma.IngestCursorOmit
+  googleAlertFeed?: Prisma.GoogleAlertFeedOmit
+  googleAlertPollRun?: Prisma.GoogleAlertPollRunOmit
+  googleAlertOpportunity?: Prisma.GoogleAlertOpportunityOmit
+  googleAlertDelivery?: Prisma.GoogleAlertDeliveryOmit
 }
 
 /* Types for Logging */

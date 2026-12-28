@@ -31,10 +31,16 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
     "test:source-migration": "node --test scripts/multi-source-migration.test.mjs",
-    "test:twitter-polling": "tsx --test worker/twitter-polling.test.ts"
+    "test:twitter-polling": "tsx --test worker/twitter-polling.test.ts",
+    "google-alerts:import": "tsx scripts/google-alerts.ts import",
+    "google-alerts:check-feed": "tsx scripts/google-alerts.ts check-feed",
+    "worker:google-alerts": "tsx worker/google-alerts.ts",
+    "test:google-alerts": "tsx --test worker/google-alerts.test.ts",
+    "package:google-alerts": "node scripts/package-google-alerts.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.44.0",
+    "@mozilla/readability": "^0.6.0",
     "@next-auth/prisma-adapter": "^1.0.7",
     "@prisma/adapter-pg": "^7.4.2",
     "@prisma/client": "^7.4.2",
@@ -47,6 +53,8 @@
     "date-fns": "^4.4.0",
     "dotenv": "^17.3.1",
     "ioredis": "^5.10.0",
+    "ipaddr.js": "^2.5.0",
+    "linkedom": "^0.18.15",
     "lucide-react": "^1.14.0",
     "motion": "^12.38.0",
     "next": "16.1.6",
@@ -60,6 +68,8 @@
     "react-spinners": "^0.17.0",
     "recharts": "^3.9.0",
     "resend": "^6.12.2",
+    "robots-parser": "^3.1.2",
+    "saxes": "^6.0.0",
     "tailwind-merge": "^3.5.0",
     "zod": "^4.3.6"
   },
@@ -71,6 +81,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "prettier": "^3.10.3",
     "prisma": "^7.4.2",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",

@@ -52,3 +52,5 @@ next-env.d.ts
 
 .vercel
 .env.local
+
+Nuveca_Google_Alerts*.json

@@ -25,6 +25,11 @@ export type AggregateGoogleAlertEntry = {
 }
 
 export type GoogleAlertEntryMinAggregateOutputType = {
+  opportunityId: string | null
+  feedDate: Date | null
+  title: string | null
+  snippet: string | null
+  baseline: boolean | null
   source: $Enums.SourcePlatform | null
   sourceUrl: string | null
   sourceDomain: string | null
@@ -37,6 +42,11 @@ export type GoogleAlertEntryMinAggregateOutputType = {
 }
 
 export type GoogleAlertEntryMaxAggregateOutputType = {
+  opportunityId: string | null
+  feedDate: Date | null
+  title: string | null
+  snippet: string | null
+  baseline: boolean | null
   source: $Enums.SourcePlatform | null
   sourceUrl: string | null
   sourceDomain: string | null
@@ -49,6 +59,11 @@ export type GoogleAlertEntryMaxAggregateOutputType = {
 }
 
 export type GoogleAlertEntryCountAggregateOutputType = {
+  opportunityId: number
+  feedDate: number
+  title: number
+  snippet: number
+  baseline: number
   source: number
   sourceUrl: number
   sourceDomain: number
@@ -63,6 +78,11 @@ export type GoogleAlertEntryCountAggregateOutputType = {
 
 
 export type GoogleAlertEntryMinAggregateInputType = {
+  opportunityId?: true
+  feedDate?: true
+  title?: true
+  snippet?: true
+  baseline?: true
   source?: true
   sourceUrl?: true
   sourceDomain?: true
@@ -75,6 +95,11 @@ export type GoogleAlertEntryMinAggregateInputType = {
 }
 
 export type GoogleAlertEntryMaxAggregateInputType = {
+  opportunityId?: true
+  feedDate?: true
+  title?: true
+  snippet?: true
+  baseline?: true
   source?: true
   sourceUrl?: true
   sourceDomain?: true
@@ -87,6 +112,11 @@ export type GoogleAlertEntryMaxAggregateInputType = {
 }
 
 export type GoogleAlertEntryCountAggregateInputType = {
+  opportunityId?: true
+  feedDate?: true
+  title?: true
+  snippet?: true
+  baseline?: true
   source?: true
   sourceUrl?: true
   sourceDomain?: true
@@ -172,6 +202,11 @@ export type GoogleAlertEntryGroupByArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 export type GoogleAlertEntryGroupByOutputType = {
+  opportunityId: string | null
+  feedDate: Date | null
+  title: string | null
+  snippet: string | null
+  baseline: boolean
   source: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -205,6 +240,11 @@ export type GoogleAlertEntryWhereInput = {
   AND?: Prisma.GoogleAlertEntryWhereInput | Prisma.GoogleAlertEntryWhereInput[]
   OR?: Prisma.GoogleAlertEntryWhereInput[]
   NOT?: Prisma.GoogleAlertEntryWhereInput | Prisma.GoogleAlertEntryWhereInput[]
+  opportunityId?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  feedDate?: Prisma.DateTimeNullableFilter<"GoogleAlertEntry"> | Date | string | null
+  title?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  snippet?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  baseline?: Prisma.BoolFilter<"GoogleAlertEntry"> | boolean
   source?: Prisma.EnumSourcePlatformFilter<"GoogleAlertEntry"> | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFilter<"GoogleAlertEntry"> | string
   sourceDomain?: Prisma.StringFilter<"GoogleAlertEntry"> | string
@@ -214,10 +254,16 @@ export type GoogleAlertEntryWhereInput = {
   discoveredAt?: Prisma.DateTimeFilter<"GoogleAlertEntry"> | Date | string
   contentHash?: Prisma.StringFilter<"GoogleAlertEntry"> | string
   sourceItemId?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  opportunity?: Prisma.XOR<Prisma.GoogleAlertOpportunityNullableScalarRelationFilter, Prisma.GoogleAlertOpportunityWhereInput> | null
   sourceItem?: Prisma.XOR<Prisma.SourceItemNullableScalarRelationFilter, Prisma.SourceItemWhereInput> | null
 }
 
 export type GoogleAlertEntryOrderByWithRelationInput = {
+  opportunityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  feedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
+  snippet?: Prisma.SortOrderInput | Prisma.SortOrder
+  baseline?: Prisma.SortOrder
   source?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
   sourceDomain?: Prisma.SortOrder
@@ -227,6 +273,7 @@ export type GoogleAlertEntryOrderByWithRelationInput = {
   discoveredAt?: Prisma.SortOrder
   contentHash?: Prisma.SortOrder
   sourceItemId?: Prisma.SortOrderInput | Prisma.SortOrder
+  opportunity?: Prisma.GoogleAlertOpportunityOrderByWithRelationInput
   sourceItem?: Prisma.SourceItemOrderByWithRelationInput
 }
 
@@ -235,6 +282,11 @@ export type GoogleAlertEntryWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.GoogleAlertEntryWhereInput | Prisma.GoogleAlertEntryWhereInput[]
   OR?: Prisma.GoogleAlertEntryWhereInput[]
   NOT?: Prisma.GoogleAlertEntryWhereInput | Prisma.GoogleAlertEntryWhereInput[]
+  opportunityId?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  feedDate?: Prisma.DateTimeNullableFilter<"GoogleAlertEntry"> | Date | string | null
+  title?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  snippet?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  baseline?: Prisma.BoolFilter<"GoogleAlertEntry"> | boolean
   source?: Prisma.EnumSourcePlatformFilter<"GoogleAlertEntry"> | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFilter<"GoogleAlertEntry"> | string
   sourceDomain?: Prisma.StringFilter<"GoogleAlertEntry"> | string
@@ -244,10 +296,16 @@ export type GoogleAlertEntryWhereUniqueInput = Prisma.AtLeast<{
   discoveredAt?: Prisma.DateTimeFilter<"GoogleAlertEntry"> | Date | string
   contentHash?: Prisma.StringFilter<"GoogleAlertEntry"> | string
   sourceItemId?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  opportunity?: Prisma.XOR<Prisma.GoogleAlertOpportunityNullableScalarRelationFilter, Prisma.GoogleAlertOpportunityWhereInput> | null
   sourceItem?: Prisma.XOR<Prisma.SourceItemNullableScalarRelationFilter, Prisma.SourceItemWhereInput> | null
 }, "googleAlertId_externalId">
 
 export type GoogleAlertEntryOrderByWithAggregationInput = {
+  opportunityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  feedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
+  snippet?: Prisma.SortOrderInput | Prisma.SortOrder
+  baseline?: Prisma.SortOrder
   source?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
   sourceDomain?: Prisma.SortOrder
@@ -266,6 +324,11 @@ export type GoogleAlertEntryScalarWhereWithAggregatesInput = {
   AND?: Prisma.GoogleAlertEntryScalarWhereWithAggregatesInput | Prisma.GoogleAlertEntryScalarWhereWithAggregatesInput[]
   OR?: Prisma.GoogleAlertEntryScalarWhereWithAggregatesInput[]
   NOT?: Prisma.GoogleAlertEntryScalarWhereWithAggregatesInput | Prisma.GoogleAlertEntryScalarWhereWithAggregatesInput[]
+  opportunityId?: Prisma.StringNullableWithAggregatesFilter<"GoogleAlertEntry"> | string | null
+  feedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"GoogleAlertEntry"> | Date | string | null
+  title?: Prisma.StringNullableWithAggregatesFilter<"GoogleAlertEntry"> | string | null
+  snippet?: Prisma.StringNullableWithAggregatesFilter<"GoogleAlertEntry"> | string | null
+  baseline?: Prisma.BoolWithAggregatesFilter<"GoogleAlertEntry"> | boolean
   source?: Prisma.EnumSourcePlatformWithAggregatesFilter<"GoogleAlertEntry"> | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringWithAggregatesFilter<"GoogleAlertEntry"> | string
   sourceDomain?: Prisma.StringWithAggregatesFilter<"GoogleAlertEntry"> | string
@@ -278,6 +341,10 @@ export type GoogleAlertEntryScalarWhereWithAggregatesInput = {
 }
 
 export type GoogleAlertEntryCreateInput = {
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
   source?: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -286,10 +353,16 @@ export type GoogleAlertEntryCreateInput = {
   publishedAt?: Date | string | null
   discoveredAt?: Date | string
   contentHash: string
+  opportunity?: Prisma.GoogleAlertOpportunityCreateNestedOneWithoutEntriesInput
   sourceItem?: Prisma.SourceItemCreateNestedOneWithoutGoogleAlertEntriesInput
 }
 
 export type GoogleAlertEntryUncheckedCreateInput = {
+  opportunityId?: string | null
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
   source?: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -302,6 +375,10 @@ export type GoogleAlertEntryUncheckedCreateInput = {
 }
 
 export type GoogleAlertEntryUpdateInput = {
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -310,10 +387,16 @@ export type GoogleAlertEntryUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   discoveredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  opportunity?: Prisma.GoogleAlertOpportunityUpdateOneWithoutEntriesNestedInput
   sourceItem?: Prisma.SourceItemUpdateOneWithoutGoogleAlertEntriesNestedInput
 }
 
 export type GoogleAlertEntryUncheckedUpdateInput = {
+  opportunityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -326,6 +409,11 @@ export type GoogleAlertEntryUncheckedUpdateInput = {
 }
 
 export type GoogleAlertEntryCreateManyInput = {
+  opportunityId?: string | null
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
   source?: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -338,6 +426,10 @@ export type GoogleAlertEntryCreateManyInput = {
 }
 
 export type GoogleAlertEntryUpdateManyMutationInput = {
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -349,6 +441,11 @@ export type GoogleAlertEntryUpdateManyMutationInput = {
 }
 
 export type GoogleAlertEntryUncheckedUpdateManyInput = {
+  opportunityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -366,6 +463,11 @@ export type GoogleAlertEntryGoogleAlertIdExternalIdCompoundUniqueInput = {
 }
 
 export type GoogleAlertEntryCountOrderByAggregateInput = {
+  opportunityId?: Prisma.SortOrder
+  feedDate?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  snippet?: Prisma.SortOrder
+  baseline?: Prisma.SortOrder
   source?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
   sourceDomain?: Prisma.SortOrder
@@ -378,6 +480,11 @@ export type GoogleAlertEntryCountOrderByAggregateInput = {
 }
 
 export type GoogleAlertEntryMaxOrderByAggregateInput = {
+  opportunityId?: Prisma.SortOrder
+  feedDate?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  snippet?: Prisma.SortOrder
+  baseline?: Prisma.SortOrder
   source?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
   sourceDomain?: Prisma.SortOrder
@@ -390,6 +497,11 @@ export type GoogleAlertEntryMaxOrderByAggregateInput = {
 }
 
 export type GoogleAlertEntryMinOrderByAggregateInput = {
+  opportunityId?: Prisma.SortOrder
+  feedDate?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  snippet?: Prisma.SortOrder
+  baseline?: Prisma.SortOrder
   source?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
   sourceDomain?: Prisma.SortOrder
@@ -457,7 +569,53 @@ export type GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput = {
   deleteMany?: Prisma.GoogleAlertEntryScalarWhereInput | Prisma.GoogleAlertEntryScalarWhereInput[]
 }
 
+export type GoogleAlertEntryCreateNestedManyWithoutOpportunityInput = {
+  create?: Prisma.XOR<Prisma.GoogleAlertEntryCreateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput> | Prisma.GoogleAlertEntryCreateWithoutOpportunityInput[] | Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput[]
+  connectOrCreate?: Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput | Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput[]
+  createMany?: Prisma.GoogleAlertEntryCreateManyOpportunityInputEnvelope
+  connect?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+}
+
+export type GoogleAlertEntryUncheckedCreateNestedManyWithoutOpportunityInput = {
+  create?: Prisma.XOR<Prisma.GoogleAlertEntryCreateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput> | Prisma.GoogleAlertEntryCreateWithoutOpportunityInput[] | Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput[]
+  connectOrCreate?: Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput | Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput[]
+  createMany?: Prisma.GoogleAlertEntryCreateManyOpportunityInputEnvelope
+  connect?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+}
+
+export type GoogleAlertEntryUpdateManyWithoutOpportunityNestedInput = {
+  create?: Prisma.XOR<Prisma.GoogleAlertEntryCreateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput> | Prisma.GoogleAlertEntryCreateWithoutOpportunityInput[] | Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput[]
+  connectOrCreate?: Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput | Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput[]
+  upsert?: Prisma.GoogleAlertEntryUpsertWithWhereUniqueWithoutOpportunityInput | Prisma.GoogleAlertEntryUpsertWithWhereUniqueWithoutOpportunityInput[]
+  createMany?: Prisma.GoogleAlertEntryCreateManyOpportunityInputEnvelope
+  set?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  disconnect?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  delete?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  connect?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  update?: Prisma.GoogleAlertEntryUpdateWithWhereUniqueWithoutOpportunityInput | Prisma.GoogleAlertEntryUpdateWithWhereUniqueWithoutOpportunityInput[]
+  updateMany?: Prisma.GoogleAlertEntryUpdateManyWithWhereWithoutOpportunityInput | Prisma.GoogleAlertEntryUpdateManyWithWhereWithoutOpportunityInput[]
+  deleteMany?: Prisma.GoogleAlertEntryScalarWhereInput | Prisma.GoogleAlertEntryScalarWhereInput[]
+}
+
+export type GoogleAlertEntryUncheckedUpdateManyWithoutOpportunityNestedInput = {
+  create?: Prisma.XOR<Prisma.GoogleAlertEntryCreateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput> | Prisma.GoogleAlertEntryCreateWithoutOpportunityInput[] | Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput[]
+  connectOrCreate?: Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput | Prisma.GoogleAlertEntryCreateOrConnectWithoutOpportunityInput[]
+  upsert?: Prisma.GoogleAlertEntryUpsertWithWhereUniqueWithoutOpportunityInput | Prisma.GoogleAlertEntryUpsertWithWhereUniqueWithoutOpportunityInput[]
+  createMany?: Prisma.GoogleAlertEntryCreateManyOpportunityInputEnvelope
+  set?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  disconnect?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  delete?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  connect?: Prisma.GoogleAlertEntryWhereUniqueInput | Prisma.GoogleAlertEntryWhereUniqueInput[]
+  update?: Prisma.GoogleAlertEntryUpdateWithWhereUniqueWithoutOpportunityInput | Prisma.GoogleAlertEntryUpdateWithWhereUniqueWithoutOpportunityInput[]
+  updateMany?: Prisma.GoogleAlertEntryUpdateManyWithWhereWithoutOpportunityInput | Prisma.GoogleAlertEntryUpdateManyWithWhereWithoutOpportunityInput[]
+  deleteMany?: Prisma.GoogleAlertEntryScalarWhereInput | Prisma.GoogleAlertEntryScalarWhereInput[]
+}
+
 export type GoogleAlertEntryCreateWithoutSourceItemInput = {
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
   source?: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -466,9 +624,15 @@ export type GoogleAlertEntryCreateWithoutSourceItemInput = {
   publishedAt?: Date | string | null
   discoveredAt?: Date | string
   contentHash: string
+  opportunity?: Prisma.GoogleAlertOpportunityCreateNestedOneWithoutEntriesInput
 }
 
 export type GoogleAlertEntryUncheckedCreateWithoutSourceItemInput = {
+  opportunityId?: string | null
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
   source?: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -509,6 +673,11 @@ export type GoogleAlertEntryScalarWhereInput = {
   AND?: Prisma.GoogleAlertEntryScalarWhereInput | Prisma.GoogleAlertEntryScalarWhereInput[]
   OR?: Prisma.GoogleAlertEntryScalarWhereInput[]
   NOT?: Prisma.GoogleAlertEntryScalarWhereInput | Prisma.GoogleAlertEntryScalarWhereInput[]
+  opportunityId?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  feedDate?: Prisma.DateTimeNullableFilter<"GoogleAlertEntry"> | Date | string | null
+  title?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  snippet?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
+  baseline?: Prisma.BoolFilter<"GoogleAlertEntry"> | boolean
   source?: Prisma.EnumSourcePlatformFilter<"GoogleAlertEntry"> | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFilter<"GoogleAlertEntry"> | string
   sourceDomain?: Prisma.StringFilter<"GoogleAlertEntry"> | string
@@ -520,7 +689,70 @@ export type GoogleAlertEntryScalarWhereInput = {
   sourceItemId?: Prisma.StringNullableFilter<"GoogleAlertEntry"> | string | null
 }
 
+export type GoogleAlertEntryCreateWithoutOpportunityInput = {
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
+  source?: $Enums.SourcePlatform
+  sourceUrl: string
+  sourceDomain: string
+  externalId: string
+  googleAlertId: string
+  publishedAt?: Date | string | null
+  discoveredAt?: Date | string
+  contentHash: string
+  sourceItem?: Prisma.SourceItemCreateNestedOneWithoutGoogleAlertEntriesInput
+}
+
+export type GoogleAlertEntryUncheckedCreateWithoutOpportunityInput = {
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
+  source?: $Enums.SourcePlatform
+  sourceUrl: string
+  sourceDomain: string
+  externalId: string
+  googleAlertId: string
+  publishedAt?: Date | string | null
+  discoveredAt?: Date | string
+  contentHash: string
+  sourceItemId?: string | null
+}
+
+export type GoogleAlertEntryCreateOrConnectWithoutOpportunityInput = {
+  where: Prisma.GoogleAlertEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.GoogleAlertEntryCreateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput>
+}
+
+export type GoogleAlertEntryCreateManyOpportunityInputEnvelope = {
+  data: Prisma.GoogleAlertEntryCreateManyOpportunityInput | Prisma.GoogleAlertEntryCreateManyOpportunityInput[]
+  skipDuplicates?: boolean
+}
+
+export type GoogleAlertEntryUpsertWithWhereUniqueWithoutOpportunityInput = {
+  where: Prisma.GoogleAlertEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.GoogleAlertEntryUpdateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedUpdateWithoutOpportunityInput>
+  create: Prisma.XOR<Prisma.GoogleAlertEntryCreateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedCreateWithoutOpportunityInput>
+}
+
+export type GoogleAlertEntryUpdateWithWhereUniqueWithoutOpportunityInput = {
+  where: Prisma.GoogleAlertEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.GoogleAlertEntryUpdateWithoutOpportunityInput, Prisma.GoogleAlertEntryUncheckedUpdateWithoutOpportunityInput>
+}
+
+export type GoogleAlertEntryUpdateManyWithWhereWithoutOpportunityInput = {
+  where: Prisma.GoogleAlertEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.GoogleAlertEntryUpdateManyMutationInput, Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutOpportunityInput>
+}
+
 export type GoogleAlertEntryCreateManySourceItemInput = {
+  opportunityId?: string | null
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
   source?: $Enums.SourcePlatform
   sourceUrl: string
   sourceDomain: string
@@ -532,6 +764,10 @@ export type GoogleAlertEntryCreateManySourceItemInput = {
 }
 
 export type GoogleAlertEntryUpdateWithoutSourceItemInput = {
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -540,9 +776,15 @@ export type GoogleAlertEntryUpdateWithoutSourceItemInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   discoveredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  opportunity?: Prisma.GoogleAlertOpportunityUpdateOneWithoutEntriesNestedInput
 }
 
 export type GoogleAlertEntryUncheckedUpdateWithoutSourceItemInput = {
+  opportunityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -554,6 +796,11 @@ export type GoogleAlertEntryUncheckedUpdateWithoutSourceItemInput = {
 }
 
 export type GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemInput = {
+  opportunityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -564,9 +811,78 @@ export type GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemInput = {
   contentHash?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
+export type GoogleAlertEntryCreateManyOpportunityInput = {
+  feedDate?: Date | string | null
+  title?: string | null
+  snippet?: string | null
+  baseline?: boolean
+  source?: $Enums.SourcePlatform
+  sourceUrl: string
+  sourceDomain: string
+  externalId: string
+  googleAlertId: string
+  publishedAt?: Date | string | null
+  discoveredAt?: Date | string
+  contentHash: string
+  sourceItemId?: string | null
+}
+
+export type GoogleAlertEntryUpdateWithoutOpportunityInput = {
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAlertId?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  discoveredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItem?: Prisma.SourceItemUpdateOneWithoutGoogleAlertEntriesNestedInput
+}
+
+export type GoogleAlertEntryUncheckedUpdateWithoutOpportunityInput = {
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAlertId?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  discoveredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type GoogleAlertEntryUncheckedUpdateManyWithoutOpportunityInput = {
+  feedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snippet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  source?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceDomain?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAlertId?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  discoveredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 
 
 export type GoogleAlertEntrySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  opportunityId?: boolean
+  feedDate?: boolean
+  title?: boolean
+  snippet?: boolean
+  baseline?: boolean
   source?: boolean
   sourceUrl?: boolean
   sourceDomain?: boolean
@@ -576,10 +892,16 @@ export type GoogleAlertEntrySelect<ExtArgs extends runtime.Types.Extensions.Inte
   discoveredAt?: boolean
   contentHash?: boolean
   sourceItemId?: boolean
+  opportunity?: boolean | Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>
   sourceItem?: boolean | Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>
 }, ExtArgs["result"]["googleAlertEntry"]>
 
 export type GoogleAlertEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  opportunityId?: boolean
+  feedDate?: boolean
+  title?: boolean
+  snippet?: boolean
+  baseline?: boolean
   source?: boolean
   sourceUrl?: boolean
   sourceDomain?: boolean
@@ -589,10 +911,16 @@ export type GoogleAlertEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   discoveredAt?: boolean
   contentHash?: boolean
   sourceItemId?: boolean
+  opportunity?: boolean | Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>
   sourceItem?: boolean | Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>
 }, ExtArgs["result"]["googleAlertEntry"]>
 
 export type GoogleAlertEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  opportunityId?: boolean
+  feedDate?: boolean
+  title?: boolean
+  snippet?: boolean
+  baseline?: boolean
   source?: boolean
   sourceUrl?: boolean
   sourceDomain?: boolean
@@ -602,10 +930,16 @@ export type GoogleAlertEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   discoveredAt?: boolean
   contentHash?: boolean
   sourceItemId?: boolean
+  opportunity?: boolean | Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>
   sourceItem?: boolean | Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>
 }, ExtArgs["result"]["googleAlertEntry"]>
 
 export type GoogleAlertEntrySelectScalar = {
+  opportunityId?: boolean
+  feedDate?: boolean
+  title?: boolean
+  snippet?: boolean
+  baseline?: boolean
   source?: boolean
   sourceUrl?: boolean
   sourceDomain?: boolean
@@ -617,23 +951,32 @@ export type GoogleAlertEntrySelectScalar = {
   sourceItemId?: boolean
 }
 
-export type GoogleAlertEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"source" | "sourceUrl" | "sourceDomain" | "externalId" | "googleAlertId" | "publishedAt" | "discoveredAt" | "contentHash" | "sourceItemId", ExtArgs["result"]["googleAlertEntry"]>
+export type GoogleAlertEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"opportunityId" | "feedDate" | "title" | "snippet" | "baseline" | "source" | "sourceUrl" | "sourceDomain" | "externalId" | "googleAlertId" | "publishedAt" | "discoveredAt" | "contentHash" | "sourceItemId", ExtArgs["result"]["googleAlertEntry"]>
 export type GoogleAlertEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  opportunity?: boolean | Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>
   sourceItem?: boolean | Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>
 }
 export type GoogleAlertEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  opportunity?: boolean | Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>
   sourceItem?: boolean | Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>
 }
 export type GoogleAlertEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  opportunity?: boolean | Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>
   sourceItem?: boolean | Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>
 }
 
 export type $GoogleAlertEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "GoogleAlertEntry"
   objects: {
+    opportunity: Prisma.$GoogleAlertOpportunityPayload<ExtArgs> | null
     sourceItem: Prisma.$SourceItemPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    opportunityId: string | null
+    feedDate: Date | null
+    title: string | null
+    snippet: string | null
+    baseline: boolean
     source: $Enums.SourcePlatform
     sourceUrl: string
     sourceDomain: string
@@ -726,8 +1069,8 @@ export interface GoogleAlertEntryDelegate<ExtArgs extends runtime.Types.Extensio
    * // Get first 10 GoogleAlertEntries
    * const googleAlertEntries = await prisma.googleAlertEntry.findMany({ take: 10 })
    * 
-   * // Only select the `sourceUrl`
-   * const googleAlertEntryWithSourceUrlOnly = await prisma.googleAlertEntry.findMany({ select: { sourceUrl: true } })
+   * // Only select the `opportunityId`
+   * const googleAlertEntryWithOpportunityIdOnly = await prisma.googleAlertEntry.findMany({ select: { opportunityId: true } })
    * 
    */
   findMany<T extends GoogleAlertEntryFindManyArgs>(args?: Prisma.SelectSubset<T, GoogleAlertEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoogleAlertEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -771,9 +1114,9 @@ export interface GoogleAlertEntryDelegate<ExtArgs extends runtime.Types.Extensio
    *   ]
    * })
    * 
-   * // Create many GoogleAlertEntries and only return the `sourceUrl`
-   * const googleAlertEntryWithSourceUrlOnly = await prisma.googleAlertEntry.createManyAndReturn({
-   *   select: { sourceUrl: true },
+   * // Create many GoogleAlertEntries and only return the `opportunityId`
+   * const googleAlertEntryWithOpportunityIdOnly = await prisma.googleAlertEntry.createManyAndReturn({
+   *   select: { opportunityId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -862,9 +1205,9 @@ export interface GoogleAlertEntryDelegate<ExtArgs extends runtime.Types.Extensio
    *   ]
    * })
    * 
-   * // Update zero or more GoogleAlertEntries and only return the `sourceUrl`
-   * const googleAlertEntryWithSourceUrlOnly = await prisma.googleAlertEntry.updateManyAndReturn({
-   *   select: { sourceUrl: true },
+   * // Update zero or more GoogleAlertEntries and only return the `opportunityId`
+   * const googleAlertEntryWithOpportunityIdOnly = await prisma.googleAlertEntry.updateManyAndReturn({
+   *   select: { opportunityId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1037,6 +1380,7 @@ readonly fields: GoogleAlertEntryFieldRefs;
  */
 export interface Prisma__GoogleAlertEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  opportunity<T extends Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GoogleAlertEntry$opportunityArgs<ExtArgs>>): Prisma.Prisma__GoogleAlertOpportunityClient<runtime.Types.Result.GetResult<Prisma.$GoogleAlertOpportunityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sourceItem<T extends Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GoogleAlertEntry$sourceItemArgs<ExtArgs>>): Prisma.Prisma__SourceItemClient<runtime.Types.Result.GetResult<Prisma.$SourceItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1067,6 +1411,11 @@ export interface Prisma__GoogleAlertEntryClient<T, Null = never, ExtArgs extends
  * Fields of the GoogleAlertEntry model
  */
 export interface GoogleAlertEntryFieldRefs {
+  readonly opportunityId: Prisma.FieldRef<"GoogleAlertEntry", 'String'>
+  readonly feedDate: Prisma.FieldRef<"GoogleAlertEntry", 'DateTime'>
+  readonly title: Prisma.FieldRef<"GoogleAlertEntry", 'String'>
+  readonly snippet: Prisma.FieldRef<"GoogleAlertEntry", 'String'>
+  readonly baseline: Prisma.FieldRef<"GoogleAlertEntry", 'Boolean'>
   readonly source: Prisma.FieldRef<"GoogleAlertEntry", 'SourcePlatform'>
   readonly sourceUrl: Prisma.FieldRef<"GoogleAlertEntry", 'String'>
   readonly sourceDomain: Prisma.FieldRef<"GoogleAlertEntry", 'String'>
@@ -1469,6 +1818,25 @@ export type GoogleAlertEntryDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many GoogleAlertEntries to delete.
    */
   limit?: number
+}
+
+/**
+ * GoogleAlertEntry.opportunity
+ */
+export type GoogleAlertEntry$opportunityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoogleAlertOpportunity
+   */
+  select?: Prisma.GoogleAlertOpportunitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoogleAlertOpportunity
+   */
+  omit?: Prisma.GoogleAlertOpportunityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoogleAlertOpportunityInclude<ExtArgs> | null
+  where?: Prisma.GoogleAlertOpportunityWhereInput
 }
 
 /**

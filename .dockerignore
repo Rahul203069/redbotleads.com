@@ -13,3 +13,6 @@ yarn-error.log*
 coverage
 tsconfig.tsbuildinfo
 docker
+
+Nuveca_Google_Alerts*.json
+*.pem

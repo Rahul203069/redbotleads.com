@@ -357,6 +357,12 @@ model LinkedInPollGap {
 }
 
 model Campaign {
+  google_alerts_enabled Boolean @default(false)
+  googleAlertsPolicy String?
+  googleAlertsFreshDays Int @default(14)
+  googleAlertsTenders Boolean @default(false)
+  googleFeeds GoogleAlertFeed[]
+  googleOpportunities GoogleAlertOpportunity[]
   linkedinPollStates LinkedInPollState[]
   linkedinPollGaps LinkedInPollGap[]
   linkedinScrapeRuns LinkedInScrapeRun[]
@@ -915,6 +921,13 @@ model CampaignSync {
 
 /// One discovery per feed entry. Multiple feeds can resolve to the same shared item.
 model GoogleAlertEntry {
+  opportunityId String?
+  opportunity GoogleAlertOpportunity? @relation(fields:[opportunityId],references:[id],onDelete:Cascade)
+  feedDate DateTime?
+  title String?
+  snippet String?
+  baseline Boolean @default(false)
+  @@index([opportunityId])
   source        SourcePlatform @default(GOOGLE_ALERTS)
   sourceUrl     String         @map("source_url")
   sourceDomain  String         @map("source_domain")
@@ -1278,4 +1291,89 @@ model IngestCursor {
   backoffUntil  DateTime?
 
   updatedAt DateTime @updatedAt
+}
+
+model GoogleAlertFeed {
+  id String @id @default(cuid())
+  campaignId String
+  campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+  category String
+  query String
+  encryptedUrl String
+  fingerprint String
+  active Boolean
+  minutes Int @default(30)
+  nextPoll DateTime
+  lastAttempt DateTime?
+  lastSuccess DateTime?
+  baselineAt DateTime?
+  failures Int @default(0)
+  lastError String?
+  etag String?
+  modified String?
+  lease String?
+  expires DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  runs GoogleAlertPollRun[]
+  @@unique([campaignId,fingerprint])
+  @@index([active,nextPoll])
+}
+
+model GoogleAlertPollRun {
+  id String @id @default(cuid())
+  feedId String
+  feed GoogleAlertFeed @relation(fields:[feedId],references:[id],onDelete:Cascade)
+  at DateTime @default(now())
+  status String
+  entries Int @default(0)
+  duplicates Int @default(0)
+  quarantine Json?
+  @@index([feedId,at])
+}
+
+model GoogleAlertOpportunity {
+  id String @id @default(cuid())
+  campaignId String
+  campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+  feedId String
+  canonical String
+  urlHash String
+  domain String
+  title String?
+  snippet String?
+  published DateTime?
+  discovered DateTime @default(now())
+  linkedinId String?
+  state String
+  reason String?
+  extraction String?
+  method String?
+  analysis Json?
+  model String?
+  promptVersion String?
+  classified DateTime?
+  attempts Int @default(0)
+  next DateTime @default(now())
+  lease String?
+  entries GoogleAlertEntry[]
+  deliveries GoogleAlertDelivery[]
+  @@unique([campaignId,urlHash])
+  @@index([state,next])
+}
+
+model GoogleAlertDelivery {
+  id String @id @default(cuid())
+  opportunityId String
+  opportunity GoogleAlertOpportunity @relation(fields:[opportunityId],references:[id],onDelete:Cascade)
+  channel String @default("TELEGRAM")
+  recipient String
+  epoch Int
+  state String @default("pending")
+  attempts Int @default(0)
+  next DateTime @default(now())
+  sentAt DateTime?
+  messageId String?
+  @@unique([opportunityId,channel])
+  @@index([state,next])
 }

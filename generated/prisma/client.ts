@@ -82,6 +82,16 @@ export type VerificationToken = Prisma.VerificationTokenModel
  */
 export type RedditAccount = Prisma.RedditAccountModel
 /**
+ * Model LinkedInPollState
+ * 
+ */
+export type LinkedInPollState = Prisma.LinkedInPollStateModel
+/**
+ * Model LinkedInPollGap
+ * 
+ */
+export type LinkedInPollGap = Prisma.LinkedInPollGapModel
+/**
  * Model Campaign
  * 
  */
@@ -181,6 +191,11 @@ export type CampaignDailySemanticScan = Prisma.CampaignDailySemanticScanModel
  * 
  */
 export type CampaignSync = Prisma.CampaignSyncModel
+/**
+ * Model GoogleAlertEntry
+ * One discovery per feed entry. Multiple feeds can resolve to the same shared item.
+ */
+export type GoogleAlertEntry = Prisma.GoogleAlertEntryModel
 /**
  * Model SourceItem
  * 

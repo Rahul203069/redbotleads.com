@@ -20,7 +20,8 @@ export type LeadType = (typeof LeadType)[keyof typeof LeadType]
 export const SourcePlatform = {
   REDDIT: 'REDDIT',
   X: 'X',
-  LINKEDIN: 'LINKEDIN'
+  LINKEDIN: 'LINKEDIN',
+  GOOGLE_ALERTS: 'GOOGLE_ALERTS'
 } as const
 
 export type SourcePlatform = (typeof SourcePlatform)[keyof typeof SourcePlatform]

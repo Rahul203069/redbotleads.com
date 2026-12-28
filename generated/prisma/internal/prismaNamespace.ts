@@ -392,6 +392,8 @@ export const ModelName = {
   Session: 'Session',
   VerificationToken: 'VerificationToken',
   RedditAccount: 'RedditAccount',
+  LinkedInPollState: 'LinkedInPollState',
+  LinkedInPollGap: 'LinkedInPollGap',
   Campaign: 'Campaign',
   LinkedInScrapeRun: 'LinkedInScrapeRun',
   LinkedInScrapeQuery: 'LinkedInScrapeQuery',
@@ -412,6 +414,7 @@ export const ModelName = {
   CampaignSemanticPlaygroundResult: 'CampaignSemanticPlaygroundResult',
   CampaignDailySemanticScan: 'CampaignDailySemanticScan',
   CampaignSync: 'CampaignSync',
+  GoogleAlertEntry: 'GoogleAlertEntry',
   SourceItem: 'SourceItem',
   SourceCandidate: 'SourceCandidate',
   SourceItemEmbedding: 'SourceItemEmbedding',
@@ -441,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "campaign" | "linkedInScrapeRun" | "linkedInScrapeQuery" | "linkedInScrapeResult" | "linkedInPostOutcome" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
+    modelProps: "user" | "telegramPairing" | "saasConfig" | "userPassword" | "account" | "session" | "verificationToken" | "redditAccount" | "linkedInPollState" | "linkedInPollGap" | "campaign" | "linkedInScrapeRun" | "linkedInScrapeQuery" | "linkedInScrapeResult" | "linkedInPostOutcome" | "campaignPublicVisitor" | "campaignClientAccess" | "campaignClientActivityEvent" | "campaignLeadViewState" | "campaignRun" | "cronRun" | "campaignInitialRssPollEvent" | "subredditRssPollEvent" | "aiUsageEvent" | "campaignSemanticQuery" | "campaignSemanticPlaygroundRun" | "campaignSemanticPlaygroundQuery" | "campaignSemanticPlaygroundResult" | "campaignDailySemanticScan" | "campaignSync" | "googleAlertEntry" | "sourceItem" | "sourceCandidate" | "sourceItemEmbedding" | "lead" | "leadAI" | "notification" | "campaignOutreachSettings" | "outreachRun" | "outreachRunPost" | "outreachContact" | "outreachAttempt" | "subreddit" | "trackedThread" | "ingestCursor"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1034,6 +1037,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RedditAccountCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RedditAccountCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkedInPollState: {
+      payload: Prisma.$LinkedInPollStatePayload<ExtArgs>
+      fields: Prisma.LinkedInPollStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkedInPollStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkedInPollStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>
+        }
+        findFirst: {
+          args: Prisma.LinkedInPollStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkedInPollStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>
+        }
+        findMany: {
+          args: Prisma.LinkedInPollStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>[]
+        }
+        create: {
+          args: Prisma.LinkedInPollStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>
+        }
+        createMany: {
+          args: Prisma.LinkedInPollStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkedInPollStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>[]
+        }
+        delete: {
+          args: Prisma.LinkedInPollStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>
+        }
+        update: {
+          args: Prisma.LinkedInPollStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkedInPollStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkedInPollStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkedInPollStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkedInPollStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollStatePayload>
+        }
+        aggregate: {
+          args: Prisma.LinkedInPollStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkedInPollState>
+        }
+        groupBy: {
+          args: Prisma.LinkedInPollStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInPollStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkedInPollStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInPollStateCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkedInPollGap: {
+      payload: Prisma.$LinkedInPollGapPayload<ExtArgs>
+      fields: Prisma.LinkedInPollGapFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkedInPollGapFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkedInPollGapFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>
+        }
+        findFirst: {
+          args: Prisma.LinkedInPollGapFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkedInPollGapFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>
+        }
+        findMany: {
+          args: Prisma.LinkedInPollGapFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>[]
+        }
+        create: {
+          args: Prisma.LinkedInPollGapCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>
+        }
+        createMany: {
+          args: Prisma.LinkedInPollGapCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkedInPollGapCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>[]
+        }
+        delete: {
+          args: Prisma.LinkedInPollGapDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>
+        }
+        update: {
+          args: Prisma.LinkedInPollGapUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkedInPollGapDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkedInPollGapUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkedInPollGapUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkedInPollGapUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkedInPollGapPayload>
+        }
+        aggregate: {
+          args: Prisma.LinkedInPollGapAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkedInPollGap>
+        }
+        groupBy: {
+          args: Prisma.LinkedInPollGapGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInPollGapGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkedInPollGapCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkedInPollGapCountAggregateOutputType> | number
         }
       }
     }
@@ -2517,6 +2668,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GoogleAlertEntry: {
+      payload: Prisma.$GoogleAlertEntryPayload<ExtArgs>
+      fields: Prisma.GoogleAlertEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GoogleAlertEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GoogleAlertEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.GoogleAlertEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GoogleAlertEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>
+        }
+        findMany: {
+          args: Prisma.GoogleAlertEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>[]
+        }
+        create: {
+          args: Prisma.GoogleAlertEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>
+        }
+        createMany: {
+          args: Prisma.GoogleAlertEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GoogleAlertEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.GoogleAlertEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>
+        }
+        update: {
+          args: Prisma.GoogleAlertEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.GoogleAlertEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GoogleAlertEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GoogleAlertEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.GoogleAlertEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleAlertEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.GoogleAlertEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGoogleAlertEntry>
+        }
+        groupBy: {
+          args: Prisma.GoogleAlertEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GoogleAlertEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleAlertEntryCountAggregateOutputType> | number
+        }
+      }
+    }
     SourceItem: {
       payload: Prisma.$SourceItemPayload<ExtArgs>
       fields: Prisma.SourceItemFieldRefs
@@ -3704,6 +3929,28 @@ export const RedditAccountScalarFieldEnum = {
 export type RedditAccountScalarFieldEnum = (typeof RedditAccountScalarFieldEnum)[keyof typeof RedditAccountScalarFieldEnum]
 
 
+export const LinkedInPollStateScalarFieldEnum = {
+  campaignId: 'campaignId',
+  query: 'query',
+  intervalMinutes: 'intervalMinutes',
+  state: 'state'
+} as const
+
+export type LinkedInPollStateScalarFieldEnum = (typeof LinkedInPollStateScalarFieldEnum)[keyof typeof LinkedInPollStateScalarFieldEnum]
+
+
+export const LinkedInPollGapScalarFieldEnum = {
+  campaignId: 'campaignId',
+  query: 'query',
+  since: 'since',
+  until: 'until',
+  reason: 'reason',
+  runId: 'runId'
+} as const
+
+export type LinkedInPollGapScalarFieldEnum = (typeof LinkedInPollGapScalarFieldEnum)[keyof typeof LinkedInPollGapScalarFieldEnum]
+
+
 export const CampaignScalarFieldEnum = {
   enabledPlatforms: 'enabledPlatforms',
   xRepliesEnabled: 'xRepliesEnabled',
@@ -4103,6 +4350,21 @@ export const CampaignSyncScalarFieldEnum = {
 export type CampaignSyncScalarFieldEnum = (typeof CampaignSyncScalarFieldEnum)[keyof typeof CampaignSyncScalarFieldEnum]
 
 
+export const GoogleAlertEntryScalarFieldEnum = {
+  source: 'source',
+  sourceUrl: 'sourceUrl',
+  sourceDomain: 'sourceDomain',
+  externalId: 'externalId',
+  googleAlertId: 'googleAlertId',
+  publishedAt: 'publishedAt',
+  discoveredAt: 'discoveredAt',
+  contentHash: 'contentHash',
+  sourceItemId: 'sourceItemId'
+} as const
+
+export type GoogleAlertEntryScalarFieldEnum = (typeof GoogleAlertEntryScalarFieldEnum)[keyof typeof GoogleAlertEntryScalarFieldEnum]
+
+
 export const SourceItemScalarFieldEnum = {
   id: 'id',
   externalId: 'externalId',
@@ -4490,20 +4752,6 @@ export type ListEnumSaasAppModeFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
- * Reference to a field of type 'SourcePlatform[]'
- */
-export type ListEnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform[]'>
-    
-
-
-/**
- * Reference to a field of type 'SourcePlatform'
- */
-export type EnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform'>
-    
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -4514,6 +4762,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'SourcePlatform[]'
+ */
+export type ListEnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SourcePlatform'
+ */
+export type EnumSourcePlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourcePlatform'>
     
 
 
@@ -4941,6 +5203,8 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   verificationToken?: Prisma.VerificationTokenOmit
   redditAccount?: Prisma.RedditAccountOmit
+  linkedInPollState?: Prisma.LinkedInPollStateOmit
+  linkedInPollGap?: Prisma.LinkedInPollGapOmit
   campaign?: Prisma.CampaignOmit
   linkedInScrapeRun?: Prisma.LinkedInScrapeRunOmit
   linkedInScrapeQuery?: Prisma.LinkedInScrapeQueryOmit
@@ -4961,6 +5225,7 @@ export type GlobalOmitConfig = {
   campaignSemanticPlaygroundResult?: Prisma.CampaignSemanticPlaygroundResultOmit
   campaignDailySemanticScan?: Prisma.CampaignDailySemanticScanOmit
   campaignSync?: Prisma.CampaignSyncOmit
+  googleAlertEntry?: Prisma.GoogleAlertEntryOmit
   sourceItem?: Prisma.SourceItemOmit
   sourceCandidate?: Prisma.SourceCandidateOmit
   sourceItemEmbedding?: Prisma.SourceItemEmbeddingOmit

@@ -22,7 +22,7 @@ export type CampaignLeadView = {
     disqualifier: string | null;
   } | null;
   sourceItem: {
-    platform: "REDDIT" | "X" | "LINKEDIN";
+    platform: import("./source-item").SourcePlatform;
     author?: string | null;
     type: "POST" | "COMMENT" | "JOB";
     subreddit: string | null;
@@ -248,7 +248,7 @@ function buildCampaignLeadViews(
       disqualifier: string | null;
     } | null;
     sourceItem: {
-      platform: "REDDIT" | "X" | "LINKEDIN";
+      platform: import("./source-item").SourcePlatform;
     author?: string | null;
     type: "POST" | "COMMENT" | "JOB";
       subreddit: string | null;

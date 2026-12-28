@@ -322,6 +322,7 @@ export type SourceItemWhereInput = {
   conversationExternalId?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   parentExternalId?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   rawJson?: Prisma.JsonNullableFilter<"SourceItem">
+  googleAlertEntries?: Prisma.GoogleAlertEntryListRelationFilter
   leads?: Prisma.LeadListRelationFilter
   embedding?: Prisma.XOR<Prisma.SourceItemEmbeddingNullableScalarRelationFilter, Prisma.SourceItemEmbeddingWhereInput> | null
   dailySemanticScans?: Prisma.CampaignDailySemanticScanListRelationFilter
@@ -355,6 +356,7 @@ export type SourceItemOrderByWithRelationInput = {
   conversationExternalId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentExternalId?: Prisma.SortOrderInput | Prisma.SortOrder
   rawJson?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleAlertEntries?: Prisma.GoogleAlertEntryOrderByRelationAggregateInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
   embedding?: Prisma.SourceItemEmbeddingOrderByWithRelationInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanOrderByRelationAggregateInput
@@ -392,6 +394,7 @@ export type SourceItemWhereUniqueInput = Prisma.AtLeast<{
   conversationExternalId?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   parentExternalId?: Prisma.StringNullableFilter<"SourceItem"> | string | null
   rawJson?: Prisma.JsonNullableFilter<"SourceItem">
+  googleAlertEntries?: Prisma.GoogleAlertEntryListRelationFilter
   leads?: Prisma.LeadListRelationFilter
   embedding?: Prisma.XOR<Prisma.SourceItemEmbeddingNullableScalarRelationFilter, Prisma.SourceItemEmbeddingWhereInput> | null
   dailySemanticScans?: Prisma.CampaignDailySemanticScanListRelationFilter
@@ -483,6 +486,7 @@ export type SourceItemCreateInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
@@ -516,6 +520,7 @@ export type SourceItemUncheckedCreateInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
@@ -549,6 +554,7 @@ export type SourceItemUpdateInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
@@ -582,6 +588,7 @@ export type SourceItemUncheckedUpdateInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -672,6 +679,11 @@ export type SourceItemUncheckedUpdateManyInput = {
 export type SourceItemScalarRelationFilter = {
   is?: Prisma.SourceItemWhereInput
   isNot?: Prisma.SourceItemWhereInput
+}
+
+export type SourceItemNullableScalarRelationFilter = {
+  is?: Prisma.SourceItemWhereInput | null
+  isNot?: Prisma.SourceItemWhereInput | null
 }
 
 export type SourceItemPlatformExternalIdCompoundUniqueInput = {
@@ -783,8 +795,20 @@ export type SourceItemUpdateOneRequiredWithoutDailySemanticScansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SourceItemUpdateToOneWithWhereWithoutDailySemanticScansInput, Prisma.SourceItemUpdateWithoutDailySemanticScansInput>, Prisma.SourceItemUncheckedUpdateWithoutDailySemanticScansInput>
 }
 
-export type EnumSourcePlatformFieldUpdateOperationsInput = {
-  set?: $Enums.SourcePlatform
+export type SourceItemCreateNestedOneWithoutGoogleAlertEntriesInput = {
+  create?: Prisma.XOR<Prisma.SourceItemCreateWithoutGoogleAlertEntriesInput, Prisma.SourceItemUncheckedCreateWithoutGoogleAlertEntriesInput>
+  connectOrCreate?: Prisma.SourceItemCreateOrConnectWithoutGoogleAlertEntriesInput
+  connect?: Prisma.SourceItemWhereUniqueInput
+}
+
+export type SourceItemUpdateOneWithoutGoogleAlertEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.SourceItemCreateWithoutGoogleAlertEntriesInput, Prisma.SourceItemUncheckedCreateWithoutGoogleAlertEntriesInput>
+  connectOrCreate?: Prisma.SourceItemCreateOrConnectWithoutGoogleAlertEntriesInput
+  upsert?: Prisma.SourceItemUpsertWithoutGoogleAlertEntriesInput
+  disconnect?: Prisma.SourceItemWhereInput | boolean
+  delete?: Prisma.SourceItemWhereInput | boolean
+  connect?: Prisma.SourceItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SourceItemUpdateToOneWithWhereWithoutGoogleAlertEntriesInput, Prisma.SourceItemUpdateWithoutGoogleAlertEntriesInput>, Prisma.SourceItemUncheckedUpdateWithoutGoogleAlertEntriesInput>
 }
 
 export type EnumSourceItemTypeFieldUpdateOperationsInput = {
@@ -885,6 +909,7 @@ export type SourceItemCreateWithoutSemanticPlaygroundResultsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
@@ -917,6 +942,7 @@ export type SourceItemUncheckedCreateWithoutSemanticPlaygroundResultsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
@@ -965,6 +991,7 @@ export type SourceItemUpdateWithoutSemanticPlaygroundResultsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
@@ -997,6 +1024,7 @@ export type SourceItemUncheckedUpdateWithoutSemanticPlaygroundResultsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1029,6 +1057,7 @@ export type SourceItemCreateWithoutDailySemanticScansInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
@@ -1061,6 +1090,7 @@ export type SourceItemUncheckedCreateWithoutDailySemanticScansInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
@@ -1109,6 +1139,7 @@ export type SourceItemUpdateWithoutDailySemanticScansInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
@@ -1141,8 +1172,157 @@ export type SourceItemUncheckedUpdateWithoutDailySemanticScansInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
+  outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedUpdateManyWithoutSourceItemNestedInput
+}
+
+export type SourceItemCreateWithoutGoogleAlertEntriesInput = {
+  id?: string
+  externalId: string
+  platform?: $Enums.SourcePlatform
+  collectionProvider?: string | null
+  type: $Enums.SourceItemType
+  subreddit?: string | null
+  title?: string | null
+  description?: string | null
+  body?: string | null
+  author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
+  url?: string | null
+  createdUtc: Date | string
+  fetchedAt?: Date | string
+  sourceMode?: $Enums.SourceMode
+  conversationExternalId?: string | null
+  parentExternalId?: string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
+  embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
+  outreachRunPosts?: Prisma.OutreachRunPostCreateNestedManyWithoutSourceItemInput
+  outreachAttempts?: Prisma.OutreachAttemptCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateCreateNestedManyWithoutSourceItemInput
+}
+
+export type SourceItemUncheckedCreateWithoutGoogleAlertEntriesInput = {
+  id?: string
+  externalId: string
+  platform?: $Enums.SourcePlatform
+  collectionProvider?: string | null
+  type: $Enums.SourceItemType
+  subreddit?: string | null
+  title?: string | null
+  description?: string | null
+  body?: string | null
+  author?: string | null
+  authorProfileUrl?: string | null
+  authorEmail?: string | null
+  companyName?: string | null
+  companyLinkedinUrl?: string | null
+  companyWebsite?: string | null
+  companyEmail?: string | null
+  url?: string | null
+  createdUtc: Date | string
+  fetchedAt?: Date | string
+  sourceMode?: $Enums.SourceMode
+  conversationExternalId?: string | null
+  parentExternalId?: string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
+  embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
+  outreachRunPosts?: Prisma.OutreachRunPostUncheckedCreateNestedManyWithoutSourceItemInput
+  outreachAttempts?: Prisma.OutreachAttemptUncheckedCreateNestedManyWithoutSourceItemInput
+  sourceCandidates?: Prisma.SourceCandidateUncheckedCreateNestedManyWithoutSourceItemInput
+}
+
+export type SourceItemCreateOrConnectWithoutGoogleAlertEntriesInput = {
+  where: Prisma.SourceItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.SourceItemCreateWithoutGoogleAlertEntriesInput, Prisma.SourceItemUncheckedCreateWithoutGoogleAlertEntriesInput>
+}
+
+export type SourceItemUpsertWithoutGoogleAlertEntriesInput = {
+  update: Prisma.XOR<Prisma.SourceItemUpdateWithoutGoogleAlertEntriesInput, Prisma.SourceItemUncheckedUpdateWithoutGoogleAlertEntriesInput>
+  create: Prisma.XOR<Prisma.SourceItemCreateWithoutGoogleAlertEntriesInput, Prisma.SourceItemUncheckedCreateWithoutGoogleAlertEntriesInput>
+  where?: Prisma.SourceItemWhereInput
+}
+
+export type SourceItemUpdateToOneWithWhereWithoutGoogleAlertEntriesInput = {
+  where?: Prisma.SourceItemWhereInput
+  data: Prisma.XOR<Prisma.SourceItemUpdateWithoutGoogleAlertEntriesInput, Prisma.SourceItemUncheckedUpdateWithoutGoogleAlertEntriesInput>
+}
+
+export type SourceItemUpdateWithoutGoogleAlertEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  collectionProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumSourceItemTypeFieldUpdateOperationsInput | $Enums.SourceItemType
+  subreddit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
+  embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
+  semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
+  outreachRunPosts?: Prisma.OutreachRunPostUpdateManyWithoutSourceItemNestedInput
+  outreachAttempts?: Prisma.OutreachAttemptUpdateManyWithoutSourceItemNestedInput
+  sourceCandidates?: Prisma.SourceCandidateUpdateManyWithoutSourceItemNestedInput
+}
+
+export type SourceItemUncheckedUpdateWithoutGoogleAlertEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSourcePlatformFieldUpdateOperationsInput | $Enums.SourcePlatform
+  collectionProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumSourceItemTypeFieldUpdateOperationsInput | $Enums.SourceItemType
+  subreddit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyLinkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdUtc?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fetchedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceMode?: Prisma.EnumSourceModeFieldUpdateOperationsInput | $Enums.SourceMode
+  conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
+  embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
+  dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachRunPosts?: Prisma.OutreachRunPostUncheckedUpdateManyWithoutSourceItemNestedInput
   outreachAttempts?: Prisma.OutreachAttemptUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1173,6 +1353,7 @@ export type SourceItemCreateWithoutSourceCandidatesInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
@@ -1205,6 +1386,7 @@ export type SourceItemUncheckedCreateWithoutSourceCandidatesInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
@@ -1253,6 +1435,7 @@ export type SourceItemUpdateWithoutSourceCandidatesInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
@@ -1285,6 +1468,7 @@ export type SourceItemUncheckedUpdateWithoutSourceCandidatesInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1317,6 +1501,7 @@ export type SourceItemCreateWithoutEmbeddingInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
@@ -1349,6 +1534,7 @@ export type SourceItemUncheckedCreateWithoutEmbeddingInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
@@ -1397,6 +1583,7 @@ export type SourceItemUpdateWithoutEmbeddingInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
@@ -1429,6 +1616,7 @@ export type SourceItemUncheckedUpdateWithoutEmbeddingInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1461,6 +1649,7 @@ export type SourceItemCreateWithoutLeadsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultCreateNestedManyWithoutSourceItemInput
@@ -1493,6 +1682,7 @@ export type SourceItemUncheckedCreateWithoutLeadsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedCreateNestedManyWithoutSourceItemInput
@@ -1541,6 +1731,7 @@ export type SourceItemUpdateWithoutLeadsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUpdateManyWithoutSourceItemNestedInput
@@ -1573,6 +1764,7 @@ export type SourceItemUncheckedUpdateWithoutLeadsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
   semanticPlaygroundResults?: Prisma.CampaignSemanticPlaygroundResultUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1605,6 +1797,7 @@ export type SourceItemCreateWithoutOutreachRunPostsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
@@ -1637,6 +1830,7 @@ export type SourceItemUncheckedCreateWithoutOutreachRunPostsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
@@ -1685,6 +1879,7 @@ export type SourceItemUpdateWithoutOutreachRunPostsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
@@ -1717,6 +1912,7 @@ export type SourceItemUncheckedUpdateWithoutOutreachRunPostsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1749,6 +1945,7 @@ export type SourceItemCreateWithoutOutreachAttemptsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanCreateNestedManyWithoutSourceItemInput
@@ -1781,6 +1978,7 @@ export type SourceItemUncheckedCreateWithoutOutreachAttemptsInput = {
   conversationExternalId?: string | null
   parentExternalId?: string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedCreateNestedManyWithoutSourceItemInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutSourceItemInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedCreateNestedOneWithoutSourceItemInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedCreateNestedManyWithoutSourceItemInput
@@ -1829,6 +2027,7 @@ export type SourceItemUpdateWithoutOutreachAttemptsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUpdateManyWithoutSourceItemNestedInput
@@ -1861,6 +2060,7 @@ export type SourceItemUncheckedUpdateWithoutOutreachAttemptsInput = {
   conversationExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  googleAlertEntries?: Prisma.GoogleAlertEntryUncheckedUpdateManyWithoutSourceItemNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutSourceItemNestedInput
   embedding?: Prisma.SourceItemEmbeddingUncheckedUpdateOneWithoutSourceItemNestedInput
   dailySemanticScans?: Prisma.CampaignDailySemanticScanUncheckedUpdateManyWithoutSourceItemNestedInput
@@ -1875,6 +2075,7 @@ export type SourceItemUncheckedUpdateWithoutOutreachAttemptsInput = {
  */
 
 export type SourceItemCountOutputType = {
+  googleAlertEntries: number
   leads: number
   dailySemanticScans: number
   semanticPlaygroundResults: number
@@ -1884,6 +2085,7 @@ export type SourceItemCountOutputType = {
 }
 
 export type SourceItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  googleAlertEntries?: boolean | SourceItemCountOutputTypeCountGoogleAlertEntriesArgs
   leads?: boolean | SourceItemCountOutputTypeCountLeadsArgs
   dailySemanticScans?: boolean | SourceItemCountOutputTypeCountDailySemanticScansArgs
   semanticPlaygroundResults?: boolean | SourceItemCountOutputTypeCountSemanticPlaygroundResultsArgs
@@ -1900,6 +2102,13 @@ export type SourceItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the SourceItemCountOutputType
    */
   select?: Prisma.SourceItemCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SourceItemCountOutputType without action
+ */
+export type SourceItemCountOutputTypeCountGoogleAlertEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoogleAlertEntryWhereInput
 }
 
 /**
@@ -1969,6 +2178,7 @@ export type SourceItemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   conversationExternalId?: boolean
   parentExternalId?: boolean
   rawJson?: boolean
+  googleAlertEntries?: boolean | Prisma.SourceItem$googleAlertEntriesArgs<ExtArgs>
   leads?: boolean | Prisma.SourceItem$leadsArgs<ExtArgs>
   embedding?: boolean | Prisma.SourceItem$embeddingArgs<ExtArgs>
   dailySemanticScans?: boolean | Prisma.SourceItem$dailySemanticScansArgs<ExtArgs>
@@ -2059,6 +2269,7 @@ export type SourceItemSelectScalar = {
 
 export type SourceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "platform" | "collectionProvider" | "type" | "subreddit" | "title" | "description" | "body" | "author" | "authorProfileUrl" | "authorEmail" | "companyName" | "companyLinkedinUrl" | "companyWebsite" | "companyEmail" | "url" | "createdUtc" | "fetchedAt" | "sourceMode" | "conversationExternalId" | "parentExternalId" | "rawJson", ExtArgs["result"]["sourceItem"]>
 export type SourceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  googleAlertEntries?: boolean | Prisma.SourceItem$googleAlertEntriesArgs<ExtArgs>
   leads?: boolean | Prisma.SourceItem$leadsArgs<ExtArgs>
   embedding?: boolean | Prisma.SourceItem$embeddingArgs<ExtArgs>
   dailySemanticScans?: boolean | Prisma.SourceItem$dailySemanticScansArgs<ExtArgs>
@@ -2074,6 +2285,7 @@ export type SourceItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $SourceItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SourceItem"
   objects: {
+    googleAlertEntries: Prisma.$GoogleAlertEntryPayload<ExtArgs>[]
     leads: Prisma.$LeadPayload<ExtArgs>[]
     embedding: Prisma.$SourceItemEmbeddingPayload<ExtArgs> | null
     dailySemanticScans: Prisma.$CampaignDailySemanticScanPayload<ExtArgs>[]
@@ -2500,6 +2712,7 @@ readonly fields: SourceItemFieldRefs;
  */
 export interface Prisma__SourceItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  googleAlertEntries<T extends Prisma.SourceItem$googleAlertEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$googleAlertEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoogleAlertEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leads<T extends Prisma.SourceItem$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   embedding<T extends Prisma.SourceItem$embeddingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$embeddingArgs<ExtArgs>>): Prisma.Prisma__SourceItemEmbeddingClient<runtime.Types.Result.GetResult<Prisma.$SourceItemEmbeddingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dailySemanticScans<T extends Prisma.SourceItem$dailySemanticScansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceItem$dailySemanticScansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignDailySemanticScanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2944,6 +3157,30 @@ export type SourceItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many SourceItems to delete.
    */
   limit?: number
+}
+
+/**
+ * SourceItem.googleAlertEntries
+ */
+export type SourceItem$googleAlertEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoogleAlertEntry
+   */
+  select?: Prisma.GoogleAlertEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoogleAlertEntry
+   */
+  omit?: Prisma.GoogleAlertEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoogleAlertEntryInclude<ExtArgs> | null
+  where?: Prisma.GoogleAlertEntryWhereInput
+  orderBy?: Prisma.GoogleAlertEntryOrderByWithRelationInput | Prisma.GoogleAlertEntryOrderByWithRelationInput[]
+  cursor?: Prisma.GoogleAlertEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoogleAlertEntryScalarFieldEnum | Prisma.GoogleAlertEntryScalarFieldEnum[]
 }
 
 /**

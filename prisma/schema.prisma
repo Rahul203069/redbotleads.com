@@ -21,6 +21,7 @@ enum SourcePlatform {
   REDDIT
   X
   LINKEDIN
+  GOOGLE_ALERTS @map("google_alerts")
 }
 
 enum SourceItemType {
@@ -912,7 +913,27 @@ model CampaignSync {
   @@index([status, updatedAt(sort: Desc)])
 }
 
+/// One discovery per feed entry. Multiple feeds can resolve to the same shared item.
+model GoogleAlertEntry {
+  source        SourcePlatform @default(GOOGLE_ALERTS)
+  sourceUrl     String         @map("source_url")
+  sourceDomain  String         @map("source_domain")
+  externalId    String         @map("external_id")
+  googleAlertId String         @map("google_alert_id")
+  publishedAt   DateTime?      @map("published_at") @db.Timestamptz(6)
+  discoveredAt  DateTime       @default(now()) @map("discovered_at") @db.Timestamptz(6)
+  contentHash   String         @map("content_hash")
+  sourceItemId  String?        @map("source_item_id")
+  sourceItem    SourceItem?    @relation(fields: [sourceItemId], references: [id], onDelete: SetNull)
+
+  @@id([googleAlertId, externalId])
+  @@index([contentHash])
+  @@index([sourceItemId])
+  @@index([googleAlertId, discoveredAt(sort: Desc)])
+}
+
 model SourceItem {
+  googleAlertEntries GoogleAlertEntry[]
   id         String         @id @default(cuid())
   externalId String @map("fullname")
   platform SourcePlatform @default(REDDIT)

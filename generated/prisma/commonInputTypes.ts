@@ -260,27 +260,6 @@ export type JsonFilterBase<$PrismaModel = never> = {
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
 }
 
-export type EnumLeadTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.LeadType | Prisma.EnumLeadTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLeadTypeFilter<$PrismaModel> | $Enums.LeadType
-}
-
-export type EnumSourceModeFilter<$PrismaModel = never> = {
-  equals?: $Enums.SourceMode | Prisma.EnumSourceModeFieldRefInput<$PrismaModel>
-  in?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSourceModeFilter<$PrismaModel> | $Enums.SourceMode
-}
-
-export type EnumCampaignSemanticSearchScopeFilter<$PrismaModel = never> = {
-  equals?: $Enums.CampaignSemanticSearchScope | Prisma.EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
-  in?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCampaignSemanticSearchScopeFilter<$PrismaModel> | $Enums.CampaignSemanticSearchScope
-}
-
 export type JsonWithAggregatesFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
@@ -306,6 +285,27 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedJsonFilter<$PrismaModel>
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
+}
+
+export type EnumLeadTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeadType | Prisma.EnumLeadTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeadTypeFilter<$PrismaModel> | $Enums.LeadType
+}
+
+export type EnumSourceModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceMode | Prisma.EnumSourceModeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceModeFilter<$PrismaModel> | $Enums.SourceMode
+}
+
+export type EnumCampaignSemanticSearchScopeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CampaignSemanticSearchScope | Prisma.EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
+  in?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCampaignSemanticSearchScopeFilter<$PrismaModel> | $Enums.CampaignSemanticSearchScope
 }
 
 export type EnumLeadTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -660,13 +660,6 @@ export type EnumSourcePlatformFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel> | $Enums.SourcePlatform
 }
 
-export type EnumSourceItemTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel> | $Enums.SourceItemType
-}
-
 export type EnumSourcePlatformWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel>
   in?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
@@ -675,6 +668,13 @@ export type EnumSourcePlatformWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
+}
+
+export type EnumSourceItemTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel> | $Enums.SourceItemType
 }
 
 export type EnumSourceItemTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -1058,27 +1058,6 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
-export type NestedEnumLeadTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.LeadType | Prisma.EnumLeadTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLeadTypeFilter<$PrismaModel> | $Enums.LeadType
-}
-
-export type NestedEnumSourceModeFilter<$PrismaModel = never> = {
-  equals?: $Enums.SourceMode | Prisma.EnumSourceModeFieldRefInput<$PrismaModel>
-  in?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSourceModeFilter<$PrismaModel> | $Enums.SourceMode
-}
-
-export type NestedEnumCampaignSemanticSearchScopeFilter<$PrismaModel = never> = {
-  equals?: $Enums.CampaignSemanticSearchScope | Prisma.EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
-  in?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCampaignSemanticSearchScopeFilter<$PrismaModel> | $Enums.CampaignSemanticSearchScope
-}
-
 export type NestedJsonFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -1101,6 +1080,27 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumLeadTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeadType | Prisma.EnumLeadTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeadType[] | Prisma.ListEnumLeadTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeadTypeFilter<$PrismaModel> | $Enums.LeadType
+}
+
+export type NestedEnumSourceModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceMode | Prisma.EnumSourceModeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceMode[] | Prisma.ListEnumSourceModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceModeFilter<$PrismaModel> | $Enums.SourceMode
+}
+
+export type NestedEnumCampaignSemanticSearchScopeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CampaignSemanticSearchScope | Prisma.EnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
+  in?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CampaignSemanticSearchScope[] | Prisma.ListEnumCampaignSemanticSearchScopeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCampaignSemanticSearchScopeFilter<$PrismaModel> | $Enums.CampaignSemanticSearchScope
 }
 
 export type NestedEnumLeadTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -1406,13 +1406,6 @@ export type NestedEnumSourcePlatformFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel> | $Enums.SourcePlatform
 }
 
-export type NestedEnumSourceItemTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel> | $Enums.SourceItemType
-}
-
 export type NestedEnumSourcePlatformWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.SourcePlatform | Prisma.EnumSourcePlatformFieldRefInput<$PrismaModel>
   in?: $Enums.SourcePlatform[] | Prisma.ListEnumSourcePlatformFieldRefInput<$PrismaModel>
@@ -1421,6 +1414,13 @@ export type NestedEnumSourcePlatformWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSourcePlatformFilter<$PrismaModel>
+}
+
+export type NestedEnumSourceItemTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SourceItemType | Prisma.EnumSourceItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SourceItemType[] | Prisma.ListEnumSourceItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSourceItemTypeFilter<$PrismaModel> | $Enums.SourceItemType
 }
 
 export type NestedEnumSourceItemTypeWithAggregatesFilter<$PrismaModel = never> = {

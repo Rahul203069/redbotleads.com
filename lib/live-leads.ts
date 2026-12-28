@@ -25,7 +25,7 @@ export type LiveLeadView = {
   label: "HIGH" | "MED" | "LOW";
   notes: string | null;
   sourceItem: {
-    platform: "REDDIT" | "X" | "LINKEDIN";
+    platform: import("./source-item").SourcePlatform;
     author?: string | null;
     body: string | null;
     createdUtc: string;
@@ -437,7 +437,7 @@ export type LiveNotificationIssue = {
     id: string;
     score: number;
     sourceItem: {
-      platform: "REDDIT" | "X" | "LINKEDIN";
+      platform: import("./source-item").SourcePlatform;
       body: string | null;
       subreddit: string | null;
       title: string | null;

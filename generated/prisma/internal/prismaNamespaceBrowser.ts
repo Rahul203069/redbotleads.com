@@ -59,6 +59,8 @@ export const ModelName = {
   Session: 'Session',
   VerificationToken: 'VerificationToken',
   RedditAccount: 'RedditAccount',
+  LinkedInPollState: 'LinkedInPollState',
+  LinkedInPollGap: 'LinkedInPollGap',
   Campaign: 'Campaign',
   LinkedInScrapeRun: 'LinkedInScrapeRun',
   LinkedInScrapeQuery: 'LinkedInScrapeQuery',
@@ -79,6 +81,7 @@ export const ModelName = {
   CampaignSemanticPlaygroundResult: 'CampaignSemanticPlaygroundResult',
   CampaignDailySemanticScan: 'CampaignDailySemanticScan',
   CampaignSync: 'CampaignSync',
+  GoogleAlertEntry: 'GoogleAlertEntry',
   SourceItem: 'SourceItem',
   SourceCandidate: 'SourceCandidate',
   SourceItemEmbedding: 'SourceItemEmbedding',
@@ -221,6 +224,28 @@ export const RedditAccountScalarFieldEnum = {
 } as const
 
 export type RedditAccountScalarFieldEnum = (typeof RedditAccountScalarFieldEnum)[keyof typeof RedditAccountScalarFieldEnum]
+
+
+export const LinkedInPollStateScalarFieldEnum = {
+  campaignId: 'campaignId',
+  query: 'query',
+  intervalMinutes: 'intervalMinutes',
+  state: 'state'
+} as const
+
+export type LinkedInPollStateScalarFieldEnum = (typeof LinkedInPollStateScalarFieldEnum)[keyof typeof LinkedInPollStateScalarFieldEnum]
+
+
+export const LinkedInPollGapScalarFieldEnum = {
+  campaignId: 'campaignId',
+  query: 'query',
+  since: 'since',
+  until: 'until',
+  reason: 'reason',
+  runId: 'runId'
+} as const
+
+export type LinkedInPollGapScalarFieldEnum = (typeof LinkedInPollGapScalarFieldEnum)[keyof typeof LinkedInPollGapScalarFieldEnum]
 
 
 export const CampaignScalarFieldEnum = {
@@ -620,6 +645,21 @@ export const CampaignSyncScalarFieldEnum = {
 } as const
 
 export type CampaignSyncScalarFieldEnum = (typeof CampaignSyncScalarFieldEnum)[keyof typeof CampaignSyncScalarFieldEnum]
+
+
+export const GoogleAlertEntryScalarFieldEnum = {
+  source: 'source',
+  sourceUrl: 'sourceUrl',
+  sourceDomain: 'sourceDomain',
+  externalId: 'externalId',
+  googleAlertId: 'googleAlertId',
+  publishedAt: 'publishedAt',
+  discoveredAt: 'discoveredAt',
+  contentHash: 'contentHash',
+  sourceItemId: 'sourceItemId'
+} as const
+
+export type GoogleAlertEntryScalarFieldEnum = (typeof GoogleAlertEntryScalarFieldEnum)[keyof typeof GoogleAlertEntryScalarFieldEnum]
 
 
 export const SourceItemScalarFieldEnum = {

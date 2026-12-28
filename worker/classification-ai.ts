@@ -37,7 +37,7 @@ type ClassificationInput = {
     subreddits: string[];
   };
   sourceItem: {
-    platform: "REDDIT" | "X" | "LINKEDIN";
+    platform: import("../lib/source-item").SourcePlatform;
     type: "POST" | "COMMENT" | "JOB";
     subreddit: string | null;
     title: string | null;

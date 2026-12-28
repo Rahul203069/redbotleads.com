@@ -81,9 +81,10 @@ export async function recordBatch(db: PrismaClient, batch: Batch, result?: Colle
   await db.$transaction(async tx => {
     const existing = await tx.linkedInScrapeRun.findUnique({ where: { id: batch.id } });
     if (existing && existing.campaignId !== batch.campaignId) throw new Error("LinkedIn run campaign conflict");
-    if (existing && (!result || existing.returned !== null)) return;
+    if (existing && (!result || (existing.returned !== null && !(saved && existing.errorStage)))) return;
     if (existing) {
       await tx.linkedInScrapeRun.update({ where: { id: batch.id }, data: fields });
+      await tx.linkedInScrapeResult.deleteMany({ where: { runId: batch.id } });
       await tx.linkedInScrapeQuery.deleteMany({ where: { runId: batch.id } });
     } else {
       await tx.linkedInScrapeRun.create({ data: {

@@ -129,6 +129,23 @@ export function evaluateHarvestRun(kind: LinkedinKind, status: string, rows: unk
 export function createHarvestClient(token: string, signal: AbortSignal, fetcher = fetch) {
   const apify = createTwitterApifyClient(token, signal, fetcher);
   return {
+    async recoverStart(started: number, since: number, queries: string[], limit: number) {
+      const response = await apify.request("/acts/harvestapi~linkedin-post-search/runs?desc=true&limit=100");
+      const runs = z.object({ data:z.object({items:z.array(z.object({
+        id:z.string(),startedAt:z.string(),defaultKeyValueStoreId:z.string(),
+      }))}) }).parse(response);
+      const matches: string[] = [];
+      for (const run of runs.data.items) {
+        const delta = Date.parse(run.startedAt) / 1000 - started;
+        if (!Number.isFinite(delta) || delta < -10 || delta > 120) continue;
+        const input = await apify.request(`/key-value-stores/${encodeURIComponent(run.defaultKeyValueStoreId)}/records/INPUT`,undefined,true);
+        if (!input || typeof input !== "object") continue;
+        const params = input as Record<string,unknown>;
+        if (params.maxPosts === limit && params.postedLimitDate === new Date(since*1000).toISOString()
+          && JSON.stringify(params.searchQueries) === JSON.stringify(queries)) matches.push(run.id);
+      }
+      return matches.length === 1 ? matches[0] : undefined;
+    },
     async start(kind: LinkedinKind, entries: LinkedinQuery[], since: number, maxItems: number, until = Math.floor(Date.now() / 1000)) {
       const searchQueries = entries.map((entry) => entry.query);
       if (kind === "jobs" && (entries.length !== 1 || !("location" in entries[0]))) throw new Error("A LinkedIn job search requires one query and location");

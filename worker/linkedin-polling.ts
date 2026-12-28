@@ -54,7 +54,7 @@ function planBatches(entries: LinkedinQuery[], kind: LinkedinKind, until: number
   return [...groups].flatMap(([since, list]) => Array.from({ length: Math.ceil(list.length / size) }, (_, index) => ({ since, entries: list.slice(index * size, (index + 1) * size) })));
 }
 
-async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entries: LinkedinQuery[], items: LinkedinItem[], complete: Set<string>, until: number) {
+export async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entries: LinkedinQuery[], items: LinkedinItem[], complete: Set<string>, until: number, commit?: (tx: Prisma.TransactionClient) => Promise<void>) {
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Campaign" WHERE id = ${campaignId} FOR UPDATE`;
     const campaign = await tx.campaign.findFirst({
@@ -82,6 +82,7 @@ async function saveLinkedinResults(campaignId: string, kind: LinkedinKind, entri
       await tx.campaign.update({ where: { id: campaignId }, data: kind === "posts"
         ? { linkedin_post_queries: updated } : { linkedin_job_queries: updated } });
     }
+    await commit?.(tx);
     const added = new Set(inserted.map(row => row.sourceItemId));
     return { created: inserted.length, pending: eligible.length - completedKeys.size, insertion: {
       fresh: new Set(sources.filter(row => added.has(row.id)).map(row => row.externalId)), eligible: queries,

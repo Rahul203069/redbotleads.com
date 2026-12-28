@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { pollPosts } from "./linkedin-post-worker";
 import { setTimeout as sleep } from "node:timers/promises";
 import { writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -131,7 +132,10 @@ async function main() {
       const key = process.env.APIFY_TOKEN!.trim();
       const failures: unknown[] = [];
       for (const kind of (job.name === "POLL_LINKEDIN_JOBS" ? ["jobs"] : ["posts", "jobs"]) as ("posts" | "jobs")[]) {
-        try { await scrapeLinkedinCampaign(job, kind, key, signal, job.name === "POLL_LINKEDIN_JOBS"); }
+        try {
+          if (kind === "posts") await pollPosts(data.campaignId, slot!, key, signal);
+          else await scrapeLinkedinCampaign(job, kind, key, signal, job.name === "POLL_LINKEDIN_JOBS");
+        }
         catch (error) { failures.push(error); if (linkedinFailureKind(error) === "blocked" || signal.aborted) break; }
       }
       if (failures.length) throw new AggregateError(failures, "LinkedIn collection incomplete");
@@ -175,7 +179,7 @@ async function main() {
   const worker = makeWorker(slot!, queue, true);
   const standby = makeWorker(peerSlot, peerQueue, false);
   let standbyStarted = false;
-  await queue.upsertJobScheduler(scheduleName, { every: 60 * 60_000 }, {
+  await queue.upsertJobScheduler(scheduleName, { every: 5 * 60_000 }, {
     name: scheduleName, data: { scheduled: true }, opts: { removeOnComplete: 10, removeOnFail: 10 },
   });
   await accountReady();

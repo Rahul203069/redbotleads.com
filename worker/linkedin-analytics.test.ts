@@ -42,11 +42,14 @@ test("caps and pending searches are distinct from successful zero results",()=>{
 });
 test("overlapping query credit never doubles campaign conversions or AI costs",()=>{
   const inputs = [{...sample,startedAt:new Date(10000),returned:3,billedPosts:3,status:"SUCCEEDED",costUsd:0.00705}];
-  const outcome = {externalId:id,qualified:true,firstSeen:new Date(15000),similarity:0.53,semantic:"MATCHED",classification:"CLASSIFIED"};
+  const outcome = {externalId:id,qualified:true,score:85,firstSeen:new Date(15000),similarity:0.53,semantic:"MATCHED",classification:"CLASSIFIED"};
   const report = (costUsd:number|null)=>analyze(inputs as unknown as Parameters<typeof analyze>[0],
     [{...outcome,costUsd}] as unknown as Parameters<typeof analyze>[1],new Date(0),new Date(50000));
   const r=report(null);
   assert.equal(r.observed.qualified,1);
+  assert.equal(r.byQuery.reduce((n,q)=>n+q.firstStrong,0),1);
+  assert.equal(r.byQuery.reduce((n,q)=>n+q.firstMatches,0),1);
+  assert.equal(r.billing.estimatedRepeatUsd,0.004);
   assert.equal(r.quality.crossQuery,1);
   assert.equal(r.quality.repeatSameQuery,1);
   assert.equal(r.byQuery[0].exclusiveQualified,0);

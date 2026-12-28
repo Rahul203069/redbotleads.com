@@ -19,6 +19,25 @@ export function analyze(runs: Run[], outcomes: LinkedInPostOutcome[], from: Date
   const data = new Map(outcomes.map(o => [o.externalId,o]));
   const rows = runs.flatMap(r => r.results);
   const valid = rows.filter(r => r.externalId && r.queryKey);
+  const first = new Map<string,string>();
+  let repeatCost = 0;
+  let unpricedRepeats = 0;
+  for (const run of runs) {
+    let repeats = 0;
+    for (const r of run.results) {
+      if (!r.externalId || !r.queryKey) continue;
+      if (first.has(r.externalId)) repeats++;
+      else first.set(r.externalId,r.queryKey);
+    }
+    // Billing identifies a count, not individual paid positions. Allocate post costs proportionally.
+    if (repeats && (run.billedPosts == null || run.costUsd == null)) unpricedRepeats += repeats;
+    else if (repeats && run.returned) {
+      const events = run.events as Record<string,number> | null;
+      const fees = (events?.["no-result"] ?? 0)*0.001 + (events?.["apify-actor-start"] ?? 0)*0.00005;
+      const postCost = Math.min((run.billedPosts ?? 0)*0.002,Math.max(0,Number(run.costUsd)-fees));
+      repeatCost += postCost * repeats/run.returned;
+    }
+  }
   const owners = new Map<string,Set<string>>();
   for (const r of valid) {
     if (!owners.has(r.externalId!)) owners.set(r.externalId!,new Set());
@@ -30,6 +49,7 @@ export function analyze(runs: Run[], outcomes: LinkedInPostOutcome[], from: Date
       uniqueIds: ids.size, saved: posts.length,
       matches: posts.filter(p => p.semantic === "MATCHED").length,
       classified: posts.filter(p => p.classification === "CLASSIFIED").length,
+      strong: posts.filter(p => p.semantic === "MATCHED" && (p.score ?? 0) >= 80).length,
       qualified: posts.filter(p => p.qualified).length,
     };
   }
@@ -40,8 +60,9 @@ export function analyze(runs: Run[], outcomes: LinkedInPostOutcome[], from: Date
     const ids = unique(hits);
     const exclusive = funnel(new Set([...ids].filter(id => owners.get(id)?.size === 1)));
     const metrics = funnel(ids);
+    const attributed = funnel(new Set([...ids].filter(id=>first.get(id)===key)));
     const usd = money(qs.reduce((s,q) => s + Number(q.estimatedUsd),0));
-    return { key, query: qs[0].text, searches: qs.length, returned: qs.reduce((s,q) => s+(q.returned ?? 0),0),
+    return { key, firstMatches: attributed.matches, firstStrong: attributed.strong, query: qs[0].text, searches: qs.length, returned: qs.reduce((s,q) => s+(q.returned ?? 0),0),
       empty: qs.filter(q=>q.status==="COMPLETE" && q.returned===0).length,
       capped: qs.filter(q=>q.status==="CAPPED").length, ...metrics, repeats: hits.length-ids.size,
       exclusiveIds: exclusive.uniqueIds, exclusiveQualified: exclusive.qualified, sharedQualified: metrics.qualified-exclusive.qualified,
@@ -87,7 +108,7 @@ export function analyze(runs: Run[], outcomes: LinkedInPostOutcome[], from: Date
   });
   return {
     from,to,observed:overall, newCandidates:acquired,
-    billing:{knownAiUsd,unattributedClassifications:missingAi,combinedUsd:combined,
+    billing:{estimatedRepeatUsd:money(repeatCost),unpricedRepeats,knownAiUsd,unattributedClassifications:missingAi,combinedUsd:combined,
       scrapingPerUnique:ratio(overall.scrapingUsd,overall.uniqueIds),scrapingPerMatch:ratio(overall.scrapingUsd,acquired.matches),
       scrapingPerQualified:ratio(overall.scrapingUsd,acquired.qualified),
       combinedPerQualified:combined==null?null:ratio(combined,acquired.qualified)},
@@ -98,6 +119,10 @@ export function analyze(runs: Run[], outcomes: LinkedInPostOutcome[], from: Date
       attributions:Object.fromEntries([...group(runs,r=>r.attribution)].map(([k,v])=>[k,v.length])),
       problems:runs.filter(r=>r.status!=="SUCCEEDED"||r.errorStage||r.returned==null).map(r=>({run:r.id,status:r.status,error:r.errorStage})),
       pending:cohort.filter(p=>p.classification==="PENDING").length,failed:cohort.filter(p=>p.classification==="FAILED").length},
+    dailyIST: [...group(runs,r=>new Date(+r.startedAt+19800000).toISOString().slice(0,10))].map(([day,list])=>{
+      const stats = tally(list);
+      return {day,...stats,overBudget:stats.scrapingUsd>4};
+    }),
     byQuery,queryPairs,hourly:series(13),daily:series(10),gaps,caps,thresholds,
   };
 }

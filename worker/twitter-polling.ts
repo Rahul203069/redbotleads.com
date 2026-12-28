@@ -360,7 +360,7 @@ async function main() {
     }
     if (job.name === pollTwitterQueryJobName) {
       if (dedicatedLinkedin) {
-        await relayLinkedin(job);
+        if (job.id?.startsWith("twitter-manual-")) await relayLinkedin(job);
         return scrapeCampaign(job, token, shutdown.signal, jobToken);
       }
       const failures: unknown[] = [];

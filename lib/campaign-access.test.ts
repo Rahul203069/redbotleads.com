@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { SHOPHUNTER_ADMIN_EMAIL } from "./beta-access";
+import { BETA_OWNER_EMAILS, SHOPHUNTER_ADMIN_EMAIL, canViewAnalytics, isOwnerEmail } from "./beta-access";
 import { buildAccessibleCampaignWhere, buildManageableCampaignWhere, canEditCampaignDescription, canManageCampaign, getCampaignAccessFromRecord } from "./campaign-access";
 
 const portfolio = {
@@ -12,7 +12,10 @@ const portfolio = {
 const admin = { email: SHOPHUNTER_ADMIN_EMAIL, userId: "shophunter" };
 const customer = { email: "customer@example.com", userId: "customer" };
 
-test("platform admins can list and manage campaigns from any owner", () => {
+for (const email of BETA_OWNER_EMAILS) test(`platform admin ${email} can list and manage campaigns from any owner`, () => {
+  const admin = { email, userId: "signed-in-admin" };
+  assert.equal(isOwnerEmail(email), true);
+  assert.equal(canViewAnalytics(email), true);
   assert.deepEqual(buildAccessibleCampaignWhere(admin), {});
   for (const campaign of [portfolio, { ...portfolio, id: "another", userId: "another-owner" }]) {
     const where = { id: campaign.id };

@@ -15,3 +15,10 @@ test("campaign routing keeps retries with a single regional API account", () => 
   assert.throws(() => linkedinWorkerQueue(undefined));
   assert.throws(() => linkedinWorkerQueue("twitter"));
 });
+
+test("temporary Seoul assignment only overrides the selected campaign", () => {
+  const id = "cmrxf5i36000004l16u27gj35";
+  assert.equal(linkedinWorkerSlot(id, ""), "tokyo");
+  assert.equal(linkedinWorkerSlot(id, "another"), "tokyo");
+  assert.equal(linkedinWorkerSlot(id, " " + id + " "), "seoul");
+});

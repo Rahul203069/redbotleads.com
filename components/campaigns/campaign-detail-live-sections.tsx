@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Bell } from "lucide-react";
 import Image from "next/image";
-import type { SourcePlatform } from "@/lib/source-item";
+import { formatSourceLocation, type SourcePlatform } from "@/lib/source-item";
 
 import {
   getCampaignInitialRssDiagnostics,
@@ -36,6 +37,7 @@ const POST_SOURCE_FILTERS: { value: "ALL" | SourcePlatform; label: string; icon?
   { value: "ALL", label: "All posts" },
   { value: "REDDIT", label: "Reddit", icon: "/reddit-mark.png" },
   { value: "X", label: "X", icon: "/x-logo-white.svg" },
+  { value: "GOOGLE_ALERTS", label: "Google Alerts" },
   { value: "LINKEDIN", label: "LinkedIn posts", icon: "/linkedin-mark.svg" },
 ];
 
@@ -282,6 +284,10 @@ export function CampaignDetailLiveSections({
     [leads],
   );
   const visibleLeads = sourceFilter === "ALL" ? classifiedLeads : classifiedLeads.filter((lead) => lead.sourceItem.platform === sourceFilter);
+  const googleCount = classifiedLeads.filter(lead => lead.sourceItem.platform === "GOOGLE_ALERTS").length;
+  const googleSites = sourceFilter === "GOOGLE_ALERTS"
+    ? new Set(visibleLeads.filter(lead => lead.sourceItem.url).map(lead => formatSourceLocation(lead.sourceItem))).size
+    : 0;
   const visibleHighIntentCount = visibleLeads.filter((lead) => lead.score >= 80).length;
   const leadCount = classifiedLeads.length;
   const highIntentCount = classifiedLeads.filter((lead) => lead.score >= 80).length;
@@ -347,10 +353,20 @@ export function CampaignDetailLiveSections({
             className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ed760] ${sourceFilter === value ? "border-[#1ed760]/45 bg-[#173923] text-[#73f5a0]" : "border-white/[0.09] bg-[#181818] text-[#c4c4c4] hover:bg-[#252525]"}`}
           >
             {icon ? <Image alt="" src={icon} width={16} height={16} unoptimized /> : null}
+            {value === "GOOGLE_ALERTS" && <Bell size={15} aria-hidden />}
             {label}
+            {value === "GOOGLE_ALERTS" && <span className="rounded-full bg-white/10 px-1.5 tabular-nums">{googleCount}</span>}
           </button>
         ))}
       </div>
+      {sourceFilter === "GOOGLE_ALERTS" && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-white/10 bg-[#181818] px-5 py-4 text-sm text-zinc-300" aria-live="polite">
+          <strong className="text-white">{selectedPeriodLabel}</strong>
+          <span>{visibleLeads.length} qualified</span>
+          <span>{googleSites} {googleSites === 1 ? "website" : "websites"}</span>
+          <span>{visibleLeads.length ? Math.round(visibleLeads.length / leadCount * 100) : 0}% of all qualified leads</span>
+        </div>
+      )}
       {isLiveToday ? (
         <CampaignLeadInbox
           campaignId={campaignId}

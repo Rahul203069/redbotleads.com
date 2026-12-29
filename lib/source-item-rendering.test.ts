@@ -52,3 +52,15 @@ test("both history layouts show the Twitter logo and open the tweet as an X repl
     assert.doesNotMatch(markup, /Reddit comment|Reddit post|View on Reddit|reddit-mark\.png/);
   }
 });
+
+test("Google Alerts leads identify the original site without Reddit branding", () => {
+  const alert: CampaignLeadView = { ...lead, sourceItem: {
+    ...lead.sourceItem, platform: "GOOGLE_ALERTS", type: "POST",
+    url: "https://www.example.org/topic?id=56", author: null,
+  }};
+  const markup = renderToStaticMarkup(createElement(PublicCampaignLeadCards, { leads: [alert] }));
+  assert.match(markup, /Google Alerts/);
+  assert.match(markup, /example.org/);
+  assert.match(markup, /href="https:\/\/www.example.org\/topic\?id=56"/);
+  assert.doesNotMatch(markup, /reddit-mark|alerts\/feeds/);
+});

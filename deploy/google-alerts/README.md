@@ -17,7 +17,7 @@ The packager bundles the two entry points, checks for unrelated worker code, wri
 | DATABASE_URL, REDIS_URL | Existing PostgreSQL and Redis connections. The new tables, columns and generated Prisma client must match before starting. |
 | GOOGLE_ALERTS_ENABLED | Global switch, defaults to false. |
 | GOOGLE_ALERTS_SCHEDULER_ENABLED | Set both switches to true to process jobs. Otherwise the process exits without starting BullMQ. Keep replicas configured identically. |
-| GOOGLE_ALERTS_FEED_KEY | Stable base64 encoding of 32 random bytes. Share securely between importer and workers. Changing it without re-encryption makes saved feeds unreadable. |
+| GOOGLE_ALERTS_FEED_KEY | Stable base64 encoding of 32 random bytes. Keep this key on the worker host for the worker and its importer. The Next.js dashboard never needs it. Add feeds through the importer. Dashboard edits only change labels, query descriptions, schedules and polling state. Changing it without re-encryption makes saved feeds unreadable. |
 | GOOGLE_ALERTS_EXTRACT_ALLOWED_HOSTS | Comma-separated approved HTTPS hostnames. Empty by default. Requires readable plain-text robots rules. Same-origin redirects only. |
 | OPENAI_API_KEY | Existing model credential for snippet analysis and optional final analysis. |
 | GOOGLE_ALERTS_TELEGRAM_ENABLED | False by default. Enables delivery for newly qualified opportunities to the campaign owner with Telegram selected. |

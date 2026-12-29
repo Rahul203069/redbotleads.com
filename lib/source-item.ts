@@ -3,6 +3,7 @@ export type SourcePlatform = import("../generated/prisma/enums").SourcePlatform;
 export type SourceItemContext = {
   platform: SourcePlatform;
   subreddit: string | null;
+  url?: string | null;
   author?: string | null;
 };
 
@@ -18,7 +19,10 @@ export function formatSourceItemKind(platform: SourcePlatform, type: "POST" | "C
 }
 
 export function formatSourceLocation(item: SourceItemContext): string {
-  if (item.platform === "GOOGLE_ALERTS") return "Google Alerts";
+  if (item.platform === "GOOGLE_ALERTS") {
+    try { return new URL(item.url ?? "").hostname.replace(/^www[.]/, "") || "Google Alerts"; }
+    catch { return "Google Alerts"; }
+  }
   if (item.platform === "X") {
     return item.author ? `@${item.author.replace(/^@/, "")}` : "X";
   }

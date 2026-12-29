@@ -30,6 +30,7 @@ export type CampaignLeadView = {
     description: string | null;
     body: string | null;
     url: string | null;
+    publishedAt?: string | null;
     createdUtc: string;
   };
 };
@@ -97,6 +98,7 @@ export async function getCampaignLeadViewsForUser({
               body: true,
               url: true,
               createdUtc: true,
+              googleAlertEntries: { where: { publishedAt: { not: null }, opportunity: { campaignId } }, select: { publishedAt: true }, orderBy: { discoveredAt: "asc" }, take: 1 },
               dailySemanticScans: {
                 where: {
                   campaignId,
@@ -175,6 +177,7 @@ export async function getPublicCampaignLeadViews({
               body: true,
               url: true,
               createdUtc: true,
+              googleAlertEntries: { where: { publishedAt: { not: null }, opportunity: { campaignId } }, select: { publishedAt: true }, orderBy: { discoveredAt: "asc" }, take: 1 },
               dailySemanticScans: {
                 where: {
                   campaignId,
@@ -256,6 +259,7 @@ function buildCampaignLeadViews(
       description: string | null;
       body: string | null;
       url: string | null;
+      googleAlertEntries?: { publishedAt: Date | null }[];
       createdUtc: Date;
       dailySemanticScans: Array<{
         bestScore: number | null;
@@ -289,6 +293,7 @@ function buildCampaignLeadViews(
       description: lead.sourceItem.description,
       body: lead.sourceItem.body,
       url: lead.sourceItem.url,
+      publishedAt: lead.sourceItem.googleAlertEntries?.[0]?.publishedAt?.toISOString() ?? null,
       createdUtc: lead.sourceItem.createdUtc.toISOString(),
     },
   }));

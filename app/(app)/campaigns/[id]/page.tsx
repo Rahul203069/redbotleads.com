@@ -6,6 +6,7 @@ import { BarChart3, CalendarCheck2, CalendarDays, Clock3, Mail, MessageCircle, P
 import { DailyLeadsDateFilter } from "@/components/admin/daily-leads-date-filter";
 import { CampaignActiveToggle } from "@/components/admin/campaign-active-toggle";
 import { CampaignNotificationsToggle } from "@/components/admin/campaign-notifications-toggle";
+import { GoogleAlertsDialog } from "@/components/admin/google-alerts-dialog";
 import { CampaignSourcePolling } from "@/components/admin/campaign-source-polling";
 import { CampaignTwitterScrapingControl } from "@/components/admin/campaign-twitter-scraping-control";
 import { CampaignTwitterQueriesDialog } from "@/components/admin/campaign-twitter-queries-dialog";
@@ -328,6 +329,7 @@ export default async function CampaignDetailPage({
                   "linkedin-posts": campaign.linkedin_posts_enabled,
                   "linkedin-jobs": campaign.linkedin_jobs_enabled,
                 }} />
+                <GoogleAlertsDialog campaignId={campaign.id} enabled={campaign.google_alerts_enabled} />
                 <CampaignTwitterScrapingControl
                   campaignId={campaign.id}
                   campaignName={displayName}

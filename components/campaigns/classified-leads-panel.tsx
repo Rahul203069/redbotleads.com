@@ -258,6 +258,7 @@ export function ClassifiedLeadsPanel({
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
                         <span>{formatSourceLocation(lead.sourceItem)}</span>
+                        {lead.sourceItem.platform === "GOOGLE_ALERTS" && <span>{lead.sourceItem.publishedAt ? "Published " + formatDate(lead.sourceItem.publishedAt) : "Publication date unknown"}</span>}
                         <span>Scored {formatDate(lead.createdAt)}</span>
                         {lead.ai?.intentType ? <span>{formatEnumLabel(lead.ai.intentType)}</span> : null}
                         {lead.ai?.buyerStage ? <span>{formatEnumLabel(lead.ai.buyerStage)}</span> : null}

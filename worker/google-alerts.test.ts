@@ -125,6 +125,20 @@ test("13-feed import is idempotent and encrypted, tenant checked before writes, 
   assert.equal(rows.size, 13);
   assert.equal([...rows.values()][0].active, false);
   assert.ok(!JSON.stringify([...rows.values()]).includes("/alerts/feeds/"));
+  await assert.rejects(
+    requestFeed(
+      {
+        encryptedUrl: String(first.encryptedUrl),
+        campaignId: "other",
+        etag: null,
+        modified: null,
+      },
+      async () => {
+        throw Error("should not fetch");
+      },
+    ),
+    /authenticate|auth tag/i,
+  );
   const r = await requestFeed(
     {
       encryptedUrl: String(first.encryptedUrl),

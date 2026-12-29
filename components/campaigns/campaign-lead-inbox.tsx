@@ -442,9 +442,11 @@ function InboxLeadCard({
               </h4>
               <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b3b3b3]">
                 <span>{formatSourceLocation(lead.sourceItem)}</span>
+                {lead.sourceItem.platform === "GOOGLE_ALERTS" ?
+                  <span>{lead.sourceItem.publishedAt ? "Published " + formatExactDateTimeInTimeZone(lead.sourceItem.publishedAt, timeZone) : "Publication date unknown"}</span> :
                 <time className="text-[#55e982]" dateTime={lead.sourceItem.createdUtc} title={formatExactDateTimeInTimeZone(lead.sourceItem.createdUtc, timeZone)}>
                   Posted {formatLeadRelativeTime(lead.sourceItem.createdUtc, nowMs)}
-                </time>
+                </time>}
                 <time dateTime={lead.createdAt} title={formatExactDateTimeInTimeZone(lead.createdAt, timeZone)}>
                   Found {formatLeadRelativeTime(lead.createdAt, nowMs)}
                 </time>

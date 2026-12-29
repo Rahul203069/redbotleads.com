@@ -1,205 +1,120 @@
-# Reddit Lead Generation SaaS
+# Redbot Leads
 
-AI-powered social listening platform that detects high-intent Reddit posts and helps users discover strong opportunities quickly.
+Redbot Leads finds buying requests on Reddit, X, LinkedIn and websites indexed by Google Alerts. Campaigns define who to look for. The dashboard shows qualified leads with source links, summaries and discovery dates.
 
-This repository contains the Next.js app, Prisma schema, PostgreSQL integration, Google authentication, and the early product workflows for campaign setup and worker-backed lead discovery.
+[Local setup](#local-setup) ? [Google Alerts](#google-alerts) ? [Production services](#production-services) ? [Release checklist](#release-checklist) ? [Tests](#tests)
 
-## What This Product Does
+## How a lead reaches the dashboard
 
-The platform helps users:
+| Source | Collection | Processing |
+| --- | --- | --- |
+| Reddit | Public subreddit RSS feeds | Campaign matching, semantic scans and AI classification |
+| X | Campaign searches through the social router | Source candidates, embeddings, semantic matching and classification |
+| LinkedIn | Dedicated regional workers for posts and job listings | Posts use per-query checkpoints and semantic matching. Job listings have their own campaign view. |
+| Google Alerts | Private RSS or Atom feeds | Campaign-level URL deduplication, LinkedIn reconciliation, snippet classification and optional page extraction |
 
-- track Reddit posts relevant to their product or service
-- detect high-intent buying signals from subreddit feeds
-- review leads in a dashboard workflow
-- receive alerts through email and Slack
-- use AI-generated summaries and reply suggestions
+The Next.js app uses Google sign-in through NextAuth. Prisma connects to PostgreSQL with pgvector. Redis and BullMQ coordinate scheduled jobs and retries. The shared Prisma model is `SourceItem`. Its physical table still uses the legacy name `RedditItem`.
 
-The MVP is discovery-first. It focuses on finding and qualifying leads, not automating Reddit engagement.
+## Local setup
 
-## Ingestion Strategy
+Use Node.js 22, npm, a development PostgreSQL database with pgvector, and a development Redis instance. Keep development queues separate from production. Run commands from the repository root.
 
-The ingestion plan has changed from Reddit API polling to public Reddit RSS ingestion.
+1. Run `npm ci`. Copy [.env.docker.example](.env.docker.example) to `.env` for native development.
+2. Set `DATABASE_URL`, `REDIS_URL`, `NEXTAUTH_URL=http://localhost:3000`, `NEXTAUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Configure the Google callback at `/api/auth/callback/google`. AI processing requires `OPENAI_API_KEY`.
+3. Generate the Prisma client. For an **empty, disposable local database**, enable the vector extension and create the schema with the commands below. Use the migration workflow for existing databases.
 
-Current direction:
-
-- ingest subreddit RSS feeds instead of the Reddit API
-- limit MVP ingestion to posts only
-- parse and normalize RSS items into `RedditItem`
-- filter posts by campaign keywords and negative keywords
-- enqueue matched posts for AI classification
-
-This keeps the MVP simpler and avoids dependence on commercial Reddit API access for post discovery.
-
-## Current Repo Status
-
-Implemented in this repo:
-
-- Next.js app
-- Prisma schema for product and auth models
-- PostgreSQL connection
-- NextAuth with Google login
-- JWT session strategy
-- login and signup frontend
-- protected `/app` route shell
-- campaign creation and management UI
-- worker scaffolding for ingestion, classification, and notifications
-- AI-backed suggestion endpoints for campaign setup
-
-Planned next:
-
-- wire campaign creation to enqueue first sync
-- switch ingestion worker from Reddit API fetching to RSS parsing
-- lead dashboard
-- lead detail pages
-- notification delivery workers
-
-## Documentation
-
-Project docs are split by concern:
-
-- [docs/README.md](C:\Users\rs329\goal\my-app\docs\README.md)
-- [docs/product.md](C:\Users\rs329\goal\my-app\docs\product.md)
-- [docs/architecture.md](C:\Users\rs329\goal\my-app\docs\architecture.md)
-- [docs/ui.md](C:\Users\rs329\goal\my-app\docs\ui.md)
-- [docs/api.md](C:\Users\rs329\goal\my-app\docs\api.md)
-
-Additional root references:
-
-- [ARCHITECTURE.md](C:\Users\rs329\goal\my-app\ARCHITECTURE.md)
-- [PG_MIGRATION_STUDY_DOC.md](C:\Users\rs329\goal\my-app\PG_MIGRATION_STUDY_DOC.md)
-- [UI-DESIGN-README.md](C:\Users\rs329\goal\my-app\UI-DESIGN-README.md)
-
-## Stack
-
-- Next.js
-- NextAuth
-- Prisma
-- PostgreSQL
-- Tailwind CSS
-- `shadcn/ui`-style components
-
-Planned backend stack:
-
-- Next.js route handlers and server actions
-- Redis
-- BullMQ
-- RSS ingestion and parsing
-- AI provider integration
-
-## Local Setup
-
-Install dependencies:
-
-```bash
-npm install
+```sh
+npm run prisma:generate
+psql "$DATABASE_URL" -c 'CREATE EXTENSION IF NOT EXISTS vector'
+npx prisma db push
 ```
 
-Run Prisma:
+The shell must have `DATABASE_URL` set for `psql`. Use a separate terminal for each long-running process.
 
-```bash
-npx prisma generate
-npx prisma migrate dev
+| Command | Process |
+| --- | --- |
+| `npm run dev` | Web app at [localhost:3000](http://localhost:3000) |
+| `npm run worker:dev` | Combined RSS, ingestion, embedding, semantic, classification and notification workers |
+| `npm run worker:twitter-polling` | Social router for X and LinkedIn routing |
+| `npm run worker:google-alerts` | Dedicated Google Alerts worker with its own enablement flags |
+| `npm run worker:db-maintenance` | Scheduled database cleanup |
+
+For Docker development, copy [.env.docker.example](.env.docker.example) to `.env.docker` and run `docker compose up --build`. [compose.yaml](compose.yaml) starts the web app, combined worker and Redis. Provide a PostgreSQL URL reachable from inside the containers. The dedicated pollers run separately.
+
+## Google Alerts
+
+**Campaign users** can choose **Google Alerts** in the campaign source filters. The selected period shows qualified leads, distinct websites and the share of qualified leads. Each result links to the original website. Missing publication dates are labeled as unknown.
+
+**Admins** can open the Google Alerts dialog to enable or pause the source, edit feed labels and intervals, pause or remove feeds, and inspect polling health, duplicate counts and AI spending. Removing a feed also removes its polling history. Editing the displayed query does not change the underlying search at Google.
+
+**Operators** add private feeds through the worker importer. Keep the private export and policy file outside the repository and Docker build context. Keep `GOOGLE_ALERTS_FEED_KEY` on the worker and importer only. Vercel does not need it.
+
+### Import a campaign
+
+Use the actual campaign and owner IDs. The JSON field `campaign_id` is a label passed through `--label`. Each row also contains `source` set to `google_alerts`, `category`, `query`, `rss_url`, `poll_interval_minutes` and `is_active`. Store campaign-specific buyer instructions in a separate plain-text file.
+
+On a configured worker checkout, set the shell variables below to the intended IDs, label and private file paths. Validate the complete file before writing.
+
+```sh
+npm run google-alerts:import -- --file "$FEED_FILE" --campaign-id "$CAMPAIGN_ID" --owner-id "$OWNER_ID" --label "$LABEL" --policy-file "$POLICY_FILE" --dry-run
 ```
 
-Start the app:
+Repeat without `--dry-run` to save. Reimports preserve polling history and manual pauses by default. Enable the source in the campaign after importing. For the deployed image, use the [container importer and configuration guide](deploy/google-alerts/README.md).
 
-```bash
-npm run dev
+- Set both `GOOGLE_ALERTS_ENABLED=true` and `GOOGLE_ALERTS_SCHEDULER_ENABLED=true` on the worker. The dispatcher checks for due feeds once per minute.
+- The first successful poll establishes a baseline, even when the feed is empty. Historical entries do not trigger notifications. Later polls retain attribution across multiple feeds while deduplicating opportunities within each campaign.
+- The model evaluates snippets first. Optional extraction requires an approved host in `GOOGLE_ALERTS_EXTRACT_ALLOWED_HOSTS`. Ambiguous results stay in analytics. Qualified results enter the dashboard directly.
+- Telegram delivery defaults to off. It requires `GOOGLE_ALERTS_TELEGRAM_ENABLED=true`, a bot token, an eligible owner with Telegram selected and unpaused notifications.
+- Nuveca currently uses 13 feeds covering 61 search alternatives at 30-minute intervals. That is 624 scheduled polls per day before retries. An empty feed is a successful poll.
+
+## Production services
+
+| Host | Role | Update path |
+| --- | --- | --- |
+| Vercel | Next.js dashboard and API | GitHub `main` triggers production builds. Other branches trigger previews. |
+| Mothership ? 4 GB ? `63.32.87.20` | PostgreSQL, PgBouncer, Redis, TLS proxy, combined worker and maintenance | [Lightsail operations](LIGHTSAIL-MOTHERSHIP.md) and [VM Compose](compose.vm.yaml) |
+| Ireland ? 1 GB ? `63.33.84.100` | X router and Google Alerts in separate containers | Update only the affected image. Google Alerts has a 224 MiB container limit. |
+| Seoul ? 512 MB ? `54.116.214.125` | LinkedIn worker, slot `seoul` | [LinkedIn worker guide](deploy/linkedin-only/README.md) |
+| Tokyo ? 512 MB ? `13.159.38.157` | LinkedIn worker, slot `tokyo` | Same image as Seoul with separate credentials |
+
+The router uses `LINKEDIN_DEDICATED_WORKERS=true`. Nuveca's nine post searches are pinned to Seoul using `LINKEDIN_SEOUL_CAMPAIGN_ID` on the router and both regional workers. Credit exhaustion does not automatically move a campaign to another account. See [LinkedIn analytics](docs/linkedin-analytics.md) for cost and outcome reporting.
+
+For SSH, use the `ubuntu` account and the private key for the host's AWS region. Mothership and Ireland use `eu-west-1`, Seoul uses `ap-northeast-2`, and Tokyo uses `ap-northeast-1`. The Azure inventory in the older operations reference is retired.
+
+## Release checklist
+
+1. Test locally, commit the intended files and push to GitHub first. Check the Vercel deployment against the exact commit SHA. Both preview and production builds require their own database and Redis settings. Use isolated preview credentials.
+2. For worker changes, fetch the verified release on Mothership in `/home/ubuntu/redbotleads.com` and fast-forward a clean checkout. Check [the VM environment template](.env.vm.example) and preserve the protected host configuration.
+3. For schema changes, back up the database and run the Compose `migrate` service with the owner role. Never enable fresh bootstrap on an existing database. Deploy compatible schema changes before code that depends on them.
+4. Rebuild and restart only affected services. A Vercel deployment does not update Docker workers. Build regional images on a larger host and transfer the tagged images to the small hosts.
+5. Check container health, restart counts, queue activity and recent successful database records. Verify source attribution and notification settings before enabling delivery. Keep the previous image available for rollback.
+
+```sh
+git fetch origin main
+git merge --ff-only origin/main
+git rev-parse HEAD
+docker compose --env-file .env.vm -f compose.vm.yaml ps
+docker stats --no-stream
 ```
 
-Run workers:
+## Tests
 
-```bash
-npm run worker:dev
+```sh
+npm run typecheck
+npm run test:google-alerts
+npx tsx --test lib/google-alert-settings.test.ts lib/source-item*.test.ts lib/campaign-access.test.ts worker/linkedin*.test.ts
+npm run test:twitter-polling
+npm run test:source-migration
+npm run build
 ```
 
-## Docker
+The Google Alerts tests use synthetic inputs. A passing build does not establish that a live provider, worker or notification channel is healthy.
 
-This app should run as a small Docker stack, not as one container with multiple long-running processes.
+## Further reading
 
-Recommended local stack:
-
-- `web`: Next.js app
-- `worker`: BullMQ workers
-- `redis`: local Redis instance
-
-Setup:
-
-```bash
-cp .env.docker.example .env.docker
-```
-
-Fill in the real values in `.env.docker`, especially:
-
-- `DATABASE_URL`
-- `NEXTAUTH_SECRET`
-- `GOOGLE_CLIENT_ID`
-- `GOOGLE_CLIENT_SECRET`
-- `OPENAI_API_KEY`
-
-Start the stack:
-
-```bash
-docker compose up --build
-```
-
-The app will be available at `http://localhost:3000`.
-
-Notes:
-
-- `REDIS_URL` is forced to `redis://redis:6379` inside Compose so the app and worker use the local Redis container.
-- Local development can still use an external PostgreSQL database. The production VM stack in `compose.vm.yaml` runs PostgreSQL with pgvector locally.
-- If you need schema updates, run Prisma separately against the same database before or during deployment.
-
-## Vercel + VM Deployment
-
-If you keep the web app on Vercel, do not run the web container on the VM. The VM should only run:
-
-- `worker`
-- `redis`
-
-Use the VM-specific stack:
-
-```bash
-docker compose --env-file .env.vm -f compose.vm.yaml up --build -d
-```
-
-VM files:
-
-- [compose.vm.yaml](C:\Users\rs329\goal\my-app\compose.vm.yaml)
-- [\.env.vm.example](C:\Users\rs329\goal\my-app\.env.vm.example)
-
-What goes where:
-
-- `Vercel`
-  - `DATABASE_URL=postgresql://reddit_leads_app:<password>@<your-static-ip>:6432/reddit_leads?sslmode=verify-full`
-  - `REDIS_URL=<managed Redis URL, or another TLS-protected Redis endpoint>`
-  - `NEXTAUTH_URL=<your production URL>`
-  - `NEXTAUTH_SECRET=...`
-  - `GOOGLE_CLIENT_ID=...`
-  - `GOOGLE_CLIENT_SECRET=...`
-  - `SLACK_CLIENT_ID=...`
-  - `SLACK_CLIENT_SECRET=...`
-  - `SLACK_REDIRECT_URI=<your production URL>/api/slack/callback`
-  - `TELEGRAM_BOT_TOKEN=...`
-  - `TELEGRAM_BOT_USERNAME=<your bot username>`
-  - `TELEGRAM_WEBHOOK_SECRET=...`
-  - `TELEGRAM_NOTIFICATION_INTERVAL_MS=2000`
-  - `OPENAI_API_KEY=...`
-
-- `VM worker stack`
-  - `DATABASE_URL=<private postgres service URL generated by compose.vm.yaml>`
-  - `REDIS_PASSWORD=<strong password>`
-  - `OPENAI_API_KEY=...`
-  - other OpenAI and RSS envs from `.env.vm`
-
-Important:
-
-- Redis is password-protected in the VM compose stack.
-- Vercel talks to Redis over the VM public endpoint.
-- The worker talks to Redis over the internal Docker network.
-- Keep the VM firewall tight. Open `6379` only if Vercel must reach Redis directly.
-- Do not expose Redis publicly without a password.
+- [Documentation index](docs/README.md) and [architecture](docs/architecture.md)
+- [Worker guide](worker/README.md) and [ingestion details](worker/INGESTION.md)
+- [Multi-source migration notes](docs/multi-source-migration.md)
 
 ## Environment Variables
 
@@ -243,11 +158,11 @@ Telegram webhook setup:
 curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook?url=$NEXTAUTH_URL/api/telegram/webhook&secret_token=$TELEGRAM_WEBHOOK_SECRET"
 ```
 
-## 30-Minute Semantic Scheduler
+## Reddit semantic scheduler
 
-The bigger server calls the authenticated `/api/cron/hourly-semantic` endpoint
+Mothership calls the authenticated `/api/cron/hourly-semantic` endpoint
 every 30 minutes. The request only queues work; semantic matching, LLM
-classification, and notifications continue in the bigger server workers.
+classification, and notifications continue in Mothership workers.
 
 - Trigger script: `scripts/trigger-hourly-semantic.sh`
 - Timer definitions: `deploy/systemd/redbot-hourly-semantic.service` and `deploy/systemd/redbot-hourly-semantic.timer`
@@ -286,14 +201,13 @@ Required env on Vercel:
 CRON_SECRET=
 ```
 
-Copy `.env.semantic-cron.example` to `.env.semantic-cron` on the bigger server,
+Copy `.env.semantic-cron.example` to `.env.semantic-cron` on Mothership,
 set the production endpoint URL, and use the same `CRON_SECRET` value configured
-on Vercel. Installation and verification commands are documented in
-`SERVER-OPERATIONS-README.md`.
+on Vercel. Installation and verification commands are in the [timer definition](deploy/systemd/redbot-hourly-semantic.timer) and [service definition](deploy/systemd/redbot-hourly-semantic.service).
 
 ## DB Maintenance Worker
 
-The VM stack includes a dedicated DB maintenance worker. It runs every 4 hours by default and keeps Neon storage under control by deleting old non-lead Reddit items, old RSS diagnostics, expired auth/session rows, and old run logs. Lead-linked Reddit items are preserved.
+The VM stack includes a dedicated DB maintenance worker. It runs every 4 hours by default and controls PostgreSQL storage use by deleting old non-lead Reddit items, old RSS diagnostics, expired auth/session rows, and old run logs. Lead-linked Reddit items are preserved.
 
 Safety rule:
 
@@ -307,14 +221,6 @@ Useful commands:
 npm run db:maintenance:dry-run
 npm run db:maintenance
 ```
-
-## Notes
-
-- Google OAuth is the active sign-in method in the current app.
-- Credentials auth is represented in the schema for future expansion but is not active in the UI.
-- Route protection currently uses JWT-backed NextAuth sessions.
-- The backend plan is `Next.js + workers`, not `Next.js + NestJS`.
-- Reddit ingestion is being revised to use subreddit RSS feeds for post-only discovery.
 
 ## License
 

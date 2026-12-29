@@ -313,6 +313,7 @@ function buildHref(pathname: string, currentParams: { toString(): string }, rang
   next.set("to", range.to);
   next.delete("page");
   next.delete("jobsPage");
+  next.delete("bravePage");
 
   return `${pathname}?${next.toString()}`;
 }
@@ -326,6 +327,7 @@ function buildAllTimeHref(pathname: string, currentParams: { toString(): string 
   next.delete("to");
   next.delete("page");
   next.delete("jobsPage");
+  next.delete("bravePage");
 
   return `${pathname}?${next.toString()}`;
 }

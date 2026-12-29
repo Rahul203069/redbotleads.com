@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch Brave analytics updates
+
+[Path]
+PathChanged=/home/ubuntu/brave-experiment/analytics.json
+Unit=brave-dashboard.service
+
+[Install]
+WantedBy=multi-user.target

@@ -13,6 +13,8 @@ import { CampaignTwitterQueriesDialog } from "@/components/admin/campaign-twitte
 import { CampaignTwitterRunButton } from "@/components/admin/campaign-twitter-run-button";
 import { CampaignTwitterSpend } from "@/components/admin/campaign-twitter-spend";
 import { CampaignLinkedinPollingDialog } from "@/components/admin/campaign-linkedin-polling-dialog";
+import { CampaignBraveResults } from "@/components/campaigns/campaign-brave-results";
+import { getBraveTrial } from "@/lib/brave-trial";
 import { CampaignLinkedinJobs } from "@/components/campaigns/campaign-linkedin-jobs";
 import { CampaignLinkedinJobTargetsDialog } from "@/components/campaigns/campaign-linkedin-job-targets-dialog";
 import { CampaignLinkedinJobRunButton } from "@/components/campaigns/campaign-linkedin-job-run-button";
@@ -77,6 +79,8 @@ type SearchParams = {
   lead?: string;
   page?: string;
   jobsPage?: string;
+  bravePage?: string;
+  braveQuery?: string;
   tab?: string;
   range?: string;
   to?: string;
@@ -175,8 +179,9 @@ export default async function CampaignDetailPage({
   const isTrialExpired = clientAccess
     ? isCampaignClientTrialExpired(clientAccess.createdAt, visitStartedAt)
     : false;
-  const contentTab = resolvedSearchParams.tab === "jobs" && !isTrialExpired ? "jobs" : "posts";
-  const showingJobs = contentTab === "jobs";
+  const brave = canManage ? await getBraveTrial(campaign.id, resolvedSearchParams.tab === "brave") : null;
+  const contentTab = brave && resolvedSearchParams.tab === "brave" ? "brave" : resolvedSearchParams.tab === "jobs" && !isTrialExpired ? "jobs" : "posts";
+  const showingResults = contentTab !== "posts";
 
   const syncPromise = reconcileCampaignSyncState(campaign.id);
   const [
@@ -208,7 +213,7 @@ export default async function CampaignDetailPage({
           userId: session.user.id,
         })
       : Promise.resolve(null),
-    showingJobs ? Promise.resolve([]) : getCampaignLeadViewsForUser({
+    showingResults ? Promise.resolve([]) : getCampaignLeadViewsForUser({
       campaignId: campaign.id,
       visibleOnly: true,
       ...(leadDateSelection.source === "dates"
@@ -224,14 +229,14 @@ export default async function CampaignDetailPage({
     }),
     syncPromise.then(() => getCampaignInitialRssDiagnostics(campaign.id)),
     canManage ? getPublicShareViewStats(campaign.id) : Promise.resolve(null),
-    isLiveTodayView && !showingJobs
+    isLiveTodayView && !showingResults
       ? getLiveNotificationHealth({
           campaignId: campaign.id,
           email: session.user.email,
           userId: session.user.id,
         })
       : Promise.resolve(null),
-    isLiveTodayView && !showingJobs
+    isLiveTodayView && !showingResults
       ? prisma.user.findUnique({
           where: { id: session.user.id },
           select: {
@@ -240,7 +245,7 @@ export default async function CampaignDetailPage({
           },
         })
       : Promise.resolve(null),
-    isLiveTodayView && !showingJobs
+    isLiveTodayView && !showingResults
       ? prisma.campaignLeadViewState.findUnique({
           where: {
             userId_campaignId: {
@@ -253,7 +258,7 @@ export default async function CampaignDetailPage({
           },
         })
       : Promise.resolve(null),
-    isAdminAccount || showingJobs
+    isAdminAccount || showingResults
       ? Promise.resolve(undefined)
       : prisma.lead.count({
           where: {
@@ -446,7 +451,7 @@ export default async function CampaignDetailPage({
               <DailyLeadsDateFilter
                 defaultRange="today"
                 enableMultipleDates
-                showYesterday={showingJobs}
+                showYesterday={showingResults}
                 yesterdayStrongLeadCount={yesterdayStrongLeadCount}
               />
             </div>
@@ -485,8 +490,8 @@ export default async function CampaignDetailPage({
       <div id="campaign-results" className="space-y-5 scroll-mt-5">
       {!isTrialExpired ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <CampaignContentTabs campaignId={campaign.id} tab={contentTab} dateFilter={leadDateFilter} />
-          {canManage ? (
+          <CampaignContentTabs brave={Boolean(brave)} campaignId={campaign.id} tab={contentTab} dateFilter={leadDateFilter} />
+          {canManage && contentTab !== "brave" ? (
             <div className="flex flex-wrap items-center gap-2">
               <CampaignLinkedinJobTargetsDialog campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
                 targets={jobTargets.map(({ query, location }) => ({ query, location }))} />
@@ -496,7 +501,11 @@ export default async function CampaignDetailPage({
           ) : null}
         </div>
       ) : null}
-      {showingJobs ? (
+      {contentTab === "brave" && brave ? (
+        <CampaignBraveResults trial={brave.data} campaignId={campaign.id} dateFilter={leadDateFilter}
+          timeZone={browserTimeZone} dateSelection={leadDateSelection} query={resolvedSearchParams.braveQuery}
+          page={Number.parseInt(resolvedSearchParams.bravePage ?? "1", 10) || 1} />
+      ) : contentTab === "jobs" ? (
         <CampaignLinkedinJobs campaignId={campaign.id} enabled={campaign.linkedin_jobs_enabled}
           page={Math.max(1, Math.min(10000, Number.parseInt(resolvedSearchParams.jobsPage ?? "1", 10) || 1))} timeZone={browserTimeZone}
           dateSelection={leadDateSelection} dateFilter={leadDateFilter} dateLabel={selectedPeriodIsToday ? "Today" : isExactDateSelection(leadDateSelection, yesterdayRange) ? "Yesterday" : leadDateLabel} />

@@ -1,5 +1,7 @@
 # Redbot Leads
 
+A lead discovery platform for finding relevant conversations on Reddit.
+
 Redbot Leads finds buying requests on Reddit, X, LinkedIn and websites indexed by Google Alerts. Campaigns define who to look for. The dashboard shows qualified leads with source links, summaries and discovery dates.
 
 [Local setup](#local-setup) ? [Google Alerts](#google-alerts) ? [Production services](#production-services) ? [Release checklist](#release-checklist) ? [Tests](#tests)
